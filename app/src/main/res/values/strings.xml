@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">List display</string>
     <string name="list_display_mode_simple">Simple</string>
     <string name="list_display_mode_categorized">Categorized</string>
+    <string name="show_item_icons">Show category icon next to the item</string>
+    <string name="new_item_position">Position of new items</string>
+    <string name="new_item_position_top">Top</string>
+    <string name="new_item_position_bottom">Bottom</string>
+    <string name="show_clear_completed">Show “Clear completed” button</string>
     <string name="loading_failed">Loading failed</string>
     <string name="loading_lists">Loading lists</string>
     <string name="error_list_not_loaded">Lists could not be loaded</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Delete all saved product suggestions on this device?</string>
     <string name="product_history_clear_confirm">Clear</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="support_kofi">Support</string>
+    <string name="support_dialog_title">Support HomeShopList</string>
+    <string name="support_dialog_body_1">HomeShopList is a passion project that I develop and maintain in my spare time. I believe that useful software doesn\'t always need a price tag.</string>
+    <string name="support_dialog_body_2">If you enjoy using HomeShopList and would like to show your appreciation, you can optionally support my work with a coffee on Ko-fi.</string>
+    <string name="support_dialog_body_3">Your support is never expected, but always appreciated.</string>
+    <string name="support_dialog_body_4">Thank you for using HomeShopList!</string>
+    <string name="support_dialog_button">Support me on Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi will open in your web browser.</string>
+    <string name="support_dialog_close">Close</string>
     <string name="close">Close</string>
     <string name="help_link_label">Help</string>
     <string name="help_notifications_title">Notifications</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Product history</string>
     <string name="help_product_history_text">The app stores previously used product names on this device to offer autocomplete when you add new items. Clearing the history removes these local suggestions.</string>
     <string name="help_list_display_mode_title">List display</string>
-    <string name="help_list_display_mode_text">Simple shows all items in one list. Categorized groups items by store section in the order set below.</string>
+    <string name="help_list_display_mode_text">Simple shows all items in one list. Categorized groups items by store section in the order set below. The switch below hides the category icon next to each item. In Simple, the category picker disappears too and new items are added without a category.</string>
     <string name="help_backup_title">Backup and restore</string>
     <string name="help_backup_text">Exports the selected data (connection, category settings, product history) to a password-encrypted file. When restoring, you choose which parts of the backup to import. The password is not stored – without it, the backup cannot be opened.</string>
     <string name="help_updates_title">Updates</string>

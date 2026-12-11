@@ -11,6 +11,7 @@ ShopList shows a shopping list from Home Assistant – or an offline list that i
 - Type new items into the field “New item”. Suggestions come from your product history. The “?” next to the field chooses the section of the store, “+” adds the item.
 - Tap the checkbox to tick an item off. Tap the name to edit it, including its section.
 - Press and hold an item, then drag it to sort the list. Done items are collected below and removed with “Clear completed”.
+- Whether new items go to the top or the bottom, whether the category icons and the “?” appear and whether “Clear completed” is shown is set in the “Lists” tab.
 
 ### Switching the list
 
@@ -48,6 +49,9 @@ The settings have five tabs. Tap an icon or swipe sideways to switch. Changes to
 ![Lists tab](settings_lists.webp)
 
 - List display: “Simple” shows one flat list, “Categorized” groups the items by section in the order of the active store.
+- “Show category icon next to the item”: when off, the icons next to the items disappear. In “Simple”, the “?” next to the input field goes too, and new items get no section.
+- “Position of new items”: “Top” or “Bottom”. “Top” also moves new items to the start of the list in Home Assistant if the list supports reordering, including items added offline. In “Categorized” they come first or last within their section.
+- The switch for “Clear completed” shows or hides that button in the app and in the widgets. These settings are also applied with “Save”.
 - Your lists: all to-do lists from Home Assistant, each with its store.
 - Creating and deleting lists needs the token of an administrator. Only lists of the “Local To-do” integration can be deleted – for other integrations Home Assistant would remove the whole integration.
 
@@ -90,6 +94,7 @@ Four widgets bring the list to your home screen: long-press the home screen → 
 - Set the colors and opacity of each widget when adding it, or later from the widget menu if your launcher supports it.
 - While the app is running, the widgets update right away. Otherwise they update when you use them and about every 30 minutes.
 - For faster changes, “Shopping list” and “List” have the switch “Live updates” in the widget settings: while the phone is unlocked, changes appear within seconds. When it is off, the refresh button at the top of the widget loads the list again.
+- The settings in the “Lists” tab also apply to the widgets: category icons and category choice, position of new items and “Clear completed”.
 
 ## Offline
 

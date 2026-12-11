@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Вид списка</string>
     <string name="list_display_mode_simple">Простой</string>
     <string name="list_display_mode_categorized">По категориям</string>
+    <string name="show_item_icons">Показывать значок категории рядом с товаром</string>
+    <string name="new_item_position">Положение новых элементов</string>
+    <string name="new_item_position_top">Вверху</string>
+    <string name="new_item_position_bottom">Внизу</string>
+    <string name="show_clear_completed">Показывать кнопку «Очистить завершённые»</string>
     <string name="loading_failed">Не удалось загрузить</string>
     <string name="loading_lists">Загрузка списков</string>
     <string name="error_list_not_loaded">Не удалось загрузить списки</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Удалить все сохранённые подсказки продуктов на этом устройстве?</string>
     <string name="product_history_clear_confirm">Очистить</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
-    <string name="support_kofi">Поддержать</string>
+    <string name="support_dialog_title">Поддержать HomeShopList</string>
+    <string name="support_dialog_body_1">HomeShopList — проект, который я с увлечением разрабатываю и поддерживаю в свободное время. Я считаю, что полезным программам не всегда нужен ценник.</string>
+    <string name="support_dialog_body_2">Если вам нравится HomeShopList и вы хотите выразить благодарность, вы можете по желанию поддержать мою работу, угостив меня кофе на Ko-fi.</string>
+    <string name="support_dialog_body_3">Ваша поддержка никогда не обязательна, но всегда ценится.</string>
+    <string name="support_dialog_body_4">Спасибо, что пользуетесь HomeShopList!</string>
+    <string name="support_dialog_button">Поддержать меня на Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi откроется в вашем браузере.</string>
+    <string name="support_dialog_close">Закрыть</string>
     <string name="close">Закрыть</string>
     <string name="help_link_label">Помощь</string>
     <string name="help_notifications_title">Уведомления</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">История продуктов</string>
     <string name="help_product_history_text">Приложение локально сохраняет на этом устройстве названия ранее использованных продуктов, чтобы предлагать автодополнение при добавлении новых элементов. Очистка истории удаляет только эти локальные подсказки.</string>
     <string name="help_list_display_mode_title">Вид списка</string>
-    <string name="help_list_display_mode_text">Простой показывает все товары одним списком. По категориям группирует товары по отделам магазина в порядке, заданном ниже.</string>
+    <string name="help_list_display_mode_text">Простой показывает все товары одним списком. По категориям группирует товары по отделам магазина в порядке, заданном ниже. Переключатель ниже скрывает значок категории рядом с каждым товаром. В режиме «Простой» также пропадает выбор категории, а новые товары добавляются без категории.</string>
     <string name="help_backup_title">Резервное копирование и восстановление</string>
     <string name="help_backup_text">Экспортирует выбранные данные (подключение, настройки категорий, историю товаров) в файл, зашифрованный паролем. При восстановлении вы выбираете, какие части копии импортировать. Пароль не сохраняется – без него резервную копию открыть нельзя.</string>
     <string name="help_updates_title">Обновления</string>

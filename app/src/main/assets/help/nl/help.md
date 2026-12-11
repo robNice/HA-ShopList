@@ -11,6 +11,7 @@ ShopList toont een boodschappenlijst uit Home Assistant, of een offline lijst di
 - Typ nieuwe items in het veld “Nieuw item”. Suggesties komen uit je productgeschiedenis. Het “?” naast het veld kiest de afdeling, “+” voegt het item toe.
 - Tik op het vakje om een item af te vinken. Tik op de naam om het te bewerken, ook de afdeling.
 - Houd een item ingedrukt en sleep het om de lijst te sorteren. Afgevinkte items komen onderaan en verdwijnen met “Voltooide items wissen”.
+- Of nieuwe items bovenaan of onderaan komen, of de categorie-iconen en het “?” verschijnen en of “Voltooide items wissen” wordt getoond, stel je in op het tabblad “Lijsten”.
 
 ### Van lijst wisselen
 
@@ -48,6 +49,9 @@ De instellingen hebben vijf tabbladen. Je wisselt door op een pictogram te tikke
 ![Tabblad Lijsten](settings_lists.webp)
 
 - Lijstweergave: “Eenvoudig” toont één platte lijst, “Gecategoriseerd” groepeert de items per afdeling in de volgorde van de actieve winkel.
+- “Categorie-icoon naast het item tonen”: uitgeschakeld verdwijnen de iconen naast de items. Bij “Eenvoudig” verdwijnt dan ook het “?” naast het invoerveld en krijgen nieuwe items geen afdeling.
+- “Positie van nieuwe items”: “Bovenaan” of “Onderaan”. “Bovenaan” zet nieuwe items ook in Home Assistant vooraan als de lijst herschikken ondersteunt, ook items die offline zijn toegevoegd. Bij “Gecategoriseerd” staan ze eerst of laatst in hun afdeling.
+- De schakelaar voor “Voltooide items wissen” toont of verbergt die knop in de app en in de widgets. Ook deze instellingen neem je over met “Opslaan”.
 - Jouw lijsten: alle takenlijsten uit Home Assistant, elk met zijn winkel.
 - Lijsten aanmaken en verwijderen kan alleen met het token van een beheerder. Alleen lijsten van de integratie “Lokale takenlijst” kunnen worden verwijderd – bij andere integraties zou Home Assistant de hele integratie verwijderen.
 
@@ -90,6 +94,7 @@ Vier widgets zetten de lijst op het startscherm: lang drukken op het startscherm
 - Stel de kleuren en dekking van elke widget in bij het toevoegen, of later via het widgetmenu als je launcher dat ondersteunt.
 - Zolang de app draait, worden de widgets meteen bijgewerkt. Anders als je ze gebruikt en ongeveer elke 30 minuten.
 - Voor snellere wijzigingen hebben de twee widgets met de lijst in hun instellingen de optie „Live bijwerken”: zolang de telefoon ontgrendeld is, verschijnen wijzigingen binnen enkele seconden. Staat die uit, dan laadt de vernieuwknop bovenaan de widget de lijst opnieuw.
+- De instellingen op het tabblad “Lijsten” gelden ook voor de widgets: categorie-iconen en categoriekeuze, positie van nieuwe items en “Voltooide items wissen”.
 
 ## Offline
 

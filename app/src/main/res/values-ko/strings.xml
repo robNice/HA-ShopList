@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">목록 표시</string>
     <string name="list_display_mode_simple">단순</string>
     <string name="list_display_mode_categorized">분류별</string>
+    <string name="show_item_icons">항목 옆에 분류 아이콘 표시</string>
+    <string name="new_item_position">새 항목 위치</string>
+    <string name="new_item_position_top">위</string>
+    <string name="new_item_position_bottom">아래</string>
+    <string name="show_clear_completed">“완료 항목 삭제” 버튼 표시</string>
     <string name="loading_failed">로드 실패</string>
     <string name="loading_lists">목록 불러오는 중</string>
     <string name="error_list_not_loaded">목록을 불러올 수 없습니다</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">이 기기에 저장된 모든 제품 제안을 삭제할까요?</string>
     <string name="product_history_clear_confirm">삭제</string>
     <string name="privacy_policy">개인정보 처리방침</string>
-    <string name="support_kofi">후원하기</string>
+    <string name="support_dialog_title">HomeShopList 후원하기</string>
+    <string name="support_dialog_body_1">HomeShopList는 제가 여가 시간에 개발하고 유지하는 열정 프로젝트입니다. 유용한 소프트웨어에 항상 가격표가 필요한 것은 아니라고 생각합니다.</string>
+    <string name="support_dialog_body_2">HomeShopList가 마음에 들고 감사의 마음을 전하고 싶다면, Ko-fi에서 커피 한 잔으로 제 작업을 선택적으로 후원할 수 있습니다.</string>
+    <string name="support_dialog_body_3">후원은 결코 의무가 아니지만, 언제나 감사히 받겠습니다.</string>
+    <string name="support_dialog_body_4">HomeShopList를 사용해 주셔서 감사합니다!</string>
+    <string name="support_dialog_button">Ko-fi에서 후원하기</string>
+    <string name="support_dialog_browser_hint">Ko-fi는 웹 브라우저에서 열립니다.</string>
+    <string name="support_dialog_close">닫기</string>
     <string name="close">닫기</string>
     <string name="help_link_label">도움말</string>
     <string name="help_notifications_title">알림</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">제품 기록</string>
     <string name="help_product_history_text">이 앱은 새 항목을 추가할 때 자동완성을 제공하기 위해 이전에 사용한 제품 이름을 이 기기에 로컬로 저장합니다. 기록을 삭제하면 이런 로컬 제안만 제거됩니다.</string>
     <string name="help_list_display_mode_title">목록 표시</string>
-    <string name="help_list_display_mode_text">단순은 모든 항목을 하나의 목록으로 표시합니다. 분류별은 아래에서 설정한 순서대로 매장 구역별로 항목을 묶습니다.</string>
+    <string name="help_list_display_mode_text">단순은 모든 항목을 하나의 목록으로 표시합니다. 분류별은 아래에서 설정한 순서대로 매장 구역별로 항목을 묶습니다. 아래 스위치로 각 항목 옆의 분류 아이콘을 숨길 수 있습니다. 단순에서는 분류 선택도 사라지고 새 항목은 분류 없이 추가됩니다.</string>
     <string name="help_backup_title">백업 및 복원</string>
     <string name="help_backup_text">선택한 데이터(연결 정보, 카테고리 설정, 제품 기록)를 비밀번호로 암호화된 파일로 내보냅니다. 복원할 때 가져올 항목을 선택할 수 있습니다. 비밀번호는 저장되지 않으므로 비밀번호 없이는 백업을 열 수 없습니다.</string>
     <string name="help_updates_title">업데이트</string>

@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Exibição da lista</string>
     <string name="list_display_mode_simple">Simples</string>
     <string name="list_display_mode_categorized">Categorizado</string>
+    <string name="show_item_icons">Mostrar o ícone da categoria ao lado do item</string>
+    <string name="new_item_position">Posição dos novos itens</string>
+    <string name="new_item_position_top">No topo</string>
+    <string name="new_item_position_bottom">No final</string>
+    <string name="show_clear_completed">Mostrar o botão “Limpar concluídos”</string>
     <string name="loading_failed">Falha ao carregar</string>
     <string name="loading_lists">Carregando listas</string>
     <string name="error_list_not_loaded">Não foi possível carregar as listas</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Excluir todas as sugestões de produtos salvas neste dispositivo?</string>
     <string name="product_history_clear_confirm">Limpar</string>
     <string name="privacy_policy">Política de privacidade</string>
-    <string name="support_kofi">Apoiar</string>
+    <string name="support_dialog_title">Apoiar o HomeShopList</string>
+    <string name="support_dialog_body_1">O HomeShopList é um projeto pessoal que desenvolvo e mantenho no meu tempo livre. Acredito que software útil nem sempre precisa de ter um preço.</string>
+    <string name="support_dialog_body_2">Se gosta de usar o HomeShopList e quer mostrar o seu apreço, pode apoiar o meu trabalho, de forma opcional, com um café no Ko-fi.</string>
+    <string name="support_dialog_body_3">O seu apoio nunca é esperado, mas é sempre apreciado.</string>
+    <string name="support_dialog_body_4">Obrigado por usar o HomeShopList!</string>
+    <string name="support_dialog_button">Apoie-me no Ko-fi</string>
+    <string name="support_dialog_browser_hint">O Ko-fi será aberto no seu navegador.</string>
+    <string name="support_dialog_close">Fechar</string>
     <string name="close">Fechar</string>
     <string name="help_link_label">Ajuda</string>
     <string name="help_notifications_title">Notificações</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Histórico de produtos</string>
     <string name="help_product_history_text">O aplicativo salva localmente neste dispositivo os nomes de produtos já usados para oferecer preenchimento automático ao adicionar novos itens. Limpar o histórico remove apenas essas sugestões locais.</string>
     <string name="help_list_display_mode_title">Exibição da lista</string>
-    <string name="help_list_display_mode_text">Simples mostra todos os itens numa única lista. Categorizado agrupa os itens por secção da loja pela ordem definida abaixo.</string>
+    <string name="help_list_display_mode_text">Simples mostra todos os itens numa única lista. Categorizado agrupa os itens por secção da loja pela ordem definida abaixo. O interruptor abaixo oculta o ícone da categoria ao lado de cada item. Em Simples, a seleção de categoria também some e os novos itens são adicionados sem categoria.</string>
     <string name="help_backup_title">Cópia de segurança e restauro</string>
     <string name="help_backup_text">Exporta os dados selecionados (ligação, definições de categorias, histórico de produtos) para um ficheiro encriptado com palavra-passe. Ao restaurar, escolhe quais as partes da cópia a importar. A palavra-passe não é guardada – sem ela não é possível abrir a cópia.</string>
     <string name="help_updates_title">Atualizações</string>

@@ -53,6 +53,8 @@ object WidgetUpdater {
             ListConfig.observe(dataStore).map { },
             dataStore.activeMarket.map { },
             dataStore.listDisplayMode.map { },
+            dataStore.showItemIcons.map { },
+            dataStore.showClearCompleted.map { },
             dataStore.lastUsedArea.map { },
             dataStore.knownLists.map { }
         )

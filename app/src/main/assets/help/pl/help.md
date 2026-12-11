@@ -11,6 +11,7 @@ ShopList pokazuje listę zakupów z Home Assistant albo listę offline zapisaną
 - Nowe pozycje wpisujesz w polu „Nowy element”. Podpowiedzi pochodzą z historii produktów. „?” obok pola wybiera dział sklepu, „+” dodaje pozycję.
 - Dotknij pola wyboru, aby odhaczyć pozycję. Dotknij nazwy, aby ją edytować, także jej dział.
 - Przytrzymaj pozycję i przeciągnij ją, aby posortować listę. Zakończone pozycje trafiają na dół i usuwa się je przyciskiem „Usuń zakończone”.
+- W karcie „Listy” ustawiasz, czy nowe pozycje trafiają na górę, czy na dół, czy widać ikony kategorii i „?” oraz czy wyświetla się „Usuń zakończone”.
 
 ### Zmiana listy
 
@@ -48,6 +49,9 @@ Ustawienia mają pięć kart. Przełączasz je, dotykając ikony lub przesuwają
 ![Karta Listy](settings_lists.webp)
 
 - Widok listy: „Prosty” pokazuje jedną płaską listę, „Kategoryzowany” grupuje pozycje według działów w kolejności aktywnego sklepu.
+- „Pokazuj ikonę kategorii obok produktu”: po wyłączeniu ikony obok pozycji znikają. W widoku „Prosty” znika też „?” przy polu wpisywania, a nowe pozycje są dodawane bez działu.
+- „Pozycja nowych elementów”: „Na górze” lub „Na dole”. „Na górze” umieszcza nowe pozycje na początku także w Home Assistant, jeśli lista obsługuje zmianę kolejności – również te dodane offline. W widoku „Kategoryzowany” trafiają na początek lub koniec swojego działu.
+- Przełącznik dla „Usuń zakończone” pokazuje lub ukrywa ten przycisk w aplikacji i w widżetach. Te ustawienia również zatwierdzasz przyciskiem „Zapisz”.
 - Twoje listy: wszystkie listy zadań z Home Assistant, każda ze swoim sklepem.
 - Tworzenie i usuwanie list wymaga tokenu administratora. Usuwać można tylko listy z integracji „Lokalna lista zadań” – w innych integracjach Home Assistant usunąłby całą integrację.
 
@@ -90,6 +94,7 @@ Cztery widżety umieszczają listę na ekranie głównym: przytrzymaj ekran gł�
 - Kolory i krycie każdego widżetu ustawisz przy jego dodawaniu, a później w menu widżetu, jeśli launcher to obsługuje.
 - Gdy aplikacja działa, widżety aktualizują się od razu. W przeciwnym razie przy użyciu i mniej więcej co 30 minut.
 - Aby szybciej widzieć zmiany, włącz w ustawieniach jednego z dwóch widżetów z listą opcję „Aktualizacja na żywo”: gdy telefon jest odblokowany, zmiany pojawiają się w ciągu kilku sekund. Gdy jest wyłączona, przycisk odświeżania u góry widżetu wczytuje listę ponownie.
+- Ustawienia z karty „Listy” obowiązują także w widżetach: ikony i wybór kategorii, pozycja nowych elementów oraz „Usuń zakończone”.
 
 ## Bez połączenia
 

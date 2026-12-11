@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Widok listy</string>
     <string name="list_display_mode_simple">Prosty</string>
     <string name="list_display_mode_categorized">Kategoryzowany</string>
+    <string name="show_item_icons">Pokazuj ikonę kategorii obok produktu</string>
+    <string name="new_item_position">Pozycja nowych elementów</string>
+    <string name="new_item_position_top">Na górze</string>
+    <string name="new_item_position_bottom">Na dole</string>
+    <string name="show_clear_completed">Pokazuj przycisk „Usuń zakończone”</string>
     <string name="loading_failed">Ładowanie nie powiodło się</string>
     <string name="loading_lists">Ładowanie list</string>
     <string name="error_list_not_loaded">Nie udało się załadować list</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Usunąć wszystkie zapisane sugestie produktów z tego urządzenia?</string>
     <string name="product_history_clear_confirm">Wyczyść</string>
     <string name="privacy_policy">Polityka prywatności</string>
-    <string name="support_kofi">Wesprzyj</string>
+    <string name="support_dialog_title">Wesprzyj HomeShopList</string>
+    <string name="support_dialog_body_1">HomeShopList to projekt z pasji, który rozwijam i utrzymuję w wolnym czasie. Uważam, że przydatne oprogramowanie nie zawsze musi mieć cenę.</string>
+    <string name="support_dialog_body_2">Jeśli lubisz korzystać z HomeShopList i chcesz okazać uznanie, możesz dobrowolnie wesprzeć moją pracę, stawiając mi kawę na Ko-fi.</string>
+    <string name="support_dialog_body_3">Twoje wsparcie nigdy nie jest oczekiwane, ale zawsze docenione.</string>
+    <string name="support_dialog_body_4">Dziękuję, że korzystasz z HomeShopList!</string>
+    <string name="support_dialog_button">Wesprzyj mnie na Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi otworzy się w przeglądarce.</string>
+    <string name="support_dialog_close">Zamknij</string>
     <string name="close">Zamknij</string>
     <string name="help_link_label">Pomoc</string>
     <string name="help_notifications_title">Powiadomienia</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Historia produktów</string>
     <string name="help_product_history_text">Aplikacja zapisuje lokalnie na tym urządzeniu nazwy wcześniej używanych produktów, aby oferować autouzupełnianie podczas dodawania nowych elementów. Wyczyszczenie historii usuwa tylko te lokalne sugestie.</string>
     <string name="help_list_display_mode_title">Widok listy</string>
-    <string name="help_list_display_mode_text">Prosty pokazuje wszystkie pozycje na jednej liście. Kategoryzowany grupuje pozycje według działów sklepu w kolejności ustawionej poniżej.</string>
+    <string name="help_list_display_mode_text">Prosty pokazuje wszystkie pozycje na jednej liście. Kategoryzowany grupuje pozycje według działów sklepu w kolejności ustawionej poniżej. Przełącznik poniżej ukrywa ikonę kategorii obok każdej pozycji. W widoku Prosty znika też wybór kategorii, a nowe pozycje są dodawane bez kategorii.</string>
     <string name="help_backup_title">Kopia zapasowa i przywracanie</string>
     <string name="help_backup_text">Eksportuje wybrane dane (połączenie, ustawienia kategorii, historię produktów) do pliku zaszyfrowanego hasłem. Podczas przywracania wybierasz, które części kopii zaimportować. Hasło nie jest zapisywane – bez niego nie można otworzyć kopii.</string>
     <string name="help_updates_title">Aktualizacje</string>

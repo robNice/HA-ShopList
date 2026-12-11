@@ -23,6 +23,7 @@ Standalone-Android-App für die **Home Assistant Todo-Listen** mit Live-Updates 
 - [Items sortieren](#items-sortieren)
 - [Settings](#settings)
 - [Erledigte Items löschen](#erledigte-items-löschen)
+- [Widgets auf dem Startbildschirm](#widgets-auf-dem-startbildschirm)
 - [Wear OS Companion App](#wear-os-companion-app)
 - [Screenshots](#screenshots)
 - [Unterstützen](#unterstützen)
@@ -132,8 +133,16 @@ Im Settings-Screen gibt es außerdem Optionen für Listenanzeige und Bereiche.
 
 Die Liste kann wahlweise angezeigt werden als:
 
-- **Simple**
+- **Simpel**
 - **Kategorisiert**
+
+### Weitere Listenoptionen
+
+- **Kategorie-Icon neben dem Produkt anzeigen:** Ausgeschaltet verschwinden die Icons neben den Items. In der simplen Ansicht entfällt dann auch die Kategorieauswahl neben dem Eingabefeld, und neue Items bekommen keine Kategorie.
+- **Position neuer Einträge:** **Oben** oder **Unten**. „Oben“ setzt neue Items auch in Home Assistant an den Anfang, sofern die Liste das Umsortieren unterstützt – auch offline hinzugefügte. In der kategorisierten Ansicht stehen sie zuerst bzw. zuletzt in ihrer Kategorie.
+- **Schaltfläche „Erledigte löschen“ anzeigen:** blendet die Schaltfläche in der App und in den Widgets ein oder aus.
+
+Diese Optionen gelten auch für die Widgets auf dem Startbildschirm und werden mit **Speichern** übernommen.
 
 ### Bereichseditor
 
@@ -156,31 +165,59 @@ Vorgehen:
 
 Alle erledigten Items werden anschließend aus der Liste entfernt.
 
+---
+
+## Widgets auf dem Startbildschirm
+
+Vier Widgets bringen die Liste auf den Startbildschirm: lange auf den Startbildschirm drücken → **Widgets** → **HomeShopList**. Alle zeigen die aktuelle Liste der App, ihre Größe lässt sich anpassen.
+
+- **Einkaufsliste:** Liste mit Eingabefeld, Kategoriewahl und Listenwechsel
+- **Liste:** nur die Einkaufsliste
+- **Schnell hinzufügen:** nur das Eingabefeld mit Kategoriewahl
+- **Listenwahl:** zeigt die aktuelle Liste mit der Zahl offener Items und wechselt sie
+
+### Bedienung
+
+- Ein Tipp auf das Kästchen hakt ein Item ab oder wieder an. **Erledigte löschen** entfernt die erledigten Items nach einer Rückfrage.
+- Ein Tipp auf das Eingabefeld öffnet die Eingabe direkt über dem Widget, mit Vorschlägen aus der Produkthistorie. Sie bleibt offen, so lassen sich mehrere Items nacheinander eingeben.
+- Ein Tipp auf den Listennamen wechselt die Liste. Der Wechsel gilt für die App und alle Widgets.
+- Farben und Deckkraft lassen sich für jedes Widget beim Hinzufügen einstellen, später über das Widget-Menü, wenn der Launcher es unterstützt.
+- Solange die App läuft, aktualisieren sich die Widgets sofort. Sonst beim Antippen und etwa alle 30 Minuten.
+- **Live aktualisieren:** „Einkaufsliste“ und „Liste“ haben diesen Schalter in den Widget-Einstellungen. Solange das Handy entsperrt ist, erscheinen Änderungen innerhalb von Sekunden. Ist er aus, lädt der Aktualisieren-Knopf oben im Widget die Liste neu.
+- Die Listenoptionen aus den Einstellungen (Kategorie-Icons und Kategoriewahl, Position neuer Einträge, „Erledigte löschen“) gelten auch für die Widgets.
+
+---
+
 ## Wear OS Companion App
 
 Die App enthält eine **Wear OS Companion App** für den schnellen Zugriff auf deine Einkaufsliste direkt von der Uhr aus.
 
 ### Funktionen
 
-- Items abhaken und wieder öffnen
+- Items abhaken und wieder öffnen; erledigte Items lassen sich einklappen
+- Items hinzufügen, mit deinen meistgenutzten Produkten als Vorschläge
+- Listen wechseln – das Handy wechselt mit
+- Funktioniert offline mit der zuletzt geladenen Liste: Änderungen werden gesendet, sobald die Verbindung wieder da ist
 - Kategorisierte Ansicht mit Bereichs-Icons (spiegelt den in der Handy-App eingestellten Anzeigemodus)
 - Alle erledigten Items löschen (mit Bestätigungsdialog)
 - Einstellungen (URL, Token, Liste, Anzeigemodus) werden automatisch von der Handy-App übertragen — keine manuelle Konfiguration an der Uhr notwendig
 
 ### Installation
 
-Die Wear OS App ist in der gleichen APK enthalten wie die Handy-App. Sobald die Handy-App installiert ist, wird die Watch-App automatisch auf der gekoppelten Wear OS Uhr bereitgestellt, wenn beide Geräte per Bluetooth verbunden sind.
+Die Uhr-App ist eine eigene App und **nicht** in der Handy-APK enthalten. Handy- und Uhr-App müssen aus derselben Quelle stammen (beide aus Google Play oder beide von GitHub), sonst können sie keine Daten austauschen.
 
-> Die Handy-App muss **nicht geöffnet** sein, damit die Watch-App funktioniert. Die Einstellungen werden im Hintergrund auf die Uhr übertragen.
+- **Google Play:** HomeShopList auf der Uhr aus dem Play Store der Uhr installieren.
+- **GitHub:** `homeShopList-wear-<version>.apk` auf der Uhr installieren, z. B. mit `adb install`. Ein Release enthält sie nur, wenn sich die Uhr-App geändert hat; sonst die aus dem letzten Release nehmen, das sie enthält.
+
+> Die Handy-App muss **nicht geöffnet** sein, damit die Uhr-App funktioniert. Die Einstellungen werden im Hintergrund auf die Uhr übertragen.
 
 ### Kachel
 
 Zusätzlich zur App steht eine **Kachel** für das Zifferblatt-Karussell zur Verfügung.
 
-- Zeigt bis zu 7 Items direkt auf der Kachel
-- Auf ein Item tippen, um es sofort zu erledigen oder wieder zu öffnen
-- Aktualisiert sich automatisch alle 10 Minuten
-- Verwendet denselben Anzeigemodus (einfach oder kategorisiert mit Bereichs-Icons) wie die Handy-App
+- Zeigt den Listennamen, die Zahl offener Items und einen Fortschrittsring
+- Ein Tipp öffnet die Liste in der Uhr-App
+- Aktualisiert sich, wenn sich die Liste in der Handy- oder Uhr-App ändert, und regelmäßig im Hintergrund
 
 **Kachel hinzufügen:**
 
@@ -207,6 +244,6 @@ Zusätzlich zur App steht eine **Kachel** für das Zifferblatt-Karussell zur Ver
 
 ## Unterstützen
 
-Wenn dir die App gefällt und du die Weiterentwicklung unterstützen möchtest, kannst du mir auf Ko-fi einen Kaffee spendieren:
+Wenn dir die App gefällt und du die Weiterentwicklung unterstützen möchtest, kannst du mir auf Ko-fi einen Kaffee spendieren. In der App führt auch die Kaffeetasse unten in den Einstellungen dorthin:
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/robnice)

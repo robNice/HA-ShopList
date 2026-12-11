@@ -32,7 +32,8 @@ sealed interface WidgetRow {
         override val key: Long = ("h:" + area.key).hashCode().toLong()
     }
 
-    data class Item(val item: ShoppingItem) : WidgetRow {
+    /** [showIcon]: category icon of the item, like in the simple list of the app. */
+    data class Item(val item: ShoppingItem, val showIcon: Boolean = false) : WidgetRow {
         override val key: Long = ("i:" + item.id).hashCode().toLong()
     }
 
@@ -48,7 +49,10 @@ data class WidgetData(
     val offlineList: Boolean = false,
     val openCount: Int = 0,
     val rows: List<WidgetRow> = emptyList(),
-    val selectedArea: ShoppingArea = ShoppingArea.OTHER
+    val selectedArea: ShoppingArea = ShoppingArea.OTHER,
+    /** Category picker in the input bar, see [SettingsDataStore.showCategoryPicker]. */
+    val showCategoryPicker: Boolean = true,
+    val showClearCompleted: Boolean = true
 ) {
     enum class Status { NOT_CONFIGURED, LOADING, AUTH_FAILED, READY }
 
@@ -63,8 +67,12 @@ object WidgetDataSource {
         val enabledAreas: List<ShoppingArea>,
         val orderedAreas: List<ShoppingArea>,
         val categorized: Boolean,
-        val lastUsedArea: String
-    )
+        val lastUsedArea: String,
+        val showItemIcons: Boolean,
+        val showClearCompleted: Boolean
+    ) {
+        val showCategoryPicker: Boolean get() = SettingsDataStore.showsCategoryPicker(categorized, showItemIcons)
+    }
 
     private data class RepoState(
         /** Null while nothing is known about the list. */
@@ -83,13 +91,17 @@ object WidgetDataSource {
         val settings = combine(
             dataStore.activeMarket,
             dataStore.listDisplayMode,
-            dataStore.lastUsedArea
-        ) { market, mode, lastArea ->
+            dataStore.lastUsedArea,
+            dataStore.showItemIcons,
+            dataStore.showClearCompleted
+        ) { market, mode, lastArea, showItemIcons, showClearCompleted ->
             Settings(
                 enabledAreas = market.enabledAreas,
                 orderedAreas = market.areaOrder,
                 categorized = ShoppingListDisplayMode.fromStorage(mode) == ShoppingListDisplayMode.CATEGORIZED,
-                lastUsedArea = lastArea
+                lastUsedArea = lastArea,
+                showItemIcons = showItemIcons,
+                showClearCompleted = showClearCompleted
             )
         }
 
@@ -136,12 +148,13 @@ object WidgetDataSource {
                 grouped.forEach { (area, items) ->
                     if (items.isNotEmpty()) {
                         add(WidgetRow.Header(area))
-                        items.forEach { add(WidgetRow.Item(it)) }
+                        items.forEach { add(WidgetRow.Item(it, showIcon = settings.showItemIcons)) }
                     }
                 }
             } else {
-                open.forEach { add(WidgetRow.Item(it)) }
+                open.forEach { add(WidgetRow.Item(it, showIcon = settings.showItemIcons)) }
             }
+            // Completed items have no icon, like in the app
             if (completed.isNotEmpty()) {
                 add(WidgetRow.CompletedHeader(completed.size))
                 completed.forEach { add(WidgetRow.Item(it)) }
@@ -153,7 +166,9 @@ object WidgetDataSource {
             offlineList = offlineList,
             openCount = open.size,
             rows = rows,
-            selectedArea = selectedArea
+            selectedArea = selectedArea,
+            showCategoryPicker = settings.showCategoryPicker,
+            showClearCompleted = settings.showClearCompleted
         )
     }
 

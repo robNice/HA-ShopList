@@ -7,6 +7,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import de.robnice.homeshoplist.model.ListMarketLinks
 import de.robnice.homeshoplist.model.ShoppingArea
 import de.robnice.homeshoplist.model.ShoppingList
+import de.robnice.homeshoplist.model.ShoppingListDisplayMode
 import de.robnice.homeshoplist.model.ShoppingLists
 import de.robnice.homeshoplist.model.WatchListSelection
 import de.robnice.homeshoplist.model.ShoppingMarket
@@ -143,12 +144,23 @@ class SettingsDataStore(private val context: Context) {
         private val KNOWN_LISTS = stringPreferencesKey("known_lists")
         private val LAST_USED_AREA = stringPreferencesKey("last_used_area")
         private val LIST_DISPLAY_MODE = stringPreferencesKey("list_display_mode")
+        private val SHOW_CLEAR_COMPLETED = booleanPreferencesKey("show_clear_completed")
+        private val ADD_ITEMS_AT_TOP = booleanPreferencesKey("add_items_at_top")
+        /** Category icon next to each item, in both list modes. */
+        private val SHOW_ITEM_ICONS = booleanPreferencesKey("show_item_icons")
         private val UPDATE_LAST_CHECK_MILLIS = longPreferencesKey("update_last_check_millis")
         private val UPDATE_VERSION_NAME = stringPreferencesKey("update_version_name")
         private val UPDATE_TAG_NAME = stringPreferencesKey("update_tag_name")
         private val UPDATE_APK_URL = stringPreferencesKey("update_apk_url")
         private val UPDATE_RELEASE_URL = stringPreferencesKey("update_release_url")
         private val UPDATE_CHANGELOG = stringPreferencesKey("update_changelog")
+
+        /**
+         * Category picker of the input field. The categorized list always needs it; the simple list
+         * hides it together with the item icons, new items then get no category.
+         */
+        fun showsCategoryPicker(categorized: Boolean, showItemIcons: Boolean): Boolean =
+            categorized || showItemIcons
 
     }
 
@@ -180,6 +192,26 @@ class SettingsDataStore(private val context: Context) {
 
     val lastUsedArea: Flow<String> = context.dataStore.data
         .map { it[LAST_USED_AREA] ?: "" }
+
+    val showClearCompleted: Flow<Boolean> = context.dataStore.data
+        .map { it[SHOW_CLEAR_COMPLETED] ?: true }
+
+    val addItemsAtTop: Flow<Boolean> = context.dataStore.data
+        .map { it[ADD_ITEMS_AT_TOP] ?: false }
+
+    val showItemIcons: Flow<Boolean> = context.dataStore.data
+        .map { it[SHOW_ITEM_ICONS] ?: true }
+
+    /** See [showsCategoryPicker]. */
+    val showCategoryPicker: Flow<Boolean> = context.dataStore.data
+        .map {
+            showsCategoryPicker(
+                categorized = ShoppingListDisplayMode.fromStorage(it[LIST_DISPLAY_MODE] ?: "") ==
+                    ShoppingListDisplayMode.CATEGORIZED,
+                showItemIcons = it[SHOW_ITEM_ICONS] ?: true
+            )
+        }
+        .distinctUntilChanged()
 
     private val marketState: Flow<ShoppingMarkets.State> = context.dataStore.data
         .map { it.readMarketState() }
@@ -358,9 +390,17 @@ class SettingsDataStore(private val context: Context) {
         context.dataStore.edit { it.writeMarketState(markets) }
     }
 
-    suspend fun saveListDisplayMode(mode: String) {
+    suspend fun saveListPreferences(
+        mode: String,
+        showItemIcons: Boolean,
+        showClearCompleted: Boolean,
+        addItemsAtTop: Boolean
+    ) {
         context.dataStore.edit {
             it[LIST_DISPLAY_MODE] = mode
+            it[SHOW_ITEM_ICONS] = showItemIcons
+            it[SHOW_CLEAR_COMPLETED] = showClearCompleted
+            it[ADD_ITEMS_AT_TOP] = addItemsAtTop
         }
     }
 

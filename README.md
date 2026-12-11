@@ -23,6 +23,7 @@ Standalone Android app for **Home Assistant Todo Lists** with live updates via t
 - [Sort Items](#sort-items)
 - [Settings](#settings)
 - [Delete Completed Items](#delete-completed-items)
+- [Home Screen Widgets](#home-screen-widgets)
 - [Wear OS Companion App](#wear-os-companion-app)
 - [Screenshots](#screenshots)
 - [Support](#support)
@@ -136,6 +137,14 @@ You can choose whether the list is shown as:
 - **Simple**
 - **Categorized**
 
+### More list options
+
+- **Show category icon next to the item:** when off, the icons next to the items disappear. In the simple view the category picker next to the input field goes too, and new items are added without a category.
+- **Position of new items:** **Top** or **Bottom**. Top also moves new items to the start of the list in Home Assistant if the list supports reordering, including items added offline. In the categorized view they come first or last within their category.
+- **Show “Clear completed” button:** shows or hides the button in the app and in the widgets.
+
+These options also apply to the home screen widgets and are applied with **Save**.
+
 ### Area editor
 
 The area editor lets you:
@@ -157,6 +166,28 @@ Steps:
 
 All completed items will then be removed from the list.
 
+---
+
+## Home Screen Widgets
+
+Four widgets bring the list to your home screen: long-press the home screen → **Widgets** → **HomeShopList**. All of them show the app's current list and can be resized.
+
+- **Shopping list:** list with input field, category choice and list switch
+- **List:** just the shopping list
+- **Quick add:** just the input field with category choice
+- **List switch:** shows the current list with the number of open items and switches it
+
+### Using the widgets
+
+- Tap the box to tick an item off or back on. **Clear completed** removes the completed items after a confirmation.
+- Tap the input field to add items right over the widget, with suggestions from your product history. It stays open, so you can add several items in a row.
+- Tap the list name to switch the list. The switch applies to the app and all widgets.
+- Colors and opacity can be set for each widget when adding it, or later from the widget menu if your launcher supports it.
+- While the app is running, the widgets update right away. Otherwise they update when you use them and about every 30 minutes.
+- **Live updates:** “Shopping list” and “List” have this switch in their widget settings. While the phone is unlocked, changes appear within seconds. When it is off, the refresh button at the top of the widget reloads the list.
+- The list options from the settings (category icons and category choice, position of new items, “Clear completed”) apply to the widgets too.
+
+---
 
 ## Wear OS Companion App
 
@@ -214,6 +245,6 @@ In addition to the app, a **tile** is available for the watch face carousel.
 
 ## Support
 
-If you like the app and want to support its development, you can buy me a coffee on Ko-fi:
+If you like the app and want to support its development, you can buy me a coffee on Ko-fi. In the app, the coffee cup at the bottom of the settings leads there too:
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/robnice)

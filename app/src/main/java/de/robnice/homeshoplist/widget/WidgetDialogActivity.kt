@@ -232,6 +232,8 @@ private fun AddItemDialog(onClose: () -> Unit, onOpenApp: () -> Unit) {
     val config by remember { ListConfig.observe(dataStore) }.collectAsState(initial = null)
     val market by dataStore.activeMarket.collectAsState(initial = null)
     val lastUsedArea by dataStore.lastUsedArea.collectAsState(initial = null)
+    val addItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
+    val showCategoryPicker by dataStore.showCategoryPicker.collectAsState(initial = true)
 
     var repo by remember { mutableStateOf<ShoppingRepository?>(null) }
     var repoChecked by remember { mutableStateOf(false) }
@@ -256,17 +258,17 @@ private fun AddItemDialog(onClose: () -> Unit, onOpenApp: () -> Unit) {
     }.collectAsState(initial = emptyList())
     val focusRequester = remember { FocusRequester() }
 
-    fun add(name: String, area: ShoppingArea) {
+    fun add(name: String, area: ShoppingArea?) {
         val target = repo ?: return
         val trimmed = name.trim()
         if (trimmed.isBlank()) return
-        target.addItem(trimmed, area)
+        target.addItem(trimmed, area, atTop = addItemsAtTop)
         PendingSyncWorker.enqueueIfNeeded(context)
-        selectedArea = area
+        if (area != null) selectedArea = area
         lastAdded = trimmed
         text = ""
         scope.launch {
-            dataStore.saveLastUsedArea(area.key)
+            if (area != null) dataStore.saveLastUsedArea(area.key)
             // Redraw now, while the app is still in the foreground
             WidgetUpdater.updateAll(context)
         }
@@ -288,7 +290,8 @@ private fun AddItemDialog(onClose: () -> Unit, onOpenApp: () -> Unit) {
             return@DialogCard
         }
 
-        val area = selectedArea ?: resolveArea(lastUsedArea, enabledAreas)
+        // Without categories the picker is hidden, so its choice must not be used unseen
+        val area = (selectedArea ?: resolveArea(lastUsedArea, enabledAreas)).takeIf { showCategoryPicker }
         // Same input row as in the app: field, category, add button
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
@@ -313,11 +316,13 @@ private fun AddItemDialog(onClose: () -> Unit, onOpenApp: () -> Unit) {
                     .weight(1f)
                     .focusRequester(focusRequester)
             )
-            AreaMenuButton(
-                selectedArea = area,
-                areas = enabledAreas,
-                onAreaSelected = { selectedArea = it }
-            )
+            if (area != null) {
+                AreaMenuButton(
+                    selectedArea = area,
+                    areas = enabledAreas,
+                    onAreaSelected = { selectedArea = it }
+                )
+            }
             Spacer(Modifier.width(12.dp))
             IconButton(
                 onClick = { add(text, area) },
@@ -481,6 +486,13 @@ private fun ListDialog(onClose: () -> Unit) {
 private fun ClearCompletedDialog(onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val dataStore = remember { SettingsDataStore(context.applicationContext) }
+    val showClearCompleted by dataStore.showClearCompleted.collectAsState(initial = null)
+    LaunchedEffect(showClearCompleted) {
+        if (showClearCompleted == false) onClose()
+    }
+    if (showClearCompleted != true) return
+
     var busy by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onClose,

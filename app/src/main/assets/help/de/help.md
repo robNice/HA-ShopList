@@ -11,6 +11,7 @@ ShopList zeigt eine Einkaufsliste aus Home Assistant – oder eine Offline-Liste
 - Neue Artikel gibst du im Feld „Neuer Eintrag“ ein. Vorschläge kommen aus deiner Produkthistorie. Das „?“ neben dem Feld wählt den Bereich im Laden, „+“ fügt den Artikel hinzu.
 - Ein Tipp auf das Kästchen hakt einen Artikel ab. Ein Tipp auf den Namen bearbeitet ihn, auch seinen Bereich.
 - Lange drücken und ziehen sortiert die Liste. Erledigte Artikel sammeln sich unten und werden mit „Erledigte löschen“ entfernt.
+- Ob neue Artikel oben oder unten landen, ob die Kategorie-Icons und das „?“ erscheinen und ob „Erledigte löschen“ angezeigt wird, stellst du im Reiter „Listen“ ein.
 
 ### Liste wechseln
 
@@ -48,6 +49,9 @@ Die Einstellungen haben fünf Reiter. Du wechselst per Tipp auf ein Symbol oder 
 ![Reiter Listen](settings_lists.webp)
 
 - Listenanzeige: „Simpel“ zeigt eine flache Liste, „Kategorisiert“ gruppiert die Artikel nach Bereichen in der Reihenfolge des aktiven Markts.
+- „Kategorie-Icon neben dem Produkt anzeigen“: Ausgeschaltet verschwinden die Icons neben den Artikeln. Bei „Simpel“ entfällt dann auch das „?“ am Eingabefeld, und neue Artikel bekommen keinen Bereich.
+- „Position neuer Einträge“: „Oben“ oder „Unten“. „Oben“ setzt neue Artikel auch in Home Assistant an den Anfang, sofern die Liste das Umsortieren unterstützt – auch offline hinzugefügte. Bei „Kategorisiert“ stehen sie zuerst bzw. zuletzt in ihrem Bereich.
+- Der Schalter für „Erledigte löschen“ blendet diese Schaltfläche in der App und in den Widgets ein oder aus. Auch diese Einstellungen übernimmst du mit „Speichern“.
 - Deine Listen: alle To-do-Listen aus Home Assistant, jeweils mit ihrem Markt.
 - Listen anlegen und löschen geht nur mit dem Token eines Administrators. Löschen lassen sich nur Listen der Integration „Lokale To-do-Liste“ – bei anderen Integrationen würde Home Assistant die ganze Integration entfernen.
 
@@ -90,6 +94,7 @@ Vier Widgets bringen die Liste auf den Startbildschirm: lange auf den Startbilds
 - Farben und Deckkraft stellst du für jedes Widget beim Hinzufügen ein. Später geht das über das Widget-Menü, wenn dein Launcher es unterstützt.
 - Solange die App läuft, aktualisieren sich die Widgets sofort. Sonst beim Antippen und etwa alle 30 Minuten.
 - Für schnellere Änderungen gibt es bei „Einkaufsliste“ und „Liste“ in den Widget-Einstellungen den Schalter „Live aktualisieren“: Solange das Handy entsperrt ist, erscheinen Änderungen innerhalb von Sekunden. Ist er aus, lädt der Aktualisieren-Knopf oben im Widget die Liste neu.
+- Die Einstellungen aus dem Reiter „Listen“ gelten auch für die Widgets: Kategorie-Icons und Kategoriewahl, Position neuer Artikel und „Erledigte löschen“.
 
 ## Ohne Verbindung
 

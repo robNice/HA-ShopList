@@ -67,6 +67,7 @@ import androidx.glance.text.TextDecoration
 import androidx.glance.text.TextStyle
 import de.robnice.homeshoplist.MainActivity
 import de.robnice.homeshoplist.R
+import de.robnice.homeshoplist.model.ShoppingArea
 import de.robnice.homeshoplist.model.labelRes
 import de.robnice.homeshoplist.ui.theme.DarkColorScheme
 import de.robnice.homeshoplist.ui.theme.LightColorScheme
@@ -490,6 +491,7 @@ private fun InputBar(data: WidgetData, showListName: Boolean, standalone: Boolea
         setOnClickPendingIntent(R.id.widget_input_bar, add)
         setOnClickPendingIntent(R.id.widget_input_add, add)
         setOnClickPendingIntent(R.id.widget_input_area, dialogPendingIntent(context, WidgetDialogActivity.MODE_AREA))
+        setViewVisibility(R.id.widget_input_area, if (data.showCategoryPicker) View.VISIBLE else View.GONE)
     }
     AndroidRemoteViews(
         remoteViews = views,
@@ -536,7 +538,8 @@ private fun ItemList(data: WidgetData) {
                     when (row) {
                         is WidgetRow.Header -> CategoryHeader(row)
 
-                        is WidgetRow.CompletedHeader -> CompletedHeader(row.count, completedExpanded)
+                        is WidgetRow.CompletedHeader ->
+                            CompletedHeader(row.count, completedExpanded, data.showClearCompleted)
 
                         is WidgetRow.Item -> ItemRow(row)
                     }
@@ -582,19 +585,17 @@ private fun Divider(default: Int, modifier: GlanceModifier) {
 
 /** Like in the app: a line above, the name expands or collapses the completed items. */
 @Composable
-private fun CompletedHeader(count: Int, expanded: Boolean) {
+private fun CompletedHeader(count: Int, expanded: Boolean, showClearCompleted: Boolean) {
     Column(modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 4.dp).padding(top = 10.dp)) {
         Divider(R.color.widget_section_divider, GlanceModifier.fillMaxWidth())
-        CompletedHeaderRow(count, expanded)
+        CompletedHeaderRow(count, expanded, showClearCompleted)
     }
 }
 
 @Composable
-private fun CompletedHeaderRow(count: Int, expanded: Boolean) {
+private fun CompletedHeaderRow(count: Int, expanded: Boolean, showClearCompleted: Boolean) {
     val context = LocalContext.current
-    val colors = GlanceTheme.colors
     val style = widgetStyle()
-    val clearColor = style.provider(WidgetColor.TEXT) { it.primary }
     Row(
         modifier = GlanceModifier.fillMaxWidth().padding(top = 2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -614,20 +615,22 @@ private fun CompletedHeaderRow(count: Int, expanded: Boolean) {
                     actionRunCallback<ExpandCompletedAction>(actionParametersOf(ExpandCompletedKey to !expanded))
                 )
         )
-        // Asks for confirmation in the dialog, like the app does
-        Row(
-            modifier = GlanceModifier
-                .padding(horizontal = 6.dp, vertical = 6.dp)
-                .clickable(dialogAction(WidgetDialogActivity.MODE_CLEAR_COMPLETED)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(R.drawable.ic_widget_delete, size = 16, tint = clearColor)
-            Spacer(GlanceModifier.width(4.dp))
-            Text(
-                text = context.getString(R.string.clear_completed),
-                maxLines = 1,
-                style = TextStyle(color = clearColor, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-            )
+        if (showClearCompleted) {
+            val clearColor = style.provider(WidgetColor.TEXT) { it.primary }
+            Row(
+                modifier = GlanceModifier
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
+                    .clickable(dialogAction(WidgetDialogActivity.MODE_CLEAR_COMPLETED)),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(R.drawable.ic_widget_delete, size = 16, tint = clearColor)
+                Spacer(GlanceModifier.width(4.dp))
+                Text(
+                    text = context.getString(R.string.clear_completed),
+                    maxLines = 1,
+                    style = TextStyle(color = clearColor, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                )
+            }
         }
     }
 }
@@ -690,12 +693,17 @@ private fun ItemRow(row: WidgetRow.Item) {
             Text(
                 text = item.name,
                 maxLines = 2,
+                modifier = GlanceModifier.defaultWeight(),
                 style = TextStyle(
                     color = textColor,
                     fontSize = 14.sp,
                     textDecoration = if (item.complete) TextDecoration.LineThrough else TextDecoration.None
                 )
             )
+            if (row.showIcon) {
+                Spacer(GlanceModifier.width(8.dp))
+                Text(text = (item.area ?: ShoppingArea.OTHER).emoji, style = TextStyle(fontSize = 16.sp))
+            }
         }
     }
 }

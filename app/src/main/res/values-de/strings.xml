@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Listenanzeige</string>
     <string name="list_display_mode_simple">Simpel</string>
     <string name="list_display_mode_categorized">Kategorisiert</string>
+    <string name="show_item_icons">Kategorie-Icon neben dem Produkt anzeigen</string>
+    <string name="new_item_position">Position neuer Einträge</string>
+    <string name="new_item_position_top">Oben</string>
+    <string name="new_item_position_bottom">Unten</string>
+    <string name="show_clear_completed">Schaltfläche „Erledigte löschen“ anzeigen</string>
     <string name="loading_failed">Laden fehlgeschlagen</string>
     <string name="loading_lists">Listen werden geladen</string>
     <string name="error_list_not_loaded">Listen konnten nicht geladen werden</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Alle gespeicherten Produktvorschläge auf diesem Gerät löschen?</string>
     <string name="product_history_clear_confirm">Löschen</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
-    <string name="support_kofi">Unterstützen</string>
+    <string name="support_dialog_title">HomeShopList unterstützen</string>
+    <string name="support_dialog_body_1">HomeShopList ist ein Herzensprojekt, das ich in meiner Freizeit entwickle und pflege. Ich finde, nützliche Software braucht nicht immer ein Preisschild.</string>
+    <string name="support_dialog_body_2">Wenn dir HomeShopList gefällt und du deine Wertschätzung zeigen möchtest, kannst du meine Arbeit freiwillig mit einem Kaffee auf Ko-fi unterstützen.</string>
+    <string name="support_dialog_body_3">Deine Unterstützung wird nie erwartet, aber immer geschätzt.</string>
+    <string name="support_dialog_body_4">Danke, dass du HomeShopList nutzt!</string>
+    <string name="support_dialog_button">Unterstütze mich auf Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi wird in deinem Webbrowser geöffnet.</string>
+    <string name="support_dialog_close">Schließen</string>
     <string name="close">Schließen</string>
     <string name="help_link_label">Hilfe</string>
     <string name="help_notifications_title">Benachrichtigungen</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Produkthistorie</string>
     <string name="help_product_history_text">Die App speichert bereits verwendete Produktnamen lokal auf diesem Gerät, um beim Hinzufügen neuer Einträge Autovervollständigung anzubieten. Beim Löschen der Historie werden nur diese lokalen Vorschläge entfernt.</string>
     <string name="help_list_display_mode_title">Listenanzeige</string>
-    <string name="help_list_display_mode_text">Simpel zeigt alle Einträge in einer Liste. Kategorisiert gruppiert die Einträge nach Ladenbereichen in der unten festgelegten Reihenfolge.</string>
+    <string name="help_list_display_mode_text">Simpel zeigt alle Einträge in einer Liste. Kategorisiert gruppiert die Einträge nach Ladenbereichen in der unten festgelegten Reihenfolge. Der Schalter darunter blendet das Kategorie-Icon neben jedem Eintrag aus. Bei Simpel verschwindet dann auch die Kategorieauswahl, und neue Einträge bekommen keine Kategorie.</string>
     <string name="help_backup_title">Sichern und wiederherstellen</string>
     <string name="help_backup_text">Exportiert die ausgewählten Daten (Verbindung, Kategorie-Einstellungen, Produkthistorie) in eine passwortverschlüsselte Datei. Beim Wiederherstellen wählst du aus, welche Teile der Sicherung importiert werden. Das Passwort wird nicht gespeichert – ohne es lässt sich die Sicherung nicht öffnen.</string>
     <string name="help_updates_title">Aktualisierungen</string>
