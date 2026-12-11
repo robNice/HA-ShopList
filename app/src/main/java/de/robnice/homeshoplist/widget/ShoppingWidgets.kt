@@ -67,6 +67,7 @@ import androidx.glance.text.TextDecoration
 import androidx.glance.text.TextStyle
 import de.robnice.homeshoplist.MainActivity
 import de.robnice.homeshoplist.R
+import de.robnice.homeshoplist.model.ShoppingArea
 import de.robnice.homeshoplist.model.labelRes
 import de.robnice.homeshoplist.ui.theme.DarkColorScheme
 import de.robnice.homeshoplist.ui.theme.LightColorScheme
@@ -490,6 +491,7 @@ private fun InputBar(data: WidgetData, showListName: Boolean, standalone: Boolea
         setOnClickPendingIntent(R.id.widget_input_bar, add)
         setOnClickPendingIntent(R.id.widget_input_add, add)
         setOnClickPendingIntent(R.id.widget_input_area, dialogPendingIntent(context, WidgetDialogActivity.MODE_AREA))
+        setViewVisibility(R.id.widget_input_area, if (data.showCategoryPicker) View.VISIBLE else View.GONE)
     }
     AndroidRemoteViews(
         remoteViews = views,
@@ -691,12 +693,17 @@ private fun ItemRow(row: WidgetRow.Item) {
             Text(
                 text = item.name,
                 maxLines = 2,
+                modifier = GlanceModifier.defaultWeight(),
                 style = TextStyle(
                     color = textColor,
                     fontSize = 14.sp,
                     textDecoration = if (item.complete) TextDecoration.LineThrough else TextDecoration.None
                 )
             )
+            if (row.showIcon) {
+                Spacer(GlanceModifier.width(8.dp))
+                Text(text = (item.area ?: ShoppingArea.OTHER).emoji, style = TextStyle(fontSize = 16.sp))
+            }
         }
     }
 }

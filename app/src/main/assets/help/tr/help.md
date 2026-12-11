@@ -11,6 +11,7 @@ ShopList, Home Assistant’taki bir alışveriş listesini ya da yalnızca bu ci
 - Yeni ögeleri “Yeni öge” alanına yazın. Öneriler ürün geçmişinizden gelir. Alanın yanındaki “?” mağaza bölümünü seçer, “+” ögeyi ekler.
 - Bir ögeyi işaretlemek için onay kutusuna dokunun. Bölümü dahil düzenlemek için adına dokunun.
 - Listeyi sıralamak için bir ögeye basılı tutup sürükleyin. Tamamlanan ögeler aşağıda toplanır ve “Tamamlananları temizle” ile kaldırılır.
+- Yeni ögelerin üste mi alta mı ekleneceğini, kategori simgelerinin ve “?” işaretinin görünüp görünmeyeceğini ve “Tamamlananları temizle” düğmesinin gösterilip gösterilmeyeceğini “Listeler” sekmesinde ayarlarsınız.
 
 ### Listeyi değiştirme
 
@@ -48,6 +49,9 @@ Ayarlarda beş sekme vardır. Bir simgeye dokunarak veya yana kaydırarak geçi�
 ![Listeler sekmesi](settings_lists.webp)
 
 - Liste görünümü: “Basit” tek bir düz liste gösterir, “Kategorize” ögeleri etkin mağazanın sırasına göre bölümlere ayırır.
+- “Ürünün yanında kategori simgesini göster”: kapalıyken ögelerin yanındaki simgeler kaybolur. “Basit” görünümde giriş alanının yanındaki “?” da kaybolur ve yeni ögeler bölümsüz eklenir.
+- “Yeni ögelerin konumu”: “En üstte” veya “En altta”. “En üstte”, liste yeniden sıralamayı destekliyorsa yeni ögeleri Home Assistant’ta da başa koyar; çevrimdışı eklenenler de dahil. “Kategorize” görünümde bölümlerinin başında veya sonunda yer alırlar.
+- “Tamamlananları temizle” anahtarı bu düğmeyi uygulamada ve widget’larda gösterir veya gizler. Bu ayarlar da “Kaydet” ile uygulanır.
 - Listeleriniz: Home Assistant’taki tüm yapılacaklar listeleri ve her birinin mağazası.
 - Liste oluşturmak ve silmek bir yöneticinin token’ını gerektirir. Yalnızca “Yerel Yapılacaklar” entegrasyonunun listeleri silinebilir – diğer entegrasyonlarda Home Assistant tüm entegrasyonu kaldırırdı.
 
@@ -90,6 +94,7 @@ Dört widget listeyi ana ekrana getirir: ana ekrana uzun basın → Widget'lar �
 - Her widget’ın renklerini ve opaklığını eklerken ayarlayın; launcher destekliyorsa daha sonra widget menüsünden de değiştirebilirsiniz.
 - Uygulama çalışırken widget'lar hemen güncellenir. Aksi halde kullandığınızda ve yaklaşık her 30 dakikada bir.
 - Değişiklikleri daha hızlı görmek için listeyi gösteren iki widget’ın ayarlarında „Canlı güncelleme“ seçeneği vardır: telefonun kilidi açıkken değişiklikler saniyeler içinde görünür. Kapalıysa widget’ın üstündeki yenileme düğmesi listeyi yeniden yükler.
+- “Listeler” sekmesindeki ayarlar widget’lar için de geçerlidir: kategori simgeleri ve kategori seçimi, yeni ögelerin konumu ve “Tamamlananları temizle”.
 
 ## Çevrimdışı
 

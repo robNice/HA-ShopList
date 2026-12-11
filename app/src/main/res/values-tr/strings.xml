@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Liste görünümü</string>
     <string name="list_display_mode_simple">Basit</string>
     <string name="list_display_mode_categorized">Kategorize</string>
+    <string name="show_item_icons">Ürünün yanında kategori simgesini göster</string>
+    <string name="new_item_position">Yeni ögelerin konumu</string>
+    <string name="new_item_position_top">En üstte</string>
+    <string name="new_item_position_bottom">En altta</string>
+    <string name="show_clear_completed">“Tamamlananları temizle” düğmesini göster</string>
     <string name="loading_failed">Yükleme başarısız</string>
     <string name="loading_lists">Listeler yükleniyor</string>
     <string name="error_list_not_loaded">Listeler yüklenemedi</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Bu cihazdaki tüm kayıtlı ürün önerileri silinsin mi?</string>
     <string name="product_history_clear_confirm">Temizle</string>
     <string name="privacy_policy">Gizlilik politikası</string>
-    <string name="support_kofi">Destek ol</string>
+    <string name="support_dialog_title">HomeShopList\'i destekle</string>
+    <string name="support_dialog_body_1">HomeShopList, boş zamanlarımda geliştirdiğim ve sürdürdüğüm bir tutku projesi. Faydalı yazılımın her zaman bir fiyat etiketine ihtiyaç duymadığına inanıyorum.</string>
+    <string name="support_dialog_body_2">HomeShopList\'i kullanmaktan keyif alıyor ve takdirinizi göstermek istiyorsanız, Ko-fi\'de bir kahve ısmarlayarak çalışmamı isteğe bağlı olarak destekleyebilirsiniz.</string>
+    <string name="support_dialog_body_3">Desteğiniz asla beklenmez, ama her zaman takdir edilir.</string>
+    <string name="support_dialog_body_4">HomeShopList\'i kullandığınız için teşekkürler!</string>
+    <string name="support_dialog_button">Beni Ko-fi\'de destekle</string>
+    <string name="support_dialog_browser_hint">Ko-fi web tarayıcınızda açılacak.</string>
+    <string name="support_dialog_close">Kapat</string>
     <string name="close">Kapat</string>
     <string name="help_link_label">Yardım</string>
     <string name="help_notifications_title">Bildirimler</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Ürün geçmişi</string>
     <string name="help_product_history_text">Uygulama, yeni ögeler eklerken otomatik tamamlama sunmak için daha önce kullanılan ürün adlarını bu cihazda yerel olarak saklar. Geçmişi temizlemek yalnızca bu yerel önerileri kaldırır.</string>
     <string name="help_list_display_mode_title">Liste görünümü</string>
-    <string name="help_list_display_mode_text">Basit, tüm öğeleri tek bir listede gösterir. Kategorize, öğeleri aşağıda belirlenen sırayla mağaza reyonlarına göre gruplar.</string>
+    <string name="help_list_display_mode_text">Basit, tüm öğeleri tek bir listede gösterir. Kategorize, öğeleri aşağıda belirlenen sırayla mağaza reyonlarına göre gruplar. Aşağıdaki anahtar her ögenin yanındaki kategori simgesini gizler. Basit görünümde kategori seçimi de kaybolur ve yeni ögeler kategorisiz eklenir.</string>
     <string name="help_backup_title">Yedekleme ve geri yükleme</string>
     <string name="help_backup_text">Seçilen verileri (bağlantı, kategori ayarları, ürün geçmişi) parolayla şifrelenmiş bir dosyaya aktarır. Geri yüklerken yedeğin hangi bölümlerinin içe aktarılacağını seçersiniz. Parola kaydedilmez – parola olmadan yedek açılamaz.</string>
     <string name="help_updates_title">Güncellemeler</string>

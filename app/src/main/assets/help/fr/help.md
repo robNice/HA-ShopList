@@ -11,6 +11,7 @@ ShopList affiche une liste de courses de Home Assistant, ou une liste hors ligne
 - Saisissez les nouveaux articles dans le champ « Nouvel élément ». Les suggestions viennent de votre historique des produits. Le « ? » à côté du champ choisit le rayon, « + » ajoute l’article.
 - Touchez la case pour cocher un article. Touchez le nom pour le modifier, y compris son rayon.
 - Appuyez longuement sur un article puis faites-le glisser pour trier la liste. Les articles terminés sont regroupés en bas et retirés avec « Supprimer les éléments terminés ».
+- Dans l’onglet « Listes », vous choisissez si les nouveaux articles vont en haut ou en bas, si les icônes de catégorie et le « ? » s’affichent et si « Supprimer les éléments terminés » apparaît.
 
 ### Changer de liste
 
@@ -48,6 +49,9 @@ Les paramètres ont cinq onglets. Touchez une icône ou balayez sur le côté po
 ![Onglet Listes](settings_lists.webp)
 
 - Affichage de la liste : « Simple » affiche une liste à plat, « Par catégories » regroupe les articles par rayon dans l’ordre du magasin actif.
+- « Afficher l’icône de catégorie à côté de l’article » : désactivé, les icônes à côté des articles disparaissent. En mode « Simple », le « ? » du champ de saisie disparaît aussi et les nouveaux articles sont ajoutés sans rayon.
+- « Position des nouveaux articles » : « En haut » ou « En bas ». « En haut » place aussi les nouveaux articles en tête dans Home Assistant si la liste permet de réordonner, y compris ceux ajoutés hors connexion. En mode « Par catégories », ils arrivent en premier ou en dernier dans leur rayon.
+- L’interrupteur de « Supprimer les éléments terminés » affiche ou masque ce bouton dans l’app et dans les widgets. Ces réglages s’appliquent eux aussi avec « Enregistrer ».
 - Vos listes : toutes les listes de tâches de Home Assistant, chacune avec son magasin.
 - Créer et supprimer des listes nécessite le jeton d’un administrateur. Seules les listes de l’intégration « Liste de tâches locale » peuvent être supprimées ; pour les autres intégrations, Home Assistant supprimerait toute l’intégration.
 
@@ -90,6 +94,7 @@ Quatre widgets placent la liste sur l’écran d’accueil : appui long sur l’
 - Réglez les couleurs et l’opacité de chaque widget lors de son ajout, ou plus tard dans le menu du widget si votre lanceur le permet.
 - Tant que l’app tourne, les widgets se mettent à jour immédiatement. Sinon, lorsque vous les utilisez et environ toutes les 30 minutes.
 - Pour voir les changements plus vite, les deux widgets avec la liste ont l’option « Mise à jour en direct » dans leurs paramètres : tant que le téléphone est déverrouillé, les modifications apparaissent en quelques secondes. Sinon, le bouton d’actualisation en haut du widget recharge la liste.
+- Les réglages de l’onglet « Listes » valent aussi pour les widgets : icônes et choix de catégorie, position des nouveaux articles et « Supprimer les éléments terminés ».
 
 ## Hors ligne
 

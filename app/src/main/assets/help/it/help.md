@@ -11,6 +11,7 @@ ShopList mostra una lista della spesa di Home Assistant, oppure una lista offlin
 - Inserisci i nuovi articoli nel campo «Nuovo elemento». I suggerimenti vengono dalla cronologia prodotti. Il «?» accanto al campo sceglie il reparto, «+» aggiunge l’articolo.
 - Tocca la casella per spuntare un articolo. Tocca il nome per modificarlo, anche il suo reparto.
 - Tieni premuto un articolo e trascinalo per ordinare la lista. Gli articoli completati finiscono in basso e si rimuovono con «Elimina completati».
+- Nella scheda «Liste» scegli se i nuovi articoli vanno in cima o in fondo, se compaiono le icone delle categorie e il «?» e se viene mostrato «Elimina completati».
 
 ### Cambiare lista
 
@@ -48,6 +49,9 @@ Le impostazioni hanno cinque schede. Cambi scheda toccando un’icona o scorrend
 ![Scheda Liste](settings_lists.webp)
 
 - Visualizzazione lista: «Semplice» mostra una lista unica, «Per categoria» raggruppa gli articoli per reparto nell’ordine del negozio attivo.
+- «Mostra l’icona della categoria accanto all’articolo»: se disattivato, le icone accanto agli articoli spariscono. In «Semplice» sparisce anche il «?» accanto al campo e i nuovi articoli vengono aggiunti senza reparto.
+- «Posizione dei nuovi articoli»: «In cima» o «In fondo». «In cima» porta i nuovi articoli all’inizio anche in Home Assistant, se la lista permette di riordinare, compresi quelli aggiunti offline. In «Per categoria» stanno primi o ultimi nel loro reparto.
+- L’interruttore di «Elimina completati» mostra o nasconde il pulsante nell’app e nei widget. Anche queste impostazioni si applicano con «Salva».
 - Le tue liste: tutte le liste di cose da fare di Home Assistant, ognuna con il suo negozio.
 - Creare ed eliminare liste richiede il token di un amministratore. Si possono eliminare solo le liste dell’integrazione «Lista di cose da fare locale»; per altre integrazioni Home Assistant rimuoverebbe l’intera integrazione.
 
@@ -90,6 +94,7 @@ Quattro widget portano la lista nella schermata Home: tieni premuto sulla scherm
 - Imposta colori e opacità di ogni widget quando lo aggiungi, o in seguito dal menu del widget se il tuo launcher lo supporta.
 - Finché l’app è in esecuzione, i widget si aggiornano subito. Altrimenti quando li usi e circa ogni 30 minuti.
 - Per vedere prima le modifiche, i due widget con la lista hanno l’opzione «Aggiornamento in tempo reale» nelle impostazioni: mentre il telefono è sbloccato, le modifiche appaiono in pochi secondi. Se è disattivata, il pulsante di aggiornamento in alto ricarica la lista.
+- Le impostazioni della scheda «Liste» valgono anche per i widget: icone e scelta della categoria, posizione dei nuovi articoli ed «Elimina completati».
 
 ## Offline
 

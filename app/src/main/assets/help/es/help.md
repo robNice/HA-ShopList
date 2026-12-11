@@ -11,6 +11,7 @@ ShopList muestra una lista de la compra de Home Assistant, o una lista sin conex
 - Escribe los artículos nuevos en el campo «Nuevo elemento». Las sugerencias salen de tu historial de productos. El «?» junto al campo elige la sección de la tienda y «+» añade el artículo.
 - Toca la casilla para marcar un artículo. Toca el nombre para editarlo, también su sección.
 - Mantén pulsado un artículo y arrástralo para ordenar la lista. Los completados se juntan abajo y se quitan con «Borrar completados».
+- En la pestaña «Listas» eliges si los artículos nuevos van arriba o abajo, si se muestran los iconos de categoría y el «?», y si aparece «Borrar completados».
 
 ### Cambiar de lista
 
@@ -48,6 +49,9 @@ Los ajustes tienen cinco pestañas. Cambias tocando un icono o deslizando de lad
 ![Pestaña Listas](settings_lists.webp)
 
 - Vista de la lista: «Simple» muestra una lista plana; «Por categorías» agrupa los artículos por sección en el orden de la tienda activa.
+- «Mostrar el icono de categoría junto al artículo»: desactivado, desaparecen los iconos junto a los artículos. En «Simple» también desaparece el «?» del campo de entrada y los artículos nuevos se añaden sin sección.
+- «Posición de los nuevos artículos»: «Arriba» o «Abajo». «Arriba» también coloca los artículos nuevos al principio en Home Assistant si la lista permite reordenar, incluso los añadidos sin conexión. En «Por categorías» quedan los primeros o los últimos de su sección.
+- El interruptor de «Borrar completados» muestra u oculta ese botón en la app y en los widgets. Estos ajustes también se aplican con «Guardar».
 - Tus listas: todas las listas de tareas de Home Assistant, cada una con su tienda.
 - Crear y eliminar listas requiere el token de un administrador. Solo se pueden eliminar listas de la integración «Lista de tareas local»; en otras integraciones Home Assistant eliminaría toda la integración.
 
@@ -90,6 +94,7 @@ Cuatro widgets llevan la lista a la pantalla de inicio: mantén pulsada la panta
 - Ajusta los colores y la opacidad de cada widget al añadirlo, o después desde el menú del widget si tu launcher lo permite.
 - Mientras la app está en marcha, los widgets se actualizan al instante. Si no, al usarlos y aproximadamente cada 30 minutos.
 - Para ver los cambios antes, los dos widgets con la lista tienen la opción «Actualizar en directo» en sus ajustes: mientras el teléfono está desbloqueado, los cambios aparecen en segundos. Si está desactivada, el botón de actualizar de la parte superior vuelve a cargar la lista.
+- Los ajustes de la pestaña «Listas» también valen para los widgets: iconos y elección de categoría, posición de los nuevos artículos y «Borrar completados».
 
 ## Sin conexión
 

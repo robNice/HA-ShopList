@@ -352,6 +352,8 @@ fun ShoppingScreen(
     val areaOrderRaw by dataStore.areaOrder.collectAsState(initial = "")
     val enabledAreasRaw by dataStore.enabledAreas.collectAsState(initial = "")
     val listDisplayModeRaw by dataStore.listDisplayMode.collectAsState(initial = "categorized")
+    val showItemIcons by dataStore.showItemIcons.collectAsState(initial = true)
+    val showCategoryPicker by dataStore.showCategoryPicker.collectAsState(initial = true)
     val showClearCompleted by dataStore.showClearCompleted.collectAsState(initial = true)
     val addItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
     val knownLists by dataStore.knownLists.collectAsState(initial = emptyList())
@@ -365,7 +367,6 @@ fun ShoppingScreen(
         ShoppingListDisplayMode.fromStorage(listDisplayModeRaw)
     }
     val effectiveListDisplayMode = listDisplayMode
-    val isCategorizedListMode = effectiveListDisplayMode == ShoppingListDisplayMode.CATEGORIZED
     var editingItemId by remember { mutableStateOf<String?>(null) }
     var showConfirmDialog by remember { mutableStateOf(false) }
     var showOfflineInfo by remember { mutableStateOf(false) }
@@ -537,6 +538,8 @@ fun ShoppingScreen(
             selectedArea = enabledAreas.firstOrNull() ?: ShoppingArea.OTHER
         }
     }
+    // Without categories the picker is hidden, so its choice must not be used unseen
+    val newItemArea: ShoppingArea? = selectedArea.takeIf { showCategoryPicker }
     val autocompleteFlow = remember(newItem, productHistoryRepository) {
         if (newItem.isBlank()) {
             flowOf(emptyList())
@@ -756,20 +759,22 @@ fun ShoppingScreen(
                                         onDone = {
                                             if (newItem.isNotBlank()) {
                                                 triggerHeaderPulse()
-                                                viewModel.addItem(newItem.trim(), selectedArea, atTop = addItemsAtTop)
+                                                viewModel.addItem(newItem.trim(), newItemArea, atTop = addItemsAtTop)
                                                 newItem = ""
                                             }
                                         }
                                     )
                                 )
 
-                                AreaMenuButton(
-                                    selectedArea = selectedArea,
-                                    areas = enabledAreas,
-                                    onAreaSelected = { area ->
-                                        selectedArea = area
-                                    }
-                                )
+                                if (showCategoryPicker) {
+                                    AreaMenuButton(
+                                        selectedArea = selectedArea,
+                                        areas = enabledAreas,
+                                        onAreaSelected = { area ->
+                                            selectedArea = area
+                                        }
+                                    )
+                                }
 
                                 Spacer(Modifier.width(12.dp))
 
@@ -777,7 +782,7 @@ fun ShoppingScreen(
                                     onClick = {
                                         if (newItem.isNotBlank()) {
                                             triggerHeaderPulse()
-                                            viewModel.addItem(newItem.trim(), selectedArea, atTop = addItemsAtTop)
+                                            viewModel.addItem(newItem.trim(), newItemArea, atTop = addItemsAtTop)
                                             newItem = ""
                                         }
                                     },
@@ -816,10 +821,12 @@ fun ShoppingScreen(
                                             canDelete = suggestion.normalizedName !in currentItemNames,
                                             onSelect = {
                                                 triggerHeaderPulse()
-                                                val suggestionArea: ShoppingArea =
-                                                    ShoppingArea.fromKey(suggestion.areaKey) ?: selectedArea
+                                                val suggestionArea: ShoppingArea? =
+                                                    ShoppingArea.fromKey(suggestion.areaKey) ?: newItemArea
                                                 viewModel.addItem(suggestion.displayName, suggestionArea, atTop = addItemsAtTop)
-                                                selectedArea = suggestionArea
+                                                if (showCategoryPicker && suggestionArea != null) {
+                                                    selectedArea = suggestionArea
+                                                }
                                                 newItem = ""
                                             },
                                             onDelete = {
@@ -1346,7 +1353,7 @@ fun ShoppingScreen(
                                                         )
                                                     }
                                                 },
-                                                showAreaMenu = isCategorizedListMode
+                                                showAreaMenu = showItemIcons
                                             )
                                         }
                                     }

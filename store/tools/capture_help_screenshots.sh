@@ -10,6 +10,7 @@
 # Usage (from the project root, Git Bash or Linux/macOS):
 #   store/tools/capture_help_screenshots.sh [language ...]     e.g. ... en de
 #   HELP_ONLY=connection store/tools/capture_help_screenshots.sh   only the "Connection" tab
+#   HELP_ONLY=lists store/tools/capture_help_screenshots.sh        only the "Lists" tab
 set -u
 export MSYS_NO_PATHCONV=1
 
@@ -110,6 +111,19 @@ wait_for() {
   return 1
 }
 
+# Settings are open: switches to the "Lists" tab and takes its screenshot
+shot_lists_tab() {
+  tap tab_lists
+  # Lists and admin check loaded; if the check came back empty, leaving the tab and coming back repeats it
+  for _ in 1 2 3; do
+    wait_for list_delete && break
+    tap tab_markets; sleep 2
+    tap tab_lists
+  done
+  sleep 1                                                    # page animation finished
+  shot "$1/settings_lists.png"
+}
+
 capture() {
   local lang=$1 locale=$2 entity=$3
   local out="$OUT/$lang" name
@@ -121,6 +135,15 @@ capture() {
   sleep 2
 
   adb shell cmd locale set-app-locales "$PKG" --locales "$locale"
+  if [ "${HELP_ONLY:-}" = lists ]; then
+    use_help_settings "$lang" "$entity" "$name"
+    start_app
+    tap open_settings; sleep 3
+    shot_lists_tab "$out"
+    stop_server
+    echo "Wrote $out"
+    return
+  fi
   if [ "${HELP_ONLY:-}" != connection ]; then
   use_help_settings "$lang" "$entity" "$name"
   start_app
@@ -131,15 +154,7 @@ capture() {
   adb shell input keyevent KEYCODE_BACK; sleep 1
 
   tap open_settings; sleep 3
-  tap tab_lists
-  # Lists and admin check loaded; if the check came back empty, leaving the tab and coming back repeats it
-  for _ in 1 2 3; do
-    wait_for list_delete && break
-    tap tab_markets; sleep 2
-    tap tab_lists
-  done
-  sleep 1                                                    # page animation finished
-  shot "$out/settings_lists.png"
+  shot_lists_tab "$out"
   tap tab_markets; sleep 2
   shot "$out/settings_markets.png"
   tap market_add; sleep 2

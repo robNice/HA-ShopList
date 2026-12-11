@@ -34,6 +34,11 @@
     <string name="list_display_mode_label">Lijstweergave</string>
     <string name="list_display_mode_simple">Eenvoudig</string>
     <string name="list_display_mode_categorized">Gecategoriseerd</string>
+    <string name="show_item_icons">Categorie-icoon naast het item tonen</string>
+    <string name="new_item_position">Positie van nieuwe items</string>
+    <string name="new_item_position_top">Bovenaan</string>
+    <string name="new_item_position_bottom">Onderaan</string>
+    <string name="show_clear_completed">Knop “Voltooide items wissen” tonen</string>
     <string name="loading_failed">Laden mislukt</string>
     <string name="loading_lists">Lijsten laden</string>
     <string name="error_list_not_loaded">Lijsten konden niet worden geladen</string>
@@ -48,7 +53,14 @@
     <string name="product_history_clear_message">Alle opgeslagen productsuggesties op dit apparaat verwijderen?</string>
     <string name="product_history_clear_confirm">Wissen</string>
     <string name="privacy_policy">Privacybeleid</string>
-    <string name="support_kofi">Steunen</string>
+    <string name="support_dialog_title">Steun HomeShopList</string>
+    <string name="support_dialog_body_1">HomeShopList is een passieproject dat ik in mijn vrije tijd ontwikkel en onderhoud. Ik vind dat nuttige software niet altijd een prijskaartje hoeft te hebben.</string>
+    <string name="support_dialog_body_2">Als je HomeShopList graag gebruikt en je waardering wilt laten zien, kun je mijn werk vrijblijvend steunen met een koffie op Ko-fi.</string>
+    <string name="support_dialog_body_3">Je steun wordt nooit verwacht, maar altijd gewaardeerd.</string>
+    <string name="support_dialog_body_4">Bedankt dat je HomeShopList gebruikt!</string>
+    <string name="support_dialog_button">Steun mij op Ko-fi</string>
+    <string name="support_dialog_browser_hint">Ko-fi wordt geopend in je webbrowser.</string>
+    <string name="support_dialog_close">Sluiten</string>
     <string name="close">Sluiten</string>
     <string name="help_link_label">Help</string>
     <string name="help_notifications_title">Meldingen</string>
@@ -64,7 +76,7 @@
     <string name="help_product_history_title">Productgeschiedenis</string>
     <string name="help_product_history_text">De app slaat eerder gebruikte productnamen lokaal op dit apparaat op om automatisch aanvullen aan te bieden wanneer je nieuwe items toevoegt. Bij het wissen van de geschiedenis worden alleen deze lokale suggesties verwijderd.</string>
     <string name="help_list_display_mode_title">Lijstweergave</string>
-    <string name="help_list_display_mode_text">Eenvoudig toont alle items in één lijst. Gecategoriseerd groepeert items per winkelafdeling in de hieronder ingestelde volgorde.</string>
+    <string name="help_list_display_mode_text">Eenvoudig toont alle items in één lijst. Gecategoriseerd groepeert items per winkelafdeling in de hieronder ingestelde volgorde. De schakelaar hieronder verbergt het categorie-icoon naast elk item. Bij Eenvoudig verdwijnt dan ook de categoriekeuze en worden nieuwe items zonder categorie toegevoegd.</string>
     <string name="help_backup_title">Back-up maken en herstellen</string>
     <string name="help_backup_text">Exporteert de geselecteerde gegevens (verbinding, categorie-instellingen, productgeschiedenis) naar een met wachtwoord versleuteld bestand. Bij het herstellen kies je welke delen van de back-up worden geïmporteerd. Het wachtwoord wordt niet opgeslagen – zonder wachtwoord kan de back-up niet worden geopend.</string>
     <string name="help_updates_title">Updates</string>

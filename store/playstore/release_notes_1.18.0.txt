@@ -1,0 +1,145 @@
+<en-US>
+• Lists settings: add new items at the top or bottom, show or hide category icons and the “Clear completed” button – also in the widgets
+• Without category icons, the simple list has no category picker either
+• Fixed: addresses starting with a capital “HTTP://” or “HTTPS://” now work
+</en-US>
+<de-DE>
+• Einstellungen „Listen“: neue Artikel oben oder unten einfügen, Kategorie-Icons und „Erledigte löschen“ ein- oder ausblenden – auch in den Widgets
+• Ohne Kategorie-Icons entfällt in der simplen Liste auch die Kategorieauswahl
+• Behoben: Adressen mit großgeschriebenem „HTTP://“ oder „HTTPS://“ funktionieren jetzt
+</de-DE>
+<ar>
+• إعدادات القوائم: إضافة العناصر الجديدة في الأعلى أو الأسفل، وإظهار أو إخفاء أيقونات الفئات وزر «مسح المكتملة» – في الأدوات أيضًا
+• بدون أيقونات الفئات لا يظهر اختيار الفئة في القائمة البسيطة أيضًا
+• تم الإصلاح: العناوين التي تبدأ بـ «HTTP://» أو «HTTPS://» بأحرف كبيرة تعمل الآن
+</ar>
+<cs-CZ>
+• Nastavení seznamů: nové položky nahoru nebo dolů, zobrazení či skrytí ikon kategorií a tlačítka „Smazat hotové“ – i ve widgetech
+• Bez ikon kategorií nemá jednoduchý seznam ani výběr kategorie
+• Opraveno: adresy začínající velkými písmeny „HTTP://“ nebo „HTTPS://“ nyní fungují
+</cs-CZ>
+<da-DK>
+• Listeindstillinger: tilføj nye varer øverst eller nederst, vis eller skjul kategoriikoner og knappen “Ryd fuldførte” – også i widgets
+• Uden kategoriikoner har den simple liste heller ikke noget kategorivalg
+• Rettet: adresser, der starter med store bogstaver “HTTP://” eller “HTTPS://”, virker nu
+</da-DK>
+<es-419>
+• Ajustes de listas: agrega artículos nuevos arriba o abajo, muestra u oculta los íconos de categoría y el botón «Borrar completados», también en los widgets
+• Sin íconos de categoría, la lista simple tampoco muestra la selección de categoría
+• Corregido: ahora funcionan las direcciones que empiezan con «HTTP://» o «HTTPS://» en mayúsculas
+</es-419>
+<es-ES>
+• Ajustes de listas: añade artículos nuevos arriba o abajo, muestra u oculta los iconos de categoría y el botón «Borrar completados», también en los widgets
+• Sin iconos de categoría, la lista simple tampoco muestra la selección de categoría
+• Corregido: ahora funcionan las direcciones que empiezan por «HTTP://» o «HTTPS://» en mayúsculas
+</es-ES>
+<fi-FI>
+• Listojen asetukset: uudet tuotteet ylös tai alas, kategoriakuvakkeet ja ”Poista valmiit” -painike näkyviin tai piiloon – myös widgeteissä
+• Ilman kategoriakuvakkeita yksinkertaisessa listassa ei ole myöskään kategorian valintaa
+• Korjattu: isoilla kirjaimilla kirjoitetut ”HTTP://”- ja ”HTTPS://”-osoitteet toimivat nyt
+</fi-FI>
+<fr-FR>
+• Réglages des listes : nouveaux articles en haut ou en bas, icônes de catégorie et bouton « Supprimer les éléments terminés » affichés ou masqués – aussi dans les widgets
+• Sans icônes de catégorie, la liste simple n’a plus de choix de catégorie non plus
+• Corrigé : les adresses commençant par « HTTP:// » ou « HTTPS:// » en majuscules fonctionnent
+</fr-FR>
+<hi-IN>
+• सूची सेटिंग: नए आइटम ऊपर या नीचे जोड़ें, श्रेणी आइकन और “पूरे हुए हटाएँ” बटन दिखाएँ या छिपाएँ – विजेट में भी
+• श्रेणी आइकन के बिना सरल सूची में श्रेणी चुनने का विकल्प भी नहीं दिखता
+• ठीक किया गया: बड़े अक्षरों में “HTTP://” या “HTTPS://” से शुरू होने वाले पते अब काम करते हैं
+</hi-IN>
+<hu-HU>
+• Listabeállítások: új tételek felülre vagy alulra, kategóriaikonok és a „Kész tételek törlése” gomb megjelenítése vagy elrejtése – a widgetekben is
+• Kategóriaikonok nélkül az egyszerű listában kategóriaválasztás sincs
+• Javítva: a nagybetűs „HTTP://” vagy „HTTPS://” kezdetű címek most működnek
+</hu-HU>
+<id>
+• Pengaturan daftar: tambahkan item baru di atas atau bawah, tampilkan atau sembunyikan ikon kategori dan tombol “Hapus yang selesai” – juga di widget
+• Tanpa ikon kategori, daftar sederhana juga tidak menampilkan pilihan kategori
+• Diperbaiki: alamat yang diawali “HTTP://” atau “HTTPS://” dengan huruf besar kini berfungsi
+</id>
+<it-IT>
+• Impostazioni delle liste: nuovi articoli in cima o in fondo, icone delle categorie e pulsante «Elimina completati» visibili o nascosti – anche nei widget
+• Senza icone delle categorie, la lista semplice non mostra nemmeno la scelta della categoria
+• Risolto: ora funzionano gli indirizzi che iniziano con «HTTP://» o «HTTPS://» in maiuscolo
+</it-IT>
+<iw-IL>
+• הגדרות רשימות: הוספת פריטים חדשים למעלה או למטה, הצגה או הסתרה של סמלי קטגוריה ושל הכפתור „ניקוי שהושלמו” – גם בווידג'טים
+• ללא סמלי קטגוריה, גם בחירת הקטגוריה לא מוצגת ברשימה הפשוטה
+• תוקן: כתובות שמתחילות ב־„HTTP://” או „HTTPS://” באותיות גדולות עובדות כעת
+</iw-IL>
+<ja-JP>
+• リストの設定：新しいアイテムを上または下に追加、カテゴリアイコンと「完了した項目を削除」ボタンの表示・非表示を設定可能（ウィジェットにも適用）
+• カテゴリアイコンをオフにすると、シンプル表示ではカテゴリ選択も非表示になります
+• 修正：大文字の「HTTP://」「HTTPS://」で始まるアドレスが使えるようになりました
+</ja-JP>
+<ko-KR>
+• 목록 설정: 새 항목을 위나 아래에 추가하고, 분류 아이콘과 “완료 항목 삭제” 버튼을 표시하거나 숨길 수 있습니다(위젯에도 적용)
+• 분류 아이콘을 끄면 단순 목록에서는 분류 선택도 사라집니다
+• 수정: 대문자 “HTTP://” 또는 “HTTPS://”로 시작하는 주소가 이제 작동합니다
+</ko-KR>
+<nl-NL>
+• Lijstinstellingen: nieuwe items bovenaan of onderaan, categorie-iconen en de knop “Voltooide items wissen” tonen of verbergen – ook in de widgets
+• Zonder categorie-iconen heeft de eenvoudige lijst ook geen categoriekeuze
+• Opgelost: adressen die met hoofdletters “HTTP://” of “HTTPS://” beginnen, werken nu
+</nl-NL>
+<no-NO>
+• Listeinnstillinger: legg til nye varer øverst eller nederst, vis eller skjul kategoriikoner og knappen «Fjern fullførte» – også i modulene
+• Uten kategoriikoner har den enkle listen heller ikke kategorivalg
+• Rettet: adresser som starter med store bokstaver «HTTP://» eller «HTTPS://», fungerer nå
+</no-NO>
+<pl-PL>
+• Ustawienia list: nowe pozycje na górze lub na dole, ikony kategorii i przycisk „Usuń zakończone” widoczne lub ukryte – także w widżetach
+• Bez ikon kategorii prosta lista nie ma też wyboru kategorii
+• Naprawiono: adresy zaczynające się od wielkich liter „HTTP://” lub „HTTPS://” teraz działają
+</pl-PL>
+<pt-BR>
+• Configurações de listas: novos itens no topo ou no final, ícones de categoria e botão “Limpar concluídos” visíveis ou ocultos – também nos widgets
+• Sem ícones de categoria, a lista simples também não mostra a seleção de categoria
+• Corrigido: endereços que começam com “HTTP://” ou “HTTPS://” em maiúsculas agora funcionam
+</pt-BR>
+<ro>
+• Setări liste: articole noi sus sau jos, afișarea sau ascunderea pictogramelor de categorie și a butonului „Șterge finalizatele” – și în widgeturi
+• Fără pictograme de categorie, lista simplă nu mai are nici alegerea categoriei
+• Remediat: adresele care încep cu „HTTP://” sau „HTTPS://” scrise cu majuscule funcționează acum
+</ro>
+<ru-RU>
+• Настройки списков: новые товары вверху или внизу, показ или скрытие значков категорий и кнопки «Очистить завершённые» – и в виджетах
+• Без значков категорий в простом списке пропадает и выбор категории
+• Исправлено: теперь работают адреса, начинающиеся с заглавных «HTTP://» или «HTTPS://»
+</ru-RU>
+<sk>
+• Nastavenia zoznamov: nové položky hore alebo dole, zobrazenie či skrytie ikon kategórií a tlačidla „Vymazať hotové“ – aj vo widgetoch
+• Bez ikon kategórií nemá jednoduchý zoznam ani výber kategórie
+• Opravené: adresy začínajúce veľkými písmenami „HTTP://“ alebo „HTTPS://“ teraz fungujú
+</sk>
+<sv-SE>
+• Listinställningar: lägg till nya varor överst eller nederst, visa eller dölj kategoriikoner och knappen ”Rensa klara” – även i widgetarna
+• Utan kategoriikoner har den enkla listan inte heller något kategorival
+• Åtgärdat: adresser som börjar med versalerna ”HTTP://” eller ”HTTPS://” fungerar nu
+</sv-SE>
+<th>
+• การตั้งค่ารายการ: เพิ่มรายการใหม่ไว้บนสุดหรือล่างสุด แสดงหรือซ่อนไอคอนหมวดหมู่และปุ่ม “ล้างรายการที่เสร็จแล้ว” – ในวิดเจ็ตด้วย
+• เมื่อปิดไอคอนหมวดหมู่ รายการแบบง่ายจะไม่มีการเลือกหมวดหมู่ด้วย
+• แก้ไขแล้ว: ที่อยู่ที่ขึ้นต้นด้วย “HTTP://” หรือ “HTTPS://” ตัวพิมพ์ใหญ่ใช้งานได้แล้ว
+</th>
+<tr-TR>
+• Liste ayarları: yeni ögeleri en üste veya en alta ekleyin, kategori simgelerini ve “Tamamlananları temizle” düğmesini gösterin veya gizleyin – widget'larda da
+• Kategori simgeleri kapalıyken basit listede kategori seçimi de olmaz
+• Düzeltildi: büyük harfle “HTTP://” veya “HTTPS://” ile başlayan adresler artık çalışıyor
+</tr-TR>
+<uk>
+• Налаштування списків: нові товари вгорі чи внизу, показ або приховування значків категорій і кнопки «Очистити виконані» – і у віджетах
+• Без значків категорій у простому списку зникає й вибір категорії
+• Виправлено: тепер працюють адреси, що починаються з великих «HTTP://» або «HTTPS://»
+</uk>
+<vi>
+• Cài đặt danh sách: thêm mục mới ở trên cùng hoặc dưới cùng, hiện hoặc ẩn biểu tượng danh mục và nút “Xóa mục đã xong” – cả trong tiện ích
+• Khi tắt biểu tượng danh mục, danh sách đơn giản cũng không có phần chọn danh mục
+• Đã sửa: địa chỉ bắt đầu bằng “HTTP://” hoặc “HTTPS://” viết hoa nay hoạt động
+</vi>
+<zh-CN>
+• 清单设置：新条目可添加到顶部或底部，可显示或隐藏类别图标和“清除已完成”按钮（小部件同样适用）
+• 关闭类别图标后，简单清单中也不再显示类别选择
+• 修复：以大写“HTTP://”或“HTTPS://”开头的地址现在可以使用
+</zh-CN>

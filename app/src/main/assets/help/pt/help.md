@@ -11,6 +11,7 @@ O ShopList mostra uma lista de compras do Home Assistant – ou uma lista offlin
 - Digite novos itens no campo “Novo item”. As sugestões vêm do seu histórico de produtos. O “?” ao lado do campo escolhe a seção da loja e o “+” adiciona o item.
 - Toque na caixa de seleção para marcar um item. Toque no nome para editá-lo, inclusive a seção.
 - Mantenha um item pressionado e arraste-o para ordenar a lista. Os itens concluídos ficam embaixo e são removidos com “Limpar concluídos”.
+- Na aba “Listas” você define se os novos itens vão para o topo ou para o final, se os ícones de categoria e o “?” aparecem e se “Limpar concluídos” é exibido.
 
 ### Mudar de lista
 
@@ -48,6 +49,9 @@ As configurações têm cinco guias. Mude tocando em um ícone ou deslizando par
 ![Guia Listas](settings_lists.webp)
 
 - Exibição da lista: “Simples” mostra uma lista única, “Categorizado” agrupa os itens por seção na ordem da loja ativa.
+- “Mostrar o ícone da categoria ao lado do item”: desligado, os ícones ao lado dos itens somem. Em “Simples”, o “?” ao lado do campo também some e os novos itens são adicionados sem seção.
+- “Posição dos novos itens”: “No topo” ou “No final”. “No topo” também coloca os novos itens no início no Home Assistant se a lista permitir reordenar, inclusive os adicionados offline. Em “Categorizado”, eles ficam em primeiro ou em último na sua seção.
+- O interruptor de “Limpar concluídos” mostra ou oculta esse botão no app e nos widgets. Essas configurações também são aplicadas com “Salvar”.
 - Suas listas: todas as listas de tarefas do Home Assistant, cada uma com sua loja.
 - Criar e excluir listas exige o token de um administrador. Só podem ser excluídas listas da integração “Lista de tarefas local” – em outras integrações o Home Assistant removeria a integração inteira.
 
@@ -90,6 +94,7 @@ Quatro widgets levam a lista para a tela inicial: toque e segure na tela inicial
 - Ajuste as cores e a opacidade de cada widget ao adicioná-lo ou depois, no menu do widget, se o seu launcher permitir.
 - Enquanto o app está em execução, os widgets são atualizados na hora. Caso contrário, ao usá-los e a cada 30 minutos, aproximadamente.
 - Para ver as alterações mais rápido, os dois widgets com a lista têm a opção “Atualização ao vivo” nas configurações: enquanto o celular está desbloqueado, as alterações aparecem em segundos. Se estiver desativada, o botão de atualizar no topo do widget recarrega a lista.
+- As configurações da aba “Listas” também valem para os widgets: ícones e escolha de categoria, posição dos novos itens e “Limpar concluídos”.
 
 ## Offline
 

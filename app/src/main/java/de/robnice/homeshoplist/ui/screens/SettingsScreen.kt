@@ -21,7 +21,10 @@ import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -94,6 +97,8 @@ import de.robnice.homeshoplist.model.ShoppingMarkets
 import de.robnice.homeshoplist.model.ShoppingListDisplayMode
 import de.robnice.homeshoplist.model.label
 import de.robnice.homeshoplist.ui.navigation.Screen
+import de.robnice.homeshoplist.ui.components.KOFI_URL
+import de.robnice.homeshoplist.ui.components.SupportDialog
 import de.robnice.homeshoplist.ui.util.t
 import de.robnice.homeshoplist.util.normalizeHaUrl
 import kotlinx.coroutines.CancellationException
@@ -216,6 +221,7 @@ fun SettingsScreen(
     val storedMarkets by dataStore.markets.collectAsState(initial = null)
     val storedActiveMarket by dataStore.activeMarket.collectAsState(initial = null)
     val storedListDisplayMode by dataStore.listDisplayMode.collectAsState(initial = "categorized")
+    val storedShowItemIcons by dataStore.showItemIcons.collectAsState(initial = true)
     val storedShowClearCompleted by dataStore.showClearCompleted.collectAsState(initial = true)
     val storedAddItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
     val notificationsEnabled by dataStore.notificationsEnabled.collectAsState(initial = true)
@@ -266,6 +272,9 @@ fun SettingsScreen(
     var token by remember { mutableStateOf("") }
     var offlineMode by remember { mutableStateOf(false) }
     var listDisplayMode by remember { mutableStateOf(ShoppingListDisplayMode.CATEGORIZED) }
+    var showItemIcons by rememberSaveable(storedShowItemIcons) {
+        mutableStateOf(storedShowItemIcons)
+    }
     var showClearCompleted by rememberSaveable(storedShowClearCompleted) {
         mutableStateOf(storedShowClearCompleted)
     }
@@ -282,6 +291,7 @@ fun SettingsScreen(
     val enabledAreasDraft = editingMarket?.enabledAreas ?: ShoppingArea.entries.toList()
     var showHistoryClearDialog by remember { mutableStateOf(false) }
     var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showSupportDialog by remember { mutableStateOf(false) }
     var showUpdateChangelogDialog by remember { mutableStateOf(false) }
     var selectedHelpTopic by remember { mutableStateOf<SettingsHelpTopic?>(null) }
     var privacyText by remember { mutableStateOf("") }
@@ -409,7 +419,12 @@ fun SettingsScreen(
             if (marketsDraft.isNotEmpty()) {
                 dataStore.saveMarkets(marketsDraft)
             }
-            dataStore.saveListPreferences(listDisplayMode.storageValue, showClearCompleted, addItemsAtTop)
+            dataStore.saveListPreferences(
+                mode = listDisplayMode.storageValue,
+                showItemIcons = showItemIcons,
+                showClearCompleted = showClearCompleted,
+                addItemsAtTop = addItemsAtTop
+            )
             // The watch gets the saved values via WearSettingsPublisher.publishOnChange
             navController.navigate(Screen.Shopping.route) {
                 popUpTo(navController.graph.findStartDestination().id) {
@@ -575,7 +590,16 @@ fun SettingsScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
+                        SettingSwitchRow(
+                            text = t(R.string.show_item_icons),
+                            checked = showItemIcons,
+                            onCheckedChange = { showItemIcons = it }
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+                        HorizontalDivider()
+                        Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = t(R.string.new_item_position),
                             style = MaterialTheme.typography.bodyLarge
@@ -594,24 +618,11 @@ fun SettingsScreen(
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .toggleable(
-                                    value = showClearCompleted,
-                                    role = Role.Switch,
-                                    onValueChange = { showClearCompleted = it }
-                                ),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = t(R.string.show_clear_completed),
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                            Switch(checked = showClearCompleted, onCheckedChange = null)
-                        }
+                        SettingSwitchRow(
+                            text = t(R.string.show_clear_completed),
+                            checked = showClearCompleted,
+                            onCheckedChange = { showClearCompleted = it }
+                        )
 
                         Spacer(modifier = Modifier.height(16.dp))
                         HorizontalDivider()
@@ -977,26 +988,15 @@ fun SettingsScreen(
                     Text(t(R.string.privacy_policy))
                 }
 
-                TextButton(
-                    onClick = {
-                        try {
-                            context.startActivity(
-                                Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/robnice"))
-                            )
-                        } catch (_: ActivityNotFoundException) {
-                        }
-                    },
-                    modifier = Modifier.requiredHeightIn(min = 24.dp),
-                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_kofi),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(t(R.string.support_kofi))
-                }
+                Image(
+                    painter = painterResource(R.drawable.ic_kofi),
+                    contentDescription = t(R.string.support_dialog_title),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { showSupportDialog = true }
+                        .padding(4.dp)
+                        .height(20.dp)
+                )
 
                 Text(
                     text = "v${BuildConfig.VERSION_NAME.removeSuffix("-mobile")}",
@@ -1117,6 +1117,19 @@ fun SettingsScreen(
         )
     }
 
+    if (showSupportDialog) {
+        SupportDialog(
+            onOpenKofi = {
+                showSupportDialog = false
+                try {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(KOFI_URL)))
+                } catch (_: ActivityNotFoundException) {
+                }
+            },
+            onDismiss = { showSupportDialog = false }
+        )
+    }
+
     if (showUpdateChangelogDialog) {
         AlertDialog(
             onDismissRequest = { showUpdateChangelogDialog = false },
@@ -1157,6 +1170,33 @@ fun SettingsScreen(
                 }
             }
         )
+    }
+}
+
+/** A label with a switch; the whole row toggles. */
+@Composable
+private fun SettingSwitchRow(
+    text: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            ),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
