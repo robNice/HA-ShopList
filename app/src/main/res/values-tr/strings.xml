@@ -327,4 +327,8 @@
         <item quantity="one">%d açık öge</item>
         <item quantity="other">%d açık öge</item>
     </plurals>
+    <string name="settings_card_appearance">Görünüm</string>
+    <string name="settings_card_list_behavior">Liste davranışı</string>
+    <string name="new_items_label">Yeni ögeler</string>
+    <string name="help_list_behavior_text">Yeni ögeler: Yeni ögelerin listenin başına mı sonuna mı ekleneceğini seçin.\n\n“Tamamlananları temizle”: Listenin altında, işaretli tüm ögeleri tek seferde kaldıran düğmeyi gösterir veya gizler.</string>
 </resources>

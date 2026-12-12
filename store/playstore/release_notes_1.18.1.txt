@@ -1,0 +1,116 @@
+<en-US>
+• Redesigned settings: every tab is grouped into clear cards, with a more compact “Cancel/Save” bar
+• Help updated with new screenshots in all app languages
+</en-US>
+<de-DE>
+• Neu gestaltete Einstellungen: Jeder Reiter ist übersichtlich in Karten gegliedert, die Leiste „Abbrechen/Speichern“ ist kompakter
+• Hilfe mit neuen Screenshots in allen App-Sprachen
+</de-DE>
+<ar>
+• إعدادات بتصميم جديد: كل تبويب مقسّم إلى بطاقات واضحة، مع شريط «إلغاء/حفظ» أكثر إحكامًا
+• تحديث المساعدة بلقطات شاشة جديدة بكل لغات التطبيق
+</ar>
+<cs-CZ>
+• Nově navržené nastavení: každá karta je přehledně rozdělená do bloků, lišta „Zrušit/Uložit“ je kompaktnější
+• Nápověda s novými snímky obrazovky ve všech jazycích aplikace
+</cs-CZ>
+<da-DK>
+• Nyt design af indstillingerne: hver fane er opdelt i overskuelige kort, og bjælken “Annuller/Gem” er mere kompakt
+• Hjælpen er opdateret med nye skærmbilleder på alle appens sprog
+</da-DK>
+<es-419>
+• Ajustes rediseñados: cada pestaña se organiza en tarjetas claras, con una barra «Cancelar/Guardar» más compacta
+• Ayuda actualizada con nuevas capturas en todos los idiomas de la app
+</es-419>
+<es-ES>
+• Ajustes rediseñados: cada pestaña se organiza en tarjetas claras, con una barra «Cancelar/Guardar» más compacta
+• Ayuda actualizada con nuevas capturas en todos los idiomas de la app
+</es-ES>
+<fi-FI>
+• Uudistetut asetukset: jokainen välilehti on jaettu selkeisiin kortteihin, ja ”Peruuta/Tallenna”-palkki on tiiviimpi
+• Ohje päivitetty uusilla kuvakaappauksilla kaikilla sovelluksen kielillä
+</fi-FI>
+<fr-FR>
+• Paramètres repensés : chaque onglet est organisé en cartes claires, avec une barre « Annuler/Enregistrer » plus compacte
+• Aide mise à jour avec de nouvelles captures dans toutes les langues de l’app
+</fr-FR>
+<hi-IN>
+• नई डिज़ाइन वाली सेटिंग्स: हर टैब साफ़ कार्डों में बँटा है, और “रद्द करें/सहेजें” बार अब ज़्यादा कॉम्पैक्ट है
+• ऐप की सभी भाषाओं में नए स्क्रीनशॉट के साथ अपडेट की गई सहायता
+</hi-IN>
+<hu-HU>
+• Megújult beállítások: minden lap áttekinthető kártyákra tagolódik, a „Mégse/Mentés” sáv kompaktabb
+• Frissített súgó új képernyőképekkel az alkalmazás minden nyelvén
+</hu-HU>
+<id>
+• Pengaturan dengan desain baru: setiap tab dikelompokkan dalam kartu yang jelas, dengan bilah “Batal/Simpan” yang lebih ringkas
+• Bantuan diperbarui dengan tangkapan layar baru dalam semua bahasa aplikasi
+</id>
+<it-IT>
+• Impostazioni ridisegnate: ogni scheda è organizzata in riquadri chiari, con una barra «Annulla/Salva» più compatta
+• Guida aggiornata con nuovi screenshot in tutte le lingue dell’app
+</it-IT>
+<iw-IL>
+• הגדרות בעיצוב חדש: כל לשונית מחולקת לכרטיסים ברורים, וסרגל ״ביטול/שמירה״ קומפקטי יותר
+• העזרה עודכנה עם צילומי מסך חדשים בכל שפות האפליקציה
+</iw-IL>
+<ja-JP>
+• 設定のデザインを一新：各タブをわかりやすいカードに整理し、「キャンセル/保存」バーをコンパクトにしました
+• アプリの全言語でヘルプのスクリーンショットを更新
+</ja-JP>
+<ko-KR>
+• 새롭게 디자인된 설정: 각 탭을 알아보기 쉬운 카드로 정리하고 “취소/저장” 바를 더 간결하게 만들었습니다
+• 모든 앱 언어에서 새 스크린샷으로 도움말을 업데이트했습니다
+</ko-KR>
+<nl-NL>
+• Vernieuwde instellingen: elk tabblad is overzichtelijk ingedeeld in kaarten, met een compactere balk “Annuleren/Opslaan”
+• Help bijgewerkt met nieuwe schermafbeeldingen in alle app-talen
+</nl-NL>
+<no-NO>
+• Nytt design på innstillingene: hver fane er delt inn i oversiktlige kort, og «Avbryt/Lagre»-linjen er mer kompakt
+• Hjelpen er oppdatert med nye skjermbilder på alle appens språk
+</no-NO>
+<pl-PL>
+• Odświeżone ustawienia: każda karta jest przejrzyście podzielona na sekcje, a pasek „Anuluj/Zapisz” jest bardziej zwarty
+• Pomoc z nowymi zrzutami ekranu we wszystkich językach aplikacji
+</pl-PL>
+<pt-BR>
+• Configurações redesenhadas: cada aba é organizada em cartões claros, com uma barra “Cancelar/Salvar” mais compacta
+• Ajuda atualizada com novas capturas de tela em todos os idiomas do app
+</pt-BR>
+<ro>
+• Setări reproiectate: fiecare filă este organizată în carduri clare, cu o bară „Anulează/Salvează” mai compactă
+• Ajutor actualizat cu capturi de ecran noi în toate limbile aplicației
+</ro>
+<ru-RU>
+• Обновлённый дизайн настроек: каждая вкладка разделена на понятные карточки, панель «Отмена/Сохранить» стала компактнее
+• Справка обновлена: новые снимки экрана на всех языках приложения
+</ru-RU>
+<sk>
+• Prepracované nastavenia: každá karta je prehľadne rozdelená do blokov, lišta „Zrušiť/Uložiť“ je kompaktnejšia
+• Pomocník s novými snímkami obrazovky vo všetkých jazykoch aplikácie
+</sk>
+<sv-SE>
+• Ny design på inställningarna: varje flik är indelad i tydliga kort, och fältet ”Avbryt/Spara” är mer kompakt
+• Hjälpen är uppdaterad med nya skärmbilder på alla appens språk
+</sv-SE>
+<th>
+• การตั้งค่าดีไซน์ใหม่: แต่ละแท็บจัดเป็นการ์ดที่ดูง่าย และแถบ “ยกเลิก/บันทึก” กระชับขึ้น
+• อัปเดตวิธีใช้พร้อมภาพหน้าจอใหม่ในทุกภาษาของแอป
+</th>
+<tr-TR>
+• Yeniden tasarlanan ayarlar: her sekme anlaşılır kartlara ayrıldı, “İptal/Kaydet” çubuğu daha kompakt
+• Yardım, uygulamanın tüm dillerinde yeni ekran görüntüleriyle güncellendi
+</tr-TR>
+<uk>
+• Оновлений дизайн налаштувань: кожну вкладку поділено на зрозумілі картки, панель «Скасувати/Зберегти» стала компактнішою
+• Довідку оновлено: нові знімки екрана всіма мовами застосунку
+</uk>
+<vi>
+• Cài đặt được thiết kế lại: mỗi thẻ được chia thành các khối rõ ràng, thanh “Hủy/Lưu” gọn hơn
+• Trợ giúp được cập nhật với ảnh chụp màn hình mới bằng mọi ngôn ngữ của ứng dụng
+</vi>
+<zh-CN>
+• 全新设计的设置：每个标签页都整理为清晰的卡片，“取消/保存”栏更加紧凑
+• 帮助已更新，所有应用语言均配有新截图
+</zh-CN>

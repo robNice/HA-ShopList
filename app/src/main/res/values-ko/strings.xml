@@ -326,4 +326,8 @@
     <plurals name="widget_open_items">
         <item quantity="other">남은 항목 %d개</item>
     </plurals>
+    <string name="settings_card_appearance">화면 표시</string>
+    <string name="settings_card_list_behavior">목록 동작</string>
+    <string name="new_items_label">새 항목</string>
+    <string name="help_list_behavior_text">새 항목: 새 항목을 목록의 맨 위 또는 맨 아래에 추가할지 선택합니다.\n\n“완료 항목 삭제”: 체크된 항목을 한 번에 삭제하는 목록 아래 버튼을 표시하거나 숨깁니다.</string>
 </resources>

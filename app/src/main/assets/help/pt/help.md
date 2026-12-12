@@ -50,7 +50,7 @@ As configurações têm cinco guias. Mude tocando em um ícone ou deslizando par
 
 - Exibição da lista: “Simples” mostra uma lista única, “Categorizado” agrupa os itens por seção na ordem da loja ativa.
 - “Mostrar o ícone da categoria ao lado do item”: desligado, os ícones ao lado dos itens somem. Em “Simples”, o “?” ao lado do campo também some e os novos itens são adicionados sem seção.
-- “Posição dos novos itens”: “No topo” ou “No final”. “No topo” também coloca os novos itens no início no Home Assistant se a lista permitir reordenar, inclusive os adicionados offline. Em “Categorizado”, eles ficam em primeiro ou em último na sua seção.
+- “Novos itens”: “No topo” ou “No final”. “No topo” também coloca os novos itens no início no Home Assistant se a lista permitir reordenar, inclusive os adicionados offline. Em “Categorizado”, eles ficam em primeiro ou em último na sua seção.
 - O interruptor de “Limpar concluídos” mostra ou oculta esse botão no app e nos widgets. Essas configurações também são aplicadas com “Salvar”.
 - Suas listas: todas as listas de tarefas do Home Assistant, cada uma com sua loja.
 - Criar e excluir listas exige o token de um administrador. Só podem ser excluídas listas da integração “Lista de tarefas local” – em outras integrações o Home Assistant removeria a integração inteira.

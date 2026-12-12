@@ -329,4 +329,8 @@
         <item quantity="many">%d открытых элементов</item>
         <item quantity="other">%d открытого элемента</item>
     </plurals>
+    <string name="settings_card_appearance">Внешний вид</string>
+    <string name="settings_card_list_behavior">Поведение списка</string>
+    <string name="new_items_label">Новые элементы</string>
+    <string name="help_list_behavior_text">Новые элементы: выберите, добавлять ли новые элементы в начало или в конец списка.\n\n«Очистить завершённые»: показывает или скрывает кнопку под списком, которая сразу удаляет все отмеченные элементы.</string>
 </resources>

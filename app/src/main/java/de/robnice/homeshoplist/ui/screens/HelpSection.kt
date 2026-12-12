@@ -12,6 +12,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -164,11 +167,22 @@ internal fun HelpSection(scrollState: ScrollState) {
         }
     }
 
+    // Title and intro text before the first chapter form the "Help" card
+    val introEnd = blocks.indexOfFirst { it is HelpBlock.Chapter || it is HelpBlock.Contents }
+        .let { if (it < 0) blocks.size else it }
+    val introTitle = (blocks.take(introEnd).firstOrNull { it is HelpBlock.Title } as? HelpBlock.Title)?.text
+
     Column(
         modifier = Modifier.onGloballyPositioned { sectionTop = it.positionInParent().y },
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        if (introTitle != null) {
+            SettingsCard(title = introTitle, icon = Icons.AutoMirrored.Outlined.HelpOutline) {
+                blocks.take(introEnd).filterNot { it is HelpBlock.Title }.forEach { HelpBlockView(it, folder) }
+            }
+        }
         blocks.forEachIndexed { index, block ->
+            if (introTitle != null && index < introEnd) return@forEachIndexed
             val positioned = Modifier.onGloballyPositioned { headingTops[index] = it.positionInParent().y }
             when (block) {
                 is HelpBlock.Contents -> HelpContents(block.title, headings, numbers, ::scrollToHeading)
@@ -190,55 +204,57 @@ private fun HelpContents(
     numbers: Map<Int, String>,
     onSelect: (Int) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-        )
-    ) {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+    SettingsCard(title = title, icon = Icons.AutoMirrored.Filled.FormatListBulleted) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
             )
-            headings.forEach { (index, block) ->
-                val isChapter = block is HelpBlock.Chapter
-                val number = numbers[index].orEmpty()
-                val text = when (block) {
-                    is HelpBlock.Chapter -> block.text
-                    is HelpBlock.Section -> block.text
-                    else -> ""
-                }
-                val style = if (isChapter) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .clickable { onSelect(index) }
-                        .padding(start = if (isChapter) 16.dp else 32.dp, end = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = number,
-                        style = style,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.width(if (isChapter) 28.dp else 36.dp)
-                    )
-                    Text(
-                        text = text,
-                        style = style,
-                        fontWeight = if (isChapter) FontWeight.Medium else null,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                        modifier = Modifier.size(20.dp)
-                    )
+        ) {
+            Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                headings.forEachIndexed { position, (index, block) ->
+                    val isChapter = block is HelpBlock.Chapter
+                    val number = numbers[index].orEmpty()
+                    val text = when (block) {
+                        is HelpBlock.Chapter -> block.text
+                        is HelpBlock.Section -> block.text
+                        else -> ""
+                    }
+                    val style = if (isChapter) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .clickable { onSelect(index) }
+                            .padding(start = if (isChapter) 16.dp else 32.dp, end = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = number,
+                            style = style,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.width(if (isChapter) 28.dp else 36.dp)
+                        )
+                        Text(
+                            text = text,
+                            style = style,
+                            fontWeight = if (isChapter) FontWeight.Medium else null,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    if (position < headings.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant
+                        )
+                    }
                 }
             }
         }

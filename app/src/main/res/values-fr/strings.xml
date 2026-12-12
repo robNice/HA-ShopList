@@ -327,4 +327,8 @@
         <item quantity="one">%d élément ouvert</item>
         <item quantity="other">%d éléments ouverts</item>
     </plurals>
+    <string name="settings_card_appearance">Apparence</string>
+    <string name="settings_card_list_behavior">Comportement de la liste</string>
+    <string name="new_items_label">Nouveaux articles</string>
+    <string name="help_list_behavior_text">Nouveaux articles : choisissez si les nouveaux articles sont ajoutés en haut ou en bas de la liste.\n\n« Supprimer les éléments terminés » : affiche ou masque le bouton sous la liste qui supprime d\'un coup tous les articles cochés.</string>
 </resources>

@@ -16,4 +16,4 @@ New options in the "Lists" tab of the settings. They apply to the app and the ho
 - Home Assistant addresses written with a capital "HTTP://" or "HTTPS://" now work. The app and the live connection use the same address.
 
 ### Thanks
-- Thanks to fradaloisio for the pull request with the new list options and the address fix.
+- Thanks to @fradaloisio for the new list options and the address fix (#1).

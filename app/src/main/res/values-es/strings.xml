@@ -327,4 +327,8 @@
         <item quantity="one">%d elemento pendiente</item>
         <item quantity="other">%d elementos pendientes</item>
     </plurals>
+    <string name="settings_card_appearance">Apariencia</string>
+    <string name="settings_card_list_behavior">Comportamiento de la lista</string>
+    <string name="new_items_label">Nuevos artículos</string>
+    <string name="help_list_behavior_text">Nuevos artículos: elige si los nuevos artículos se añaden arriba o abajo de la lista.\n\n«Borrar completados»: muestra u oculta el botón bajo la lista que elimina de una vez todos los artículos marcados.</string>
 </resources>

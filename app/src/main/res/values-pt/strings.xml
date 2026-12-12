@@ -327,4 +327,8 @@
         <item quantity="one">%d item em aberto</item>
         <item quantity="other">%d itens em aberto</item>
     </plurals>
+    <string name="settings_card_appearance">Aparência</string>
+    <string name="settings_card_list_behavior">Comportamento da lista</string>
+    <string name="new_items_label">Novos itens</string>
+    <string name="help_list_behavior_text">Novos itens: escolha se os novos itens são adicionados no topo ou no fim da lista.\n\n“Limpar concluídos”: mostra ou oculta o botão abaixo da lista que remove de uma vez todos os itens marcados.</string>
 </resources>
