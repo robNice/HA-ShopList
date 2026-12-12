@@ -326,4 +326,8 @@ each    <string name="area_drinks">飲み物</string>
     <plurals name="widget_open_items">
         <item quantity="other">未完了 %d 件</item>
     </plurals>
+    <string name="settings_card_appearance">表示</string>
+    <string name="settings_card_list_behavior">リストの動作</string>
+    <string name="new_items_label">新しい項目</string>
+    <string name="help_list_behavior_text">新しい項目：新しい項目をリストの先頭と末尾のどちらに追加するかを選びます。\n\n「完了した項目を削除」：チェック済みの項目をまとめて削除する、リスト下のボタンの表示・非表示を切り替えます。</string>
 </resources>

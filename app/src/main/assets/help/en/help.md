@@ -50,7 +50,7 @@ The settings have five tabs. Tap an icon or swipe sideways to switch. Changes to
 
 - List display: “Simple” shows one flat list, “Categorized” groups the items by section in the order of the active store.
 - “Show category icon next to the item”: when off, the icons next to the items disappear. In “Simple”, the “?” next to the input field goes too, and new items get no section.
-- “Position of new items”: “Top” or “Bottom”. “Top” also moves new items to the start of the list in Home Assistant if the list supports reordering, including items added offline. In “Categorized” they come first or last within their section.
+- “New items”: “Top” or “Bottom”. “Top” also moves new items to the start of the list in Home Assistant if the list supports reordering, including items added offline. In “Categorized” they come first or last within their section.
 - The switch for “Clear completed” shows or hides that button in the app and in the widgets. These settings are also applied with “Save”.
 - Your lists: all to-do lists from Home Assistant, each with its store.
 - Creating and deleting lists needs the token of an administrator. Only lists of the “Local To-do” integration can be deleted – for other integrations Home Assistant would remove the whole integration.

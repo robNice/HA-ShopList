@@ -16,11 +16,11 @@ ASSETS = os.path.join(ROOT, "app", "src", "main", "assets", "help")
 CROPS = {
     "main": (0, 0, 1080, 1350),
     "list_menu": (0, 0, 1080, 900),
-    "settings_connection": (0, 0, 1080, 1200),
+    "settings_connection": (0, 0, 1080, 1340),
     "settings_lists": (0, 0, 1080, 1916),
     "settings_markets": (0, 0, 1080, 1500),
     "market_add": (0, 500, 1080, 1800),
-    "settings_data": (0, 0, 1080, 1650),
+    "settings_data": (0, 0, 1080, 1830),
 }
 # Content of these ends at a different height per language: a line of text cut by the bottom edge is dropped
 TRIM_CUT_TEXT = {"settings_lists"}

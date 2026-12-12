@@ -327,4 +327,9 @@
         <item quantity="one">%d item open</item>
         <item quantity="other">%d items open</item>
     </plurals>
+    <string name="settings_card_home_assistant" translatable="false">Home Assistant</string>
+    <string name="settings_card_appearance">Appearance</string>
+    <string name="settings_card_list_behavior">List behavior</string>
+    <string name="new_items_label">New items</string>
+    <string name="help_list_behavior_text">New items: choose whether new items are added at the top or at the bottom of the list.\n\n“Clear completed”: shows or hides the button below the list that removes all checked items at once.</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -55,7 +56,6 @@ private enum class BackupDialog { EXPORT_SELECTION, EXPORT_PASSWORD, IMPORT_PASS
 @Composable
 fun SettingsBackupSection(
     context: Context,
-    onHelpClick: () -> Unit,
     onImported: (SettingsBackupPayload, Set<BackupSection>) -> Unit
 ) {
     val service = remember(context) { SettingsBackupService(context) }
@@ -107,15 +107,14 @@ fun SettingsBackupSection(
         }
     }
 
-    SectionHeaderWithHelp(text = t(R.string.settings_backup_title), onHelpClick = onHelpClick)
-    Spacer(Modifier.height(8.dp))
+    // Title and help come from the surrounding settings card
     Text(
         text = t(R.string.settings_backup_description),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(Modifier.height(12.dp))
-    Row {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(
             onClick = {
                 selected = BackupSection.entries.toSet()
@@ -123,24 +122,23 @@ fun SettingsBackupSection(
                 errorMessage = null
                 dialog = BackupDialog.EXPORT_SELECTION
             },
-            enabled = !busy
+            enabled = !busy,
+            modifier = Modifier.weight(1f)
         ) { ButtonIconLabel(Icons.Default.Upload, t(R.string.settings_backup_export_button)) }
-        Spacer(Modifier.width(8.dp))
         OutlinedButton(
             onClick = {
                 status = null
                 errorMessage = null
                 openDocument.launch(arrayOf(SettingsBackupService.MIME_TYPE, "application/*", "*/*"))
             },
-            enabled = !busy
+            enabled = !busy,
+            modifier = Modifier.weight(1f)
         ) { ButtonIconLabel(Icons.Default.Download, t(R.string.settings_backup_import_button)) }
     }
     status?.let {
         Spacer(Modifier.height(8.dp))
         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    Spacer(Modifier.height(16.dp))
-    HorizontalDivider()
 
     when (dialog) {
         BackupDialog.EXPORT_SELECTION -> BackupSectionSelectionDialog(

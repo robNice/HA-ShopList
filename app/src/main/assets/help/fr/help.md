@@ -50,7 +50,7 @@ Les paramètres ont cinq onglets. Touchez une icône ou balayez sur le côté po
 
 - Affichage de la liste : « Simple » affiche une liste à plat, « Par catégories » regroupe les articles par rayon dans l’ordre du magasin actif.
 - « Afficher l’icône de catégorie à côté de l’article » : désactivé, les icônes à côté des articles disparaissent. En mode « Simple », le « ? » du champ de saisie disparaît aussi et les nouveaux articles sont ajoutés sans rayon.
-- « Position des nouveaux articles » : « En haut » ou « En bas ». « En haut » place aussi les nouveaux articles en tête dans Home Assistant si la liste permet de réordonner, y compris ceux ajoutés hors connexion. En mode « Par catégories », ils arrivent en premier ou en dernier dans leur rayon.
+- « Nouveaux articles » : « En haut » ou « En bas ». « En haut » place aussi les nouveaux articles en tête dans Home Assistant si la liste permet de réordonner, y compris ceux ajoutés hors connexion. En mode « Par catégories », ils arrivent en premier ou en dernier dans leur rayon.
 - L’interrupteur de « Supprimer les éléments terminés » affiche ou masque ce bouton dans l’app et dans les widgets. Ces réglages s’appliquent eux aussi avec « Enregistrer ».
 - Vos listes : toutes les listes de tâches de Home Assistant, chacune avec son magasin.
 - Créer et supprimer des listes nécessite le jeton d’un administrateur. Seules les listes de l’intégration « Liste de tâches locale » peuvent être supprimées ; pour les autres intégrations, Home Assistant supprimerait toute l’intégration.

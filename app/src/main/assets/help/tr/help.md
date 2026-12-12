@@ -50,7 +50,7 @@ Ayarlarda beş sekme vardır. Bir simgeye dokunarak veya yana kaydırarak geçi�
 
 - Liste görünümü: “Basit” tek bir düz liste gösterir, “Kategorize” ögeleri etkin mağazanın sırasına göre bölümlere ayırır.
 - “Ürünün yanında kategori simgesini göster”: kapalıyken ögelerin yanındaki simgeler kaybolur. “Basit” görünümde giriş alanının yanındaki “?” da kaybolur ve yeni ögeler bölümsüz eklenir.
-- “Yeni ögelerin konumu”: “En üstte” veya “En altta”. “En üstte”, liste yeniden sıralamayı destekliyorsa yeni ögeleri Home Assistant’ta da başa koyar; çevrimdışı eklenenler de dahil. “Kategorize” görünümde bölümlerinin başında veya sonunda yer alırlar.
+- “Yeni ögeler”: “En üstte” veya “En altta”. “En üstte”, liste yeniden sıralamayı destekliyorsa yeni ögeleri Home Assistant’ta da başa koyar; çevrimdışı eklenenler de dahil. “Kategorize” görünümde bölümlerinin başında veya sonunda yer alırlar.
 - “Tamamlananları temizle” anahtarı bu düğmeyi uygulamada ve widget’larda gösterir veya gizler. Bu ayarlar da “Kaydet” ile uygulanır.
 - Listeleriniz: Home Assistant’taki tüm yapılacaklar listeleri ve her birinin mağazası.
 - Liste oluşturmak ve silmek bir yöneticinin token’ını gerektirir. Yalnızca “Yerel Yapılacaklar” entegrasyonunun listeleri silinebilir – diğer entegrasyonlarda Home Assistant tüm entegrasyonu kaldırırdı.

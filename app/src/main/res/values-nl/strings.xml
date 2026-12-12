@@ -327,4 +327,8 @@
         <item quantity="one">%d item open</item>
         <item quantity="other">%d items open</item>
     </plurals>
+    <string name="settings_card_appearance">Weergave</string>
+    <string name="settings_card_list_behavior">Lijstgedrag</string>
+    <string name="new_items_label">Nieuwe items</string>
+    <string name="help_list_behavior_text">Nieuwe items: kies of nieuwe items bovenaan of onderaan de lijst worden toegevoegd.\n\n“Voltooide items wissen”: toont of verbergt de knop onder de lijst die alle afgevinkte items in één keer verwijdert.</string>
 </resources>

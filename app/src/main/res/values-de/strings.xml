@@ -327,4 +327,8 @@
         <item quantity="one">%d Eintrag offen</item>
         <item quantity="other">%d Einträge offen</item>
     </plurals>
+    <string name="settings_card_appearance">Darstellung</string>
+    <string name="settings_card_list_behavior">Listenverhalten</string>
+    <string name="new_items_label">Neue Einträge</string>
+    <string name="help_list_behavior_text">Neue Einträge: Lege fest, ob neue Einträge oben oder unten in der Liste landen.\n\n„Erledigte löschen“: Blendet die Schaltfläche unter der Liste ein oder aus, die alle abgehakten Einträge auf einmal entfernt.</string>
 </resources>

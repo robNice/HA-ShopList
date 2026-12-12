@@ -47,6 +47,20 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.outlined.AddBox
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.LocalOffer
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.SettingsBackupRestore
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -136,6 +150,7 @@ private enum class SettingsHelpTopic(
     Lists(R.string.help_lists_title, R.string.help_lists_text),
     ProductHistory(R.string.help_product_history_title, R.string.help_product_history_text),
     ListDisplayMode(R.string.help_list_display_mode_title, R.string.help_list_display_mode_text),
+    ListBehavior(R.string.settings_card_list_behavior, R.string.help_list_behavior_text),
     Backup(R.string.help_backup_title, R.string.help_backup_text),
     Updates(R.string.help_updates_title, R.string.help_updates_text)
 }
@@ -482,455 +497,469 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(pageScrollState)
+                        .padding(top = 16.dp, bottom = 16.dp),
+                    verticalArrangement = SettingsCardSpacing
                 ) {
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    if (pageTab == SettingsTab.Connection) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                    when (pageTab) {
+                        SettingsTab.Connection -> SettingsCard(
+                            title = t(R.string.settings_card_home_assistant),
+                            icon = Icons.Default.Link
                         ) {
-                            SettingLabelWithHelp(
+                            SettingsCardRow(
                                 text = t(R.string.offline_mode),
-                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.OfflineMode },
-                                modifier = Modifier.weight(1f)
-                            )
+                                icon = null,
+                                modifier = Modifier.toggleable(
+                                    value = offlineMode,
+                                    role = Role.Switch,
+                                    onValueChange = { offlineMode = it }
+                                )
+                            ) {
+                                HelpIconButton { selectedHelpTopic = SettingsHelpTopic.OfflineMode }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Switch(checked = offlineMode, onCheckedChange = null)
+                            }
 
-                            Switch(
-                                checked = offlineMode,
-                                onCheckedChange = { offlineMode = it }
-                            )
-                        }
+                            if (!offlineMode) {
+                                SettingsCardDivider()
 
-                        Spacer(modifier = Modifier.height(16.dp))
-                    }
+                                SettingFieldHeader(
+                                    text = t(R.string.ha_url),
+                                    onHelpClick = { selectedHelpTopic = SettingsHelpTopic.HaUrl }
+                                )
 
-                    if (pageTab == SettingsTab.Connection && !offlineMode) {
-                        SettingFieldHeader(
-                            text = t(R.string.ha_url),
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.HaUrl }
-                        )
-
-                        OutlinedTextField(
-                            value = url,
-                            onValueChange = {
-                                url = it
-                                urlEditedByUser = true
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .onFocusChanged { focusState ->
-                                    val lostFocus = urlFieldFocused && !focusState.isFocused
-                                    urlFieldFocused = focusState.isFocused
-                                    if (lostFocus && isUnconfirmedHttpUrl()) {
-                                        showInsecureUrlDialog = true
-                                    }
-                                },
-                            colors = settingsTextFieldColors()
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        SettingFieldHeader(
-                            text = t(R.string.ha_token),
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Token }
-                        )
-
-                        OutlinedTextField(
-                            value = token,
-                            onValueChange = { token = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            visualTransformation = if (tokenVisible) {
-                                VisualTransformation.None
-                            } else {
-                                PasswordVisualTransformation()
-                            },
-                            trailingIcon = {
-                                val image = if (tokenVisible) {
-                                    Icons.Default.Visibility
-                                } else {
-                                    Icons.Default.VisibilityOff
-                                }
-
-                                IconButton(onClick = { tokenVisible = !tokenVisible }) {
-                                    Icon(
-                                        imageVector = image,
-                                        contentDescription = null
-                                    )
-                                }
-                            },
-                            colors = settingsTextFieldColors()
-                        )
-
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                    }
-
-                    if (pageTab == SettingsTab.Lists) {
-                        // Display mode is part of the draft and saved with the Save button
-                        SettingFieldHeader(
-                            text = t(R.string.list_display_mode_label),
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.ListDisplayMode }
-                        )
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            FilterChip(
-                                selected = listDisplayMode == ShoppingListDisplayMode.SIMPLE,
-                                onClick = { listDisplayMode = ShoppingListDisplayMode.SIMPLE },
-                                label = { Text(t(R.string.list_display_mode_simple)) }
-                            )
-                            FilterChip(
-                                selected = listDisplayMode == ShoppingListDisplayMode.CATEGORIZED,
-                                onClick = { listDisplayMode = ShoppingListDisplayMode.CATEGORIZED },
-                                label = { Text(t(R.string.list_display_mode_categorized)) }
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-                        SettingSwitchRow(
-                            text = t(R.string.show_item_icons),
-                            checked = showItemIcons,
-                            onCheckedChange = { showItemIcons = it }
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider()
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = t(R.string.new_item_position),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(
-                                selected = addItemsAtTop,
-                                onClick = { addItemsAtTop = true },
-                                label = { Text(t(R.string.new_item_position_top)) }
-                            )
-                            FilterChip(
-                                selected = !addItemsAtTop,
-                                onClick = { addItemsAtTop = false },
-                                label = { Text(t(R.string.new_item_position_bottom)) }
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-                        SettingSwitchRow(
-                            text = t(R.string.show_clear_completed),
-                            checked = showClearCompleted,
-                            onCheckedChange = { showClearCompleted = it }
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider()
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        ListsSettingsSection(
-                            context = context,
-                            dataStore = dataStore,
-                            offlineMode = storedOfflineMode,
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Lists }
-                        )
-                    }
-
-                    if (pageTab == SettingsTab.Help) {
-                        // The table of contents scrolls this page to the chapters
-                        HelpSection(scrollState = pageScrollState)
-                    }
-
-                    if (pageTab == SettingsTab.Markets) {
-                        SectionHeaderWithHelp(
-                            text = t(R.string.area_order_title),
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Markets }
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = t(R.string.area_order_description),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        editingMarket?.let { market ->
-                            MarketSelectorRow(
-                                markets = marketsDraft,
-                                selected = market,
-                                onSelect = { editingMarketId = it.id },
-                                onAdd = { showAddMarketDialog = true },
-                                onRename = { showRenameMarketDialog = true },
-                                onDelete = { showDeleteMarketDialog = true }
-                            )
-
-                            Spacer(modifier = Modifier.height(12.dp))
-                        }
-
-                        Card(
-                            shape = MaterialTheme.shapes.large,
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-                            )
-                        ) {
-                            ReorderableColumn(
-                                list = areaOrderDraft,
-                                onSettle = { fromIndex, toIndex ->
-                                    updateEditingMarket { market ->
-                                        market.copy(
-                                            areaOrder = market.areaOrder.toMutableList().apply {
-                                                add(toIndex, removeAt(fromIndex))
+                                OutlinedTextField(
+                                    value = url,
+                                    onValueChange = {
+                                        url = it
+                                        urlEditedByUser = true
+                                    },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .onFocusChanged { focusState ->
+                                            val lostFocus = urlFieldFocused && !focusState.isFocused
+                                            urlFieldFocused = focusState.isFocused
+                                            if (lostFocus && isUnconfirmedHttpUrl()) {
+                                                showInsecureUrlDialog = true
                                             }
-                                        )
-                                    }
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 6.dp)
-                            ) { index, area, isDragging ->
-                                ReorderableItem(modifier = Modifier.fillMaxWidth()) {
-                                    Column {
-                                        AreaOrderRow(
-                                            area = area,
-                                            enabled = area in enabledAreasDraft,
-                                            canDisable = enabledAreasDraft.size > 1,
-                                            onEnabledChanged = { isEnabled ->
-                                                updateEditingMarket { market ->
-                                                    market.copy(
-                                                        enabledAreas = if (isEnabled) {
-                                                            market.areaOrder.filter {
-                                                                it in market.enabledAreas || it == area
-                                                            }
-                                                        } else {
-                                                            market.enabledAreas.filterNot { it == area }
-                                                        }
-                                                    )
-                                                }
-                                            },
-                                            dragHandleModifier = Modifier.draggableHandle(),
-                                            isDragging = isDragging
-                                        )
+                                        },
+                                    colors = settingsTextFieldColors()
+                                )
 
-                                        if (index < areaOrderDraft.lastIndex) {
-                                            HorizontalDivider(
-                                                modifier = Modifier.padding(horizontal = 16.dp),
-                                                thickness = 1.dp,
-                                                color = MaterialTheme.colorScheme.outlineVariant
+                                SettingsCardDivider()
+
+                                SettingFieldHeader(
+                                    text = t(R.string.ha_token),
+                                    onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Token }
+                                )
+
+                                OutlinedTextField(
+                                    value = token,
+                                    onValueChange = { token = it },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    visualTransformation = if (tokenVisible) {
+                                        VisualTransformation.None
+                                    } else {
+                                        PasswordVisualTransformation()
+                                    },
+                                    trailingIcon = {
+                                        val image = if (tokenVisible) {
+                                            Icons.Default.Visibility
+                                        } else {
+                                            Icons.Default.VisibilityOff
+                                        }
+
+                                        IconButton(onClick = { tokenVisible = !tokenVisible }) {
+                                            Icon(
+                                                imageVector = image,
+                                                contentDescription = null
                                             )
                                         }
-                                    }
-                                }
+                                    },
+                                    colors = settingsTextFieldColors()
+                                )
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        OutlinedButton(
-                            onClick = {
-                                // Resets only the market being edited
-                                updateEditingMarket { market ->
-                                    market.copy(
-                                        areaOrder = ShoppingArea.entries.toList(),
-                                        enabledAreas = ShoppingArea.enabledByDefault
+                        SettingsTab.Lists -> {
+                            // Display mode and list behavior are part of the draft and saved with the Save button
+                            SettingsCard(
+                                title = t(R.string.settings_card_appearance),
+                                icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.ListDisplayMode }
+                            ) {
+                                Text(
+                                    text = t(R.string.list_display_mode_label),
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                                    val modes = listOf(
+                                        Triple(
+                                            ShoppingListDisplayMode.SIMPLE,
+                                            R.string.list_display_mode_simple,
+                                            Icons.AutoMirrored.Filled.FormatListBulleted
+                                        ),
+                                        Triple(
+                                            ShoppingListDisplayMode.CATEGORIZED,
+                                            R.string.list_display_mode_categorized,
+                                            Icons.Outlined.GridView
+                                        )
                                     )
-                                }
-                            }
-                        ) {
-                            Text(t(R.string.area_order_reset))
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                    }
-
-                    if (pageTab == SettingsTab.Data) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            SettingLabelWithHelp(
-                                text = t(R.string.notifications_enabled),
-                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Notifications },
-                                modifier = Modifier.weight(1f),
-                                enabled = !offlineMode
-                            )
-
-                            // The offline list never changes remotely, so there is nothing to notify about
-                            Switch(
-                                checked = notificationsEnabled && !offlineMode,
-                                onCheckedChange = {
-                                    coroutineScope.launch {
-                                        dataStore.setNotificationsEnabled(it)
-                                    }
-                                },
-                                enabled = !offlineMode
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider()
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        SectionHeaderWithHelp(
-                            text = t(R.string.product_history_title),
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.ProductHistory }
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = t(R.string.product_history_description),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        OutlinedButton(onClick = { showHistoryClearDialog = true }) {
-                            ButtonIconLabel(Icons.Default.DeleteOutline, t(R.string.product_history_clear))
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider()
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        SettingsBackupSection(
-                            context = context,
-                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Backup },
-                            onImported = { payload, importedSections ->
-                                if (BackupSection.CONNECTION in importedSections) {
-                                    payload.connection?.let { importedConnection ->
-                                        url = importedConnection.url
-                                        urlEditedByUser = false
-                                        token = importedConnection.token
+                                    modes.forEachIndexed { index, (mode, labelRes, icon) ->
+                                        SegmentedButton(
+                                            selected = listDisplayMode == mode,
+                                            onClick = { listDisplayMode = mode },
+                                            shape = SegmentedButtonDefaults.itemShape(index, modes.size),
+                                            icon = {
+                                                Icon(
+                                                    imageVector = icon,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(SegmentedButtonDefaults.IconSize)
+                                                )
+                                            },
+                                            label = {
+                                                Text(
+                                                    text = t(labelRes),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                        )
                                     }
                                 }
 
-                                // Imported markets reach the drafts via storedMarkets
+                                SettingsCardDivider()
+
+                                SettingsCardSwitchRow(
+                                    text = t(R.string.show_item_icons),
+                                    icon = Icons.Outlined.LocalOffer,
+                                    checked = showItemIcons,
+                                    onCheckedChange = { showItemIcons = it }
+                                )
                             }
-                        )
 
-                        if (updateChecksAllowed) {
-                            Spacer(modifier = Modifier.height(16.dp))
+                            SettingsCard(
+                                title = t(R.string.settings_card_list_behavior),
+                                icon = Icons.Default.SwapVert,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.ListBehavior }
+                            ) {
+                                SettingsCardRow(
+                                    text = t(R.string.new_items_label),
+                                    icon = Icons.Outlined.AddBox
+                                ) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        SettingsChoiceButton(
+                                            text = t(R.string.new_item_position_top),
+                                            icon = Icons.Default.ArrowUpward,
+                                            selected = addItemsAtTop,
+                                            onClick = { addItemsAtTop = true }
+                                        )
+                                        SettingsChoiceButton(
+                                            text = t(R.string.new_item_position_bottom),
+                                            icon = Icons.Default.ArrowDownward,
+                                            selected = !addItemsAtTop,
+                                            onClick = { addItemsAtTop = false }
+                                        )
+                                    }
+                                }
 
-                            SectionHeaderWithHelp(
-                                text = t(R.string.update_section_title),
-                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Updates }
+                                SettingsCardDivider()
+
+                                SettingsCardSwitchRow(
+                                    text = t(R.string.show_clear_completed),
+                                    icon = Icons.Outlined.DeleteSweep,
+                                    checked = showClearCompleted,
+                                    onCheckedChange = { showClearCompleted = it }
+                                )
+                            }
+
+                            SettingsCard(
+                                title = t(R.string.lists_title),
+                                icon = Icons.Outlined.Layers,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Lists }
+                            ) {
+                                ListsSettingsSection(
+                                    context = context,
+                                    dataStore = dataStore,
+                                    offlineMode = storedOfflineMode
+                                )
+                            }
+                        }
+
+                        // The table of contents scrolls this page to the chapters
+                        SettingsTab.Help -> HelpSection(scrollState = pageScrollState)
+
+                        SettingsTab.Markets -> SettingsCard(
+                            title = t(R.string.area_order_title),
+                            icon = Icons.Default.Storefront,
+                            onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Markets }
+                        ) {
+                            Text(
+                                text = t(R.string.area_order_description),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
                             Spacer(modifier = Modifier.height(12.dp))
 
-                            availableUpdate?.let { update ->
-                                Text(
-                                    text = context.getString(
-                                        R.string.update_available_status,
-                                        update.versionName
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.SemiBold
+                            editingMarket?.let { market ->
+                                MarketSelectorRow(
+                                    markets = marketsDraft,
+                                    selected = market,
+                                    onSelect = { editingMarketId = it.id },
+                                    onAdd = { showAddMarketDialog = true },
+                                    onRename = { showRenameMarketDialog = true },
+                                    onDelete = { showDeleteMarketDialog = true }
                                 )
 
-                                if (update.changelog.isNotBlank()) {
-                                    Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
+                            }
 
-                                    TextButton(
-                                        onClick = { showUpdateChangelogDialog = true },
-                                        contentPadding = PaddingValues(0.dp)
-                                    ) {
-                                        Text(t(R.string.update_show_changelog))
-                                    }
-                                }
-
-                                Spacer(modifier = Modifier.height(8.dp))
-
-                                Button(
-                                    onClick = {
-                                        val activity = context as? Activity
-                                        if (activity == null) {
-                                            updateStatusText = context.getString(R.string.update_install_failed_no_activity)
-                                            return@Button
-                                        }
-
-                                        coroutineScope.launch {
-                                            updateDownloading = true
-                                            updateStatusText = context.getString(R.string.update_downloading)
-
-                                            try {
-                                                val apkFile = updateRepository.downloadApk(update)
-                                                val result = updateRepository.startInstall(activity, apkFile)
-                                                updateStatusText = when (result) {
-                                                    InstallStartResult.Started ->
-                                                        context.getString(R.string.update_installer_started)
-                                                    InstallStartResult.NeedsInstallPermission ->
-                                                        context.getString(R.string.update_install_permission_required)
+                            Card(
+                                shape = MaterialTheme.shapes.large,
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                                )
+                            ) {
+                                ReorderableColumn(
+                                    list = areaOrderDraft,
+                                    onSettle = { fromIndex, toIndex ->
+                                        updateEditingMarket { market ->
+                                            market.copy(
+                                                areaOrder = market.areaOrder.toMutableList().apply {
+                                                    add(toIndex, removeAt(fromIndex))
                                                 }
-                                            } catch (e: Exception) {
-                                                updateStatusText = context.getString(
-                                                    R.string.update_download_failed,
-                                                    e.message ?: context.getString(R.string.loading_failed)
-                                                )
-                                            } finally {
-                                                updateDownloading = false
-                                            }
+                                            )
                                         }
                                     },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 6.dp)
+                                ) { index, area, isDragging ->
+                                    ReorderableItem(modifier = Modifier.fillMaxWidth()) {
+                                        Column {
+                                            AreaOrderRow(
+                                                area = area,
+                                                enabled = area in enabledAreasDraft,
+                                                canDisable = enabledAreasDraft.size > 1,
+                                                onEnabledChanged = { isEnabled ->
+                                                    updateEditingMarket { market ->
+                                                        market.copy(
+                                                            enabledAreas = if (isEnabled) {
+                                                                market.areaOrder.filter {
+                                                                    it in market.enabledAreas || it == area
+                                                                }
+                                                            } else {
+                                                                market.enabledAreas.filterNot { it == area }
+                                                            }
+                                                        )
+                                                    }
+                                                },
+                                                dragHandleModifier = Modifier.draggableHandle(),
+                                                isDragging = isDragging
+                                            )
+
+                                            if (index < areaOrderDraft.lastIndex) {
+                                                HorizontalDivider(
+                                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                                    thickness = 1.dp,
+                                                    color = MaterialTheme.colorScheme.outlineVariant
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            OutlinedButton(
+                                onClick = {
+                                    // Resets only the market being edited
+                                    updateEditingMarket { market ->
+                                        market.copy(
+                                            areaOrder = ShoppingArea.entries.toList(),
+                                            enabledAreas = ShoppingArea.enabledByDefault
+                                        )
+                                    }
+                                }
+                            ) {
+                                ButtonIconLabel(Icons.Default.RestartAlt, t(R.string.area_order_reset))
+                            }
+                        }
+
+                        SettingsTab.Data -> {
+                            SettingsCard(
+                                title = t(R.string.help_notifications_title),
+                                icon = Icons.Outlined.Notifications,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Notifications }
+                            ) {
+                                // The offline list never changes remotely, so there is nothing to notify about
+                                SettingsCardSwitchRow(
+                                    text = t(R.string.notifications_enabled),
+                                    icon = null,
+                                    checked = notificationsEnabled && !offlineMode,
+                                    enabled = !offlineMode,
+                                    onCheckedChange = {
+                                        coroutineScope.launch {
+                                            dataStore.setNotificationsEnabled(it)
+                                        }
+                                    }
+                                )
+                            }
+
+                            SettingsCard(
+                                title = t(R.string.product_history_title),
+                                icon = Icons.Default.History,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.ProductHistory }
+                            ) {
+                                Text(
+                                    text = t(R.string.product_history_description),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                OutlinedButton(onClick = { showHistoryClearDialog = true }) {
+                                    ButtonIconLabel(Icons.Default.DeleteOutline, t(R.string.product_history_clear))
+                                }
+                            }
+
+                            SettingsCard(
+                                title = t(R.string.settings_backup_title),
+                                icon = Icons.Outlined.SettingsBackupRestore,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Backup }
+                            ) {
+                                SettingsBackupSection(
+                                    context = context,
+                                    onImported = { payload, importedSections ->
+                                        if (BackupSection.CONNECTION in importedSections) {
+                                            payload.connection?.let { importedConnection ->
+                                                url = importedConnection.url
+                                                urlEditedByUser = false
+                                                token = importedConnection.token
+                                            }
+                                        }
+
+                                        // Imported markets reach the drafts via storedMarkets
+                                    }
+                                )
+                            }
+
+                            if (updateChecksAllowed) SettingsCard(
+                                title = t(R.string.update_section_title),
+                                icon = Icons.Outlined.SystemUpdate,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.Updates }
+                            ) {
+                                availableUpdate?.let { update ->
+                                    Text(
+                                        text = context.getString(
+                                            R.string.update_available_status,
+                                            update.versionName
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+
+                                    if (update.changelog.isNotBlank()) {
+                                        Spacer(modifier = Modifier.height(4.dp))
+
+                                        TextButton(
+                                            onClick = { showUpdateChangelogDialog = true },
+                                            contentPadding = PaddingValues(0.dp)
+                                        ) {
+                                            Text(t(R.string.update_show_changelog))
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    Button(
+                                        onClick = {
+                                            val activity = context as? Activity
+                                            if (activity == null) {
+                                                updateStatusText = context.getString(R.string.update_install_failed_no_activity)
+                                                return@Button
+                                            }
+
+                                            coroutineScope.launch {
+                                                updateDownloading = true
+                                                updateStatusText = context.getString(R.string.update_downloading)
+
+                                                try {
+                                                    val apkFile = updateRepository.downloadApk(update)
+                                                    val result = updateRepository.startInstall(activity, apkFile)
+                                                    updateStatusText = when (result) {
+                                                        InstallStartResult.Started ->
+                                                            context.getString(R.string.update_installer_started)
+                                                        InstallStartResult.NeedsInstallPermission ->
+                                                            context.getString(R.string.update_install_permission_required)
+                                                    }
+                                                } catch (e: Exception) {
+                                                    updateStatusText = context.getString(
+                                                        R.string.update_download_failed,
+                                                        e.message ?: context.getString(R.string.loading_failed)
+                                                    )
+                                                } finally {
+                                                    updateDownloading = false
+                                                }
+                                            }
+                                        },
+                                        enabled = !updateChecking && !updateDownloading
+                                    ) {
+                                        Text(
+                                            if (updateDownloading) {
+                                                t(R.string.update_downloading)
+                                            } else {
+                                                t(R.string.update_install_button)
+                                            }
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                }
+
+                                OutlinedButton(
+                                    onClick = { checkForUpdates(manual = true) },
                                     enabled = !updateChecking && !updateDownloading
                                 ) {
-                                    Text(
-                                        if (updateDownloading) {
-                                            t(R.string.update_downloading)
+                                    ButtonIconLabel(
+                                        Icons.Default.Refresh,
+                                        if (updateChecking) {
+                                            t(R.string.update_checking)
                                         } else {
-                                            t(R.string.update_install_button)
+                                            t(R.string.update_check_button)
                                         }
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.height(8.dp))
+                                updateStatusText?.let { status ->
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    Text(
+                                        text = status,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
-
-                            OutlinedButton(
-                                onClick = { checkForUpdates(manual = true) },
-                                enabled = !updateChecking && !updateDownloading
-                            ) {
-                                ButtonIconLabel(
-                                    Icons.Default.Refresh,
-                                    if (updateChecking) {
-                                        t(R.string.update_checking)
-                                    } else {
-                                        t(R.string.update_check_button)
-                                    }
-                                )
-                            }
-
-                            updateStatusText?.let { status ->
-                                Spacer(modifier = Modifier.height(8.dp))
-
-                                Text(
-                                    text = status,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(16.dp))
-                            HorizontalDivider()
                         }
                     }
                 }
             }
 
+            // Compact action bar: separated from the page by a line, "Cancel" as a link
+            HorizontalDivider()
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 8.dp, bottom = 6.dp),
+                    .padding(vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
+                TextButton(
                     onClick = {
                         val popped = navController.popBackStack()
                         if (!popped) {
@@ -950,7 +979,8 @@ fun SettingsScreen(
                                 }
                             }
                         }
-                    }
+                    },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     ButtonIconLabel(Icons.Default.Close, t(R.string.clear_completed_confirm_btn_cancel))
                 }
@@ -965,7 +995,8 @@ fun SettingsScreen(
                         } else {
                             saveSettings()
                         }
-                    }
+                    },
+                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 6.dp)
                 ) {
                     ButtonIconLabel(Icons.Default.Check, t(R.string.save))
                 }
@@ -1170,33 +1201,6 @@ fun SettingsScreen(
                 }
             }
         )
-    }
-}
-
-/** A label with a switch; the whole row toggles. */
-@Composable
-private fun SettingSwitchRow(
-    text: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .toggleable(
-                value = checked,
-                role = Role.Switch,
-                onValueChange = onCheckedChange
-            ),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = text,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge
-        )
-        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

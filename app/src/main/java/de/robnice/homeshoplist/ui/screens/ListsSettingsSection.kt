@@ -68,15 +68,14 @@ private enum class AdminState { Checking, Admin, NotAdmin, Unknown }
 private data class MarketOption(val marketId: String?, val name: String)
 
 /**
- * Settings tab "Lists": remember store per list, store per list, and for admins creating
+ * Settings tab "Lists": store per list, and for admins creating
  * and deleting "Local To-do" lists in Home Assistant. Changes are saved immediately.
  */
 @Composable
 internal fun ListsSettingsSection(
     context: Context,
     dataStore: SettingsDataStore,
-    offlineMode: Boolean,
-    onHelpClick: () -> Unit
+    offlineMode: Boolean
 ) {
     val coroutineScope = rememberCoroutineScope()
     val storedUrl by dataStore.haUrl.collectAsState(initial = "")
@@ -134,13 +133,7 @@ internal fun ListsSettingsSection(
         }
     }
 
-    // --- Lists -------------------------------------------------------------------------------
-    SectionHeaderWithHelp(
-        text = t(R.string.lists_title),
-        onHelpClick = onHelpClick
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-
+    // --- Lists (title and help come from the surrounding settings card) -----------------------
     val displayedLists: List<ShoppingList> = if (offlineMode) {
         listOf(ShoppingList(ListMarketLinks.OFFLINE_LIST_KEY, t(R.string.offline_list_title)))
     } else {
@@ -236,7 +229,6 @@ internal fun ListsSettingsSection(
         AdminState.Unknown -> StatusText(t(R.string.lists_admin_unknown))
         else -> Unit
     }
-    Spacer(modifier = Modifier.height(16.dp))
 
     if (showAddDialog) {
         AddListDialog(

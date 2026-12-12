@@ -50,7 +50,7 @@ Ustawienia mają pięć kart. Przełączasz je, dotykając ikony lub przesuwają
 
 - Widok listy: „Prosty” pokazuje jedną płaską listę, „Kategoryzowany” grupuje pozycje według działów w kolejności aktywnego sklepu.
 - „Pokazuj ikonę kategorii obok produktu”: po wyłączeniu ikony obok pozycji znikają. W widoku „Prosty” znika też „?” przy polu wpisywania, a nowe pozycje są dodawane bez działu.
-- „Pozycja nowych elementów”: „Na górze” lub „Na dole”. „Na górze” umieszcza nowe pozycje na początku także w Home Assistant, jeśli lista obsługuje zmianę kolejności – również te dodane offline. W widoku „Kategoryzowany” trafiają na początek lub koniec swojego działu.
+- „Nowe elementy”: „Na górze” lub „Na dole”. „Na górze” umieszcza nowe pozycje na początku także w Home Assistant, jeśli lista obsługuje zmianę kolejności – również te dodane offline. W widoku „Kategoryzowany” trafiają na początek lub koniec swojego działu.
 - Przełącznik dla „Usuń zakończone” pokazuje lub ukrywa ten przycisk w aplikacji i w widżetach. Te ustawienia również zatwierdzasz przyciskiem „Zapisz”.
 - Twoje listy: wszystkie listy zadań z Home Assistant, każda ze swoim sklepem.
 - Tworzenie i usuwanie list wymaga tokenu administratora. Usuwać można tylko listy z integracji „Lokalna lista zadań” – w innych integracjach Home Assistant usunąłby całą integrację.

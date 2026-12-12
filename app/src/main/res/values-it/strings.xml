@@ -327,4 +327,8 @@
         <item quantity="one">%d elemento aperto</item>
         <item quantity="other">%d elementi aperti</item>
     </plurals>
+    <string name="settings_card_appearance">Aspetto</string>
+    <string name="settings_card_list_behavior">Comportamento della lista</string>
+    <string name="new_items_label">Nuovi articoli</string>
+    <string name="help_list_behavior_text">Nuovi articoli: scegli se i nuovi articoli vengono aggiunti in cima o in fondo alla lista.\n\n«Elimina completati»: mostra o nasconde il pulsante sotto la lista che rimuove in una volta tutti gli articoli spuntati.</string>
 </resources>

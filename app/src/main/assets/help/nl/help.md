@@ -50,7 +50,7 @@ De instellingen hebben vijf tabbladen. Je wisselt door op een pictogram te tikke
 
 - Lijstweergave: “Eenvoudig” toont één platte lijst, “Gecategoriseerd” groepeert de items per afdeling in de volgorde van de actieve winkel.
 - “Categorie-icoon naast het item tonen”: uitgeschakeld verdwijnen de iconen naast de items. Bij “Eenvoudig” verdwijnt dan ook het “?” naast het invoerveld en krijgen nieuwe items geen afdeling.
-- “Positie van nieuwe items”: “Bovenaan” of “Onderaan”. “Bovenaan” zet nieuwe items ook in Home Assistant vooraan als de lijst herschikken ondersteunt, ook items die offline zijn toegevoegd. Bij “Gecategoriseerd” staan ze eerst of laatst in hun afdeling.
+- “Nieuwe items”: “Bovenaan” of “Onderaan”. “Bovenaan” zet nieuwe items ook in Home Assistant vooraan als de lijst herschikken ondersteunt, ook items die offline zijn toegevoegd. Bij “Gecategoriseerd” staan ze eerst of laatst in hun afdeling.
 - De schakelaar voor “Voltooide items wissen” toont of verbergt die knop in de app en in de widgets. Ook deze instellingen neem je over met “Opslaan”.
 - Jouw lijsten: alle takenlijsten uit Home Assistant, elk met zijn winkel.
 - Lijsten aanmaken en verwijderen kan alleen met het token van een beheerder. Alleen lijsten van de integratie “Lokale takenlijst” kunnen worden verwijderd – bij andere integraties zou Home Assistant de hele integratie verwijderen.

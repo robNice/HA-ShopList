@@ -50,7 +50,7 @@ Le impostazioni hanno cinque schede. Cambi scheda toccando un’icona o scorrend
 
 - Visualizzazione lista: «Semplice» mostra una lista unica, «Per categoria» raggruppa gli articoli per reparto nell’ordine del negozio attivo.
 - «Mostra l’icona della categoria accanto all’articolo»: se disattivato, le icone accanto agli articoli spariscono. In «Semplice» sparisce anche il «?» accanto al campo e i nuovi articoli vengono aggiunti senza reparto.
-- «Posizione dei nuovi articoli»: «In cima» o «In fondo». «In cima» porta i nuovi articoli all’inizio anche in Home Assistant, se la lista permette di riordinare, compresi quelli aggiunti offline. In «Per categoria» stanno primi o ultimi nel loro reparto.
+- «Nuovi articoli»: «In cima» o «In fondo». «In cima» porta i nuovi articoli all’inizio anche in Home Assistant, se la lista permette di riordinare, compresi quelli aggiunti offline. In «Per categoria» stanno primi o ultimi nel loro reparto.
 - L’interruttore di «Elimina completati» mostra o nasconde il pulsante nell’app e nei widget. Anche queste impostazioni si applicano con «Salva».
 - Le tue liste: tutte le liste di cose da fare di Home Assistant, ognuna con il suo negozio.
 - Creare ed eliminare liste richiede il token di un amministratore. Si possono eliminare solo le liste dell’integrazione «Lista di cose da fare locale»; per altre integrazioni Home Assistant rimuoverebbe l’intera integrazione.

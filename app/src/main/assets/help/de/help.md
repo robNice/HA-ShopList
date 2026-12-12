@@ -50,7 +50,7 @@ Die Einstellungen haben fünf Reiter. Du wechselst per Tipp auf ein Symbol oder 
 
 - Listenanzeige: „Simpel“ zeigt eine flache Liste, „Kategorisiert“ gruppiert die Artikel nach Bereichen in der Reihenfolge des aktiven Markts.
 - „Kategorie-Icon neben dem Produkt anzeigen“: Ausgeschaltet verschwinden die Icons neben den Artikeln. Bei „Simpel“ entfällt dann auch das „?“ am Eingabefeld, und neue Artikel bekommen keinen Bereich.
-- „Position neuer Einträge“: „Oben“ oder „Unten“. „Oben“ setzt neue Artikel auch in Home Assistant an den Anfang, sofern die Liste das Umsortieren unterstützt – auch offline hinzugefügte. Bei „Kategorisiert“ stehen sie zuerst bzw. zuletzt in ihrem Bereich.
+- „Neue Einträge“: „Oben“ oder „Unten“. „Oben“ setzt neue Artikel auch in Home Assistant an den Anfang, sofern die Liste das Umsortieren unterstützt – auch offline hinzugefügte. Bei „Kategorisiert“ stehen sie zuerst bzw. zuletzt in ihrem Bereich.
 - Der Schalter für „Erledigte löschen“ blendet diese Schaltfläche in der App und in den Widgets ein oder aus. Auch diese Einstellungen übernimmst du mit „Speichern“.
 - Deine Listen: alle To-do-Listen aus Home Assistant, jeweils mit ihrem Markt.
 - Listen anlegen und löschen geht nur mit dem Token eines Administrators. Löschen lassen sich nur Listen der Integration „Lokale To-do-Liste“ – bei anderen Integrationen würde Home Assistant die ganze Integration entfernen.

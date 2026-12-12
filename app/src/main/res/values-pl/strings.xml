@@ -329,4 +329,8 @@
         <item quantity="many">%d otwartych elementów</item>
         <item quantity="other">%d otwartego elementu</item>
     </plurals>
+    <string name="settings_card_appearance">Wygląd</string>
+    <string name="settings_card_list_behavior">Działanie listy</string>
+    <string name="new_items_label">Nowe elementy</string>
+    <string name="help_list_behavior_text">Nowe elementy: wybierz, czy nowe elementy mają być dodawane na górze, czy na dole listy.\n\n„Usuń zakończone”: pokazuje lub ukrywa przycisk pod listą, który usuwa naraz wszystkie odhaczone elementy.</string>
 </resources>
