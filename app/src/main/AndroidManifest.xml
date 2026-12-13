@@ -147,6 +147,7 @@
         <activity
             android:name=".scan.BarcodeScanActivity"
             android:exported="false"
+            android:screenOrientation="nosensor"
             android:theme="@style/Theme.HomeAsssistantShoppingList" />
 
         <activity
