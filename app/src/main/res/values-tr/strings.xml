@@ -331,4 +331,17 @@
     <string name="settings_card_list_behavior">Liste davranışı</string>
     <string name="new_items_label">Yeni ögeler</string>
     <string name="help_list_behavior_text">Yeni ögeler: Yeni ögelerin listenin başına mı sonuna mı ekleneceğini seçin.\n\n“Tamamlananları temizle”: Listenin altında, işaretli tüm ögeleri tek seferde kaldıran düğmeyi gösterir veya gizler.</string>
+    <string name="scan_barcode">Barkod tara</string>
+    <string name="scan_hint">Barkodu çerçevenin içinde tutun</string>
+    <string name="scan_torch">El feneri</string>
+    <string name="scan_close">Kapat</string>
+    <string name="scan_camera_denied">Barkod taraması için uygulamanın kameraya erişmesi gerekiyor.</string>
+    <string name="scan_open_app_settings">Uygulama ayarlarını aç</string>
+    <string name="off_consent_title">Ürünler çevrimiçi aransın mı?</string>
+    <string name="off_consent_text">Bir ürünün adını ve resmini bulmak için uygulama, taranan barkodu Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. Bu sırada IP adresiniz de iletilir. Home Assistant\'ınızdan hiçbir veri gönderilmez.\n\nTaramayı istediğiniz zaman ayarlardan kapatabilirsiniz.</string>
+    <string name="off_consent_accept">Kabul et</string>
+    <string name="off_consent_decline">Şimdi değil</string>
+    <string name="scan_looking_up">Ürün aranıyor…</string>
+    <string name="scan_product_not_found">Ürün bulunamadı. Bir ad girin.</string>
+    <string name="scan_lookup_failed">Open Food Facts\'e ulaşılamadı. Ürün için bir ad girin.</string>
 </resources>

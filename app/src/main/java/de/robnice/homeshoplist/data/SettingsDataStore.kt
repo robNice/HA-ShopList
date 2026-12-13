@@ -148,6 +148,10 @@ class SettingsDataStore(private val context: Context) {
         private val ADD_ITEMS_AT_TOP = booleanPreferencesKey("add_items_at_top")
         /** Category icon next to each item, in both list modes. */
         private val SHOW_ITEM_ICONS = booleanPreferencesKey("show_item_icons")
+        /** Barcode button next to the input field; on by default. */
+        private val BARCODE_SCAN_ENABLED = booleanPreferencesKey("barcode_scan_enabled")
+        /** The user has agreed that barcodes are sent to Open Food Facts. */
+        private val OFF_CONSENT_GIVEN = booleanPreferencesKey("off_consent_given")
         private val UPDATE_LAST_CHECK_MILLIS = longPreferencesKey("update_last_check_millis")
         private val UPDATE_VERSION_NAME = stringPreferencesKey("update_version_name")
         private val UPDATE_TAG_NAME = stringPreferencesKey("update_tag_name")
@@ -198,6 +202,20 @@ class SettingsDataStore(private val context: Context) {
 
     val addItemsAtTop: Flow<Boolean> = context.dataStore.data
         .map { it[ADD_ITEMS_AT_TOP] ?: false }
+
+    val barcodeScanEnabled: Flow<Boolean> = context.dataStore.data
+        .map { it[BARCODE_SCAN_ENABLED] ?: true }
+
+    val offConsentGiven: Flow<Boolean> = context.dataStore.data
+        .map { it[OFF_CONSENT_GIVEN] ?: false }
+
+    suspend fun saveBarcodeScanEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[BARCODE_SCAN_ENABLED] = enabled }
+    }
+
+    suspend fun saveOffConsent(given: Boolean) {
+        context.dataStore.edit { it[OFF_CONSENT_GIVEN] = given }
+    }
 
     val showItemIcons: Flow<Boolean> = context.dataStore.data
         .map { it[SHOW_ITEM_ICONS] ?: true }

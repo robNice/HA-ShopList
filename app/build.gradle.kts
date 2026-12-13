@@ -7,9 +7,7 @@ plugins {
 android {
     namespace = "de.robnice.homeshoplist"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     defaultConfig {
@@ -113,6 +111,10 @@ dependencies {
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
     implementation(libs.work.runtime.ktx)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.zxing.cpp)
     add("ksp", libs.androidx.room.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.json)

@@ -80,6 +80,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.activity.compose.rememberLauncherForActivityResult
+import de.robnice.homeshoplist.data.product.ScanLookupResult
+import de.robnice.homeshoplist.data.product.ScannedProductRepository
+import de.robnice.homeshoplist.scan.ScanBarcodeContract
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Delete
@@ -356,6 +361,13 @@ fun ShoppingScreen(
     val showCategoryPicker by dataStore.showCategoryPicker.collectAsState(initial = true)
     val showClearCompleted by dataStore.showClearCompleted.collectAsState(initial = true)
     val addItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
+    val barcodeScanEnabled by dataStore.barcodeScanEnabled.collectAsState(initial = true)
+    val offConsentGiven by dataStore.offConsentGiven.collectAsState(initial = false)
+    val scannedProductRepository = remember(context) { ScannedProductRepository.getInstance(context) }
+    var showOffConsent by remember { mutableStateOf(false) }
+    LaunchedEffect(scannedProductRepository) {
+        scannedProductRepository.purgeExpired()
+    }
     val knownLists by dataStore.knownLists.collectAsState(initial = emptyList())
     val orderedAreas = remember(areaOrderRaw) {
         ShoppingArea.orderedFromStorage(areaOrderRaw)
@@ -537,6 +549,29 @@ fun ShoppingScreen(
         if (selectedArea !in enabledAreas) {
             selectedArea = enabledAreas.firstOrNull() ?: ShoppingArea.OTHER
         }
+    }
+    val scanNotFoundText = t(R.string.scan_product_not_found)
+    val scanFailedText = t(R.string.scan_lookup_failed)
+    // Interim until the product dialog exists: the found title goes into the input field
+    val scanLauncher = rememberLauncherForActivityResult(ScanBarcodeContract()) { barcode ->
+        if (barcode == null) return@rememberLauncherForActivityResult
+        val language = context.resources.configuration.locales[0].language
+        coroutineScope.launch {
+            val result = scannedProductRepository.lookup(barcode, language) ?: return@launch
+            result.preferredTitle?.let { newItem = it }
+            ShoppingArea.fromKey(result.product?.userAreaKey)
+                ?.takeIf { it in enabledAreas }
+                ?.let { selectedArea = it }
+            val message = when (result.status) {
+                ScanLookupResult.Status.FOUND -> null
+                ScanLookupResult.Status.NOT_FOUND -> scanNotFoundText.takeIf { result.preferredTitle == null }
+                ScanLookupResult.Status.UNAVAILABLE -> scanFailedText.takeIf { result.preferredTitle == null }
+            }
+            message?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+        }
+    }
+    val startScan = {
+        if (offConsentGiven) scanLauncher.launch(Unit) else showOffConsent = true
     }
     // Without categories the picker is hidden, so its choice must not be used unseen
     val newItemArea: ShoppingArea? = selectedArea.takeIf { showCategoryPicker }
@@ -752,6 +787,18 @@ fun ShoppingScreen(
                                     },
                                     singleLine = true,
                                     shape = MaterialTheme.shapes.large,
+                                    trailingIcon = if (barcodeScanEnabled) {
+                                        {
+                                            IconButton(onClick = startScan) {
+                                                Icon(
+                                                    imageVector = Icons.Default.QrCodeScanner,
+                                                    contentDescription = t(R.string.scan_barcode)
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    },
                                     keyboardOptions = KeyboardOptions(
                                         imeAction = ImeAction.Done
                                     ),
@@ -1539,6 +1586,38 @@ fun ShoppingScreen(
                     onClick = { showConfirmDialog = false }
                 ) {
                     Text(t(R.string.clear_completed_confirm_btn_cancel))
+                }
+            }
+        )
+    }
+
+    if (showOffConsent) {
+        AlertDialog(
+            onDismissRequest = { showOffConsent = false },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.QrCodeScanner,
+                    contentDescription = null
+                )
+            },
+            title = { Text(t(R.string.off_consent_title)) },
+            text = { Text(t(R.string.off_consent_text)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showOffConsent = false
+                        coroutineScope.launch {
+                            dataStore.saveOffConsent(true)
+                            scanLauncher.launch(Unit)
+                        }
+                    }
+                ) {
+                    Text(t(R.string.off_consent_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showOffConsent = false }) {
+                    Text(t(R.string.off_consent_decline))
                 }
             }
         )

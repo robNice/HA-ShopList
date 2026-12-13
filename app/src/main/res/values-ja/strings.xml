@@ -330,4 +330,17 @@ each    <string name="area_drinks">飲み物</string>
     <string name="settings_card_list_behavior">リストの動作</string>
     <string name="new_items_label">新しい項目</string>
     <string name="help_list_behavior_text">新しい項目：新しい項目をリストの先頭と末尾のどちらに追加するかを選びます。\n\n「完了した項目を削除」：チェック済みの項目をまとめて削除する、リスト下のボタンの表示・非表示を切り替えます。</string>
+    <string name="scan_barcode">バーコードをスキャン</string>
+    <string name="scan_hint">バーコードを枠内に合わせてください</string>
+    <string name="scan_torch">ライト</string>
+    <string name="scan_close">閉じる</string>
+    <string name="scan_camera_denied">バーコードのスキャンにはカメラへのアクセスが必要です。</string>
+    <string name="scan_open_app_settings">アプリの設定を開く</string>
+    <string name="off_consent_title">商品をオンラインで検索しますか？</string>
+    <string name="off_consent_text">商品の名前と画像を探すため、アプリはスキャンしたバーコードを Open Food Facts（フランスを拠点とする非営利のオープン食品データベース）に送信します。その際、IP アドレスも送信されます。Home Assistant のデータは一切送信されません。\n\nスキャンは設定からいつでもオフにできます。</string>
+    <string name="off_consent_accept">同意する</string>
+    <string name="off_consent_decline">今はしない</string>
+    <string name="scan_looking_up">商品を検索中…</string>
+    <string name="scan_product_not_found">商品が見つかりません。名前を入力してください。</string>
+    <string name="scan_lookup_failed">Open Food Facts に接続できません。商品の名前を入力してください。</string>
 </resources>

@@ -333,4 +333,17 @@
     <string name="settings_card_list_behavior">Поведение списка</string>
     <string name="new_items_label">Новые элементы</string>
     <string name="help_list_behavior_text">Новые элементы: выберите, добавлять ли новые элементы в начало или в конец списка.\n\n«Очистить завершённые»: показывает или скрывает кнопку под списком, которая сразу удаляет все отмеченные элементы.</string>
+    <string name="scan_barcode">Сканировать штрихкод</string>
+    <string name="scan_hint">Наведите рамку на штрихкод</string>
+    <string name="scan_torch">Фонарик</string>
+    <string name="scan_close">Закрыть</string>
+    <string name="scan_camera_denied">Для сканирования штрихкодов приложению нужен доступ к камере.</string>
+    <string name="scan_open_app_settings">Открыть настройки приложения</string>
+    <string name="off_consent_title">Искать товары в интернете?</string>
+    <string name="off_consent_text">Чтобы найти название и изображение товара, приложение отправляет отсканированный штрихкод в Open Food Facts — некоммерческую открытую базу данных продуктов из Франции. При этом передаётся и ваш IP-адрес. Данные из вашего Home Assistant не отправляются.\n\nСканирование можно в любой момент отключить в настройках.</string>
+    <string name="off_consent_accept">Согласен</string>
+    <string name="off_consent_decline">Не сейчас</string>
+    <string name="scan_looking_up">Поиск товара…</string>
+    <string name="scan_product_not_found">Товар не найден. Введите название.</string>
+    <string name="scan_lookup_failed">Не удалось связаться с Open Food Facts. Введите название товара.</string>
 </resources>

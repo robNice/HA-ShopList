@@ -331,4 +331,17 @@
     <string name="settings_card_list_behavior">Comportamiento de la lista</string>
     <string name="new_items_label">Nuevos artículos</string>
     <string name="help_list_behavior_text">Nuevos artículos: elige si los nuevos artículos se añaden arriba o abajo de la lista.\n\n«Borrar completados»: muestra u oculta el botón bajo la lista que elimina de una vez todos los artículos marcados.</string>
+    <string name="scan_barcode">Escanear código de barras</string>
+    <string name="scan_hint">Coloca el código de barras dentro del marco</string>
+    <string name="scan_torch">Linterna</string>
+    <string name="scan_close">Cerrar</string>
+    <string name="scan_camera_denied">El escaneo de códigos de barras necesita acceso a la cámara.</string>
+    <string name="scan_open_app_settings">Abrir ajustes de la app</string>
+    <string name="off_consent_title">¿Buscar productos en línea?</string>
+    <string name="off_consent_text">Para encontrar el nombre y la imagen de un producto, la app envía el código de barras escaneado a Open Food Facts, una base de datos abierta de alimentos sin ánimo de lucro con sede en Francia. También se transmite tu dirección IP. No se envía nada de tu Home Assistant.\n\nPuedes desactivar el escaneo en los ajustes en cualquier momento.</string>
+    <string name="off_consent_accept">Aceptar</string>
+    <string name="off_consent_decline">Ahora no</string>
+    <string name="scan_looking_up">Buscando producto…</string>
+    <string name="scan_product_not_found">Producto no encontrado. Introduce un nombre.</string>
+    <string name="scan_lookup_failed">No se pudo acceder a Open Food Facts. Introduce un nombre para el producto.</string>
 </resources>

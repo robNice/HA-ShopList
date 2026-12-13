@@ -331,4 +331,17 @@
     <string name="settings_card_list_behavior">Comportement de la liste</string>
     <string name="new_items_label">Nouveaux articles</string>
     <string name="help_list_behavior_text">Nouveaux articles : choisissez si les nouveaux articles sont ajoutés en haut ou en bas de la liste.\n\n« Supprimer les éléments terminés » : affiche ou masque le bouton sous la liste qui supprime d\'un coup tous les articles cochés.</string>
+    <string name="scan_barcode">Scanner un code-barres</string>
+    <string name="scan_hint">Placez le code-barres dans le cadre</string>
+    <string name="scan_torch">Lampe torche</string>
+    <string name="scan_close">Fermer</string>
+    <string name="scan_camera_denied">Le scan des codes-barres nécessite l’accès à l’appareil photo.</string>
+    <string name="scan_open_app_settings">Ouvrir les paramètres de l’app</string>
+    <string name="off_consent_title">Rechercher les produits en ligne ?</string>
+    <string name="off_consent_text">Pour trouver le nom et l’image d’un produit, l’app envoie le code-barres scanné à Open Food Facts, une base de données alimentaire ouverte à but non lucratif basée en France. Votre adresse IP est également transmise. Rien de votre Home Assistant n’est envoyé.\n\nVous pouvez désactiver le scan à tout moment dans les paramètres.</string>
+    <string name="off_consent_accept">Accepter</string>
+    <string name="off_consent_decline">Pas maintenant</string>
+    <string name="scan_looking_up">Recherche du produit…</string>
+    <string name="scan_product_not_found">Produit introuvable. Saisissez un nom.</string>
+    <string name="scan_lookup_failed">Impossible de joindre Open Food Facts. Saisissez un nom pour le produit.</string>
 </resources>

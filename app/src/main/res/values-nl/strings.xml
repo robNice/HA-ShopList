@@ -331,4 +331,17 @@
     <string name="settings_card_list_behavior">Lijstgedrag</string>
     <string name="new_items_label">Nieuwe items</string>
     <string name="help_list_behavior_text">Nieuwe items: kies of nieuwe items bovenaan of onderaan de lijst worden toegevoegd.\n\n“Voltooide items wissen”: toont of verbergt de knop onder de lijst die alle afgevinkte items in één keer verwijdert.</string>
+    <string name="scan_barcode">Barcode scannen</string>
+    <string name="scan_hint">Houd de barcode binnen het kader</string>
+    <string name="scan_torch">Zaklamp</string>
+    <string name="scan_close">Sluiten</string>
+    <string name="scan_camera_denied">Voor het scannen van barcodes heeft de app toegang tot de camera nodig.</string>
+    <string name="scan_open_app_settings">App-instellingen openen</string>
+    <string name="off_consent_title">Producten online opzoeken?</string>
+    <string name="off_consent_text">Om de naam en afbeelding van een product te vinden, stuurt de app de gescande barcode naar Open Food Facts, een open voedingsdatabase zonder winstoogmerk uit Frankrijk. Daarbij wordt ook je IP-adres verzonden. Er wordt niets uit je Home Assistant verzonden.\n\nJe kunt het scannen op elk moment uitschakelen in de instellingen.</string>
+    <string name="off_consent_accept">Akkoord</string>
+    <string name="off_consent_decline">Niet nu</string>
+    <string name="scan_looking_up">Product wordt gezocht…</string>
+    <string name="scan_product_not_found">Product niet gevonden. Voer een naam in.</string>
+    <string name="scan_lookup_failed">Open Food Facts is niet bereikbaar. Voer een naam voor het product in.</string>
 </resources>

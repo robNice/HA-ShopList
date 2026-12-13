@@ -333,4 +333,17 @@
     <string name="settings_card_list_behavior">Działanie listy</string>
     <string name="new_items_label">Nowe elementy</string>
     <string name="help_list_behavior_text">Nowe elementy: wybierz, czy nowe elementy mają być dodawane na górze, czy na dole listy.\n\n„Usuń zakończone”: pokazuje lub ukrywa przycisk pod listą, który usuwa naraz wszystkie odhaczone elementy.</string>
+    <string name="scan_barcode">Skanuj kod kreskowy</string>
+    <string name="scan_hint">Umieść kod kreskowy w ramce</string>
+    <string name="scan_torch">Latarka</string>
+    <string name="scan_close">Zamknij</string>
+    <string name="scan_camera_denied">Skanowanie kodów kreskowych wymaga dostępu do aparatu.</string>
+    <string name="scan_open_app_settings">Otwórz ustawienia aplikacji</string>
+    <string name="off_consent_title">Wyszukiwać produkty online?</string>
+    <string name="off_consent_text">Aby znaleźć nazwę i zdjęcie produktu, aplikacja wysyła zeskanowany kod kreskowy do Open Food Facts, otwartej bazy danych żywności non-profit z siedzibą we Francji. Przesyłany jest też Twój adres IP. Nic z Twojego Home Assistant nie jest wysyłane.\n\nSkanowanie możesz w każdej chwili wyłączyć w ustawieniach.</string>
+    <string name="off_consent_accept">Zgadzam się</string>
+    <string name="off_consent_decline">Nie teraz</string>
+    <string name="scan_looking_up">Wyszukiwanie produktu…</string>
+    <string name="scan_product_not_found">Nie znaleziono produktu. Wpisz nazwę.</string>
+    <string name="scan_lookup_failed">Nie można połączyć się z Open Food Facts. Wpisz nazwę produktu.</string>
 </resources>
