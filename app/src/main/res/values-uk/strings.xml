@@ -346,4 +346,17 @@
     <string name="scan_looking_up">Пошук товару…</string>
     <string name="scan_product_not_found">Товар не знайдено. Введіть назву.</string>
     <string name="scan_lookup_failed">Не вдалося зв’язатися з Open Food Facts. Введіть назву товару.</string>
+    <string name="product_title_label">Назва</string>
+    <string name="product_suggestions">Пропозиції</string>
+    <string name="product_aliases">Псевдоніми</string>
+    <string name="product_category">Категорія</string>
+    <string name="product_scan_next">Сканувати далі</string>
+    <string name="product_apply">Застосувати</string>
+    <string name="product_assign_barcode">Прив’язати штрихкод</string>
+    <string name="product_already_on_list">Цей товар уже є у вашому списку</string>
+    <string name="product_delete_alias">Видалити псевдонім</string>
+    <string name="product_alias_deleted">Псевдонім «%1$s» видалено</string>
+    <string name="product_undo">Скасувати</string>
+    <string name="product_off_attribution">Дані: Open Food Facts (ODbL)</string>
+    <string name="product_image">Зображення товару</string>
 </resources>

@@ -343,4 +343,17 @@
     <string name="scan_looking_up">제품 검색 중…</string>
     <string name="scan_product_not_found">제품을 찾을 수 없습니다. 이름을 입력하세요.</string>
     <string name="scan_lookup_failed">Open Food Facts에 연결할 수 없습니다. 제품 이름을 입력하세요.</string>
+    <string name="product_title_label">제목</string>
+    <string name="product_suggestions">제안</string>
+    <string name="product_aliases">별칭</string>
+    <string name="product_category">카테고리</string>
+    <string name="product_scan_next">계속 스캔</string>
+    <string name="product_apply">적용</string>
+    <string name="product_assign_barcode">바코드 지정</string>
+    <string name="product_already_on_list">이 제품은 이미 목록에 있습니다</string>
+    <string name="product_delete_alias">별칭 삭제</string>
+    <string name="product_alias_deleted">별칭 ‘%1$s’ 삭제됨</string>
+    <string name="product_undo">실행 취소</string>
+    <string name="product_off_attribution">데이터: Open Food Facts (ODbL)</string>
+    <string name="product_image">제품 이미지</string>
 </resources>

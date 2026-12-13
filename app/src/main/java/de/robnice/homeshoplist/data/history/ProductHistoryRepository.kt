@@ -83,6 +83,13 @@ class ProductHistoryRepository private constructor(
         )
     }
 
+    /** Category stored for a product name, null if none or the name is unknown. */
+    suspend fun storedArea(name: String): ShoppingArea? {
+        val normalized = normalizeName(name)
+        if (normalized.isBlank()) return null
+        return ShoppingArea.fromKey(dao.getByNormalizedName(normalized)?.areaKey)
+    }
+
     suspend fun updateStoredProductArea(name: String, area: ShoppingArea?) {
         val normalized = normalizeName(name)
         if (normalized.isBlank()) {

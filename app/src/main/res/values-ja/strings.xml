@@ -343,4 +343,17 @@ each    <string name="area_drinks">飲み物</string>
     <string name="scan_looking_up">商品を検索中…</string>
     <string name="scan_product_not_found">商品が見つかりません。名前を入力してください。</string>
     <string name="scan_lookup_failed">Open Food Facts に接続できません。商品の名前を入力してください。</string>
+    <string name="product_title_label">タイトル</string>
+    <string name="product_suggestions">候補</string>
+    <string name="product_aliases">別名</string>
+    <string name="product_category">カテゴリ</string>
+    <string name="product_scan_next">続けてスキャン</string>
+    <string name="product_apply">適用</string>
+    <string name="product_assign_barcode">バーコードを割り当てる</string>
+    <string name="product_already_on_list">この商品はすでにリストにあります</string>
+    <string name="product_delete_alias">別名を削除</string>
+    <string name="product_alias_deleted">別名「%1$s」を削除しました</string>
+    <string name="product_undo">元に戻す</string>
+    <string name="product_off_attribution">データ：Open Food Facts（ODbL）</string>
+    <string name="product_image">商品画像</string>
 </resources>

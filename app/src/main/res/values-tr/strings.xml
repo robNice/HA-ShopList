@@ -344,4 +344,17 @@
     <string name="scan_looking_up">Ürün aranıyor…</string>
     <string name="scan_product_not_found">Ürün bulunamadı. Bir ad girin.</string>
     <string name="scan_lookup_failed">Open Food Facts\'e ulaşılamadı. Ürün için bir ad girin.</string>
+    <string name="product_title_label">Başlık</string>
+    <string name="product_suggestions">Öneriler</string>
+    <string name="product_aliases">Takma adlar</string>
+    <string name="product_category">Kategori</string>
+    <string name="product_scan_next">Sonrakini tara</string>
+    <string name="product_apply">Uygula</string>
+    <string name="product_assign_barcode">Barkod ata</string>
+    <string name="product_already_on_list">Bu ürün zaten listenizde</string>
+    <string name="product_delete_alias">Takma adı sil</string>
+    <string name="product_alias_deleted">“%1$s” takma adı silindi</string>
+    <string name="product_undo">Geri al</string>
+    <string name="product_off_attribution">Veriler: Open Food Facts (ODbL)</string>
+    <string name="product_image">Ürün resmi</string>
 </resources>

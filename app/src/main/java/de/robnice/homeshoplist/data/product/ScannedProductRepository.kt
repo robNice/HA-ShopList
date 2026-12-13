@@ -2,10 +2,41 @@ package de.robnice.homeshoplist.data.product
 
 import android.content.Context
 import de.robnice.homeshoplist.data.history.ProductHistoryDatabase
+import de.robnice.homeshoplist.data.history.ProductHistoryRepository
+import de.robnice.homeshoplist.model.ShoppingArea
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.TimeUnit
+
+/** A stored product with the titles the user gave it. */
+data class ProductDetails(
+    val product: ScannedProductEntity,
+    /** Last used first. */
+    val aliases: List<ProductAliasEntity>
+) {
+    val barcode: String get() = product.barcode
+
+    /** Titles from Open Food Facts to choose from, without those that are already aliases. */
+    val offTitleSuggestions: List<String>
+        get() {
+            val aliasSet = aliases.map { it.normalized }.toSet()
+            return product.takeIf { it.hasOffData }
+                ?.let { ScanLookupResult.titleSuggestions(it.offName, it.offBrand) }
+                .orEmpty()
+                .filter { ScannedProductRepository.normalizeTitle(it) !in aliasSet }
+        }
+
+    /** All titles that stand for this product on a list: aliases and the names from Open Food Facts. */
+    val knownTitles: Set<String>
+        get() = buildSet {
+            aliases.forEach { add(it.normalized) }
+            product.takeIf { it.hasOffData }
+                ?.let { ScanLookupResult.titleSuggestions(it.offName, it.offBrand) }
+                .orEmpty()
+                .forEach { add(ScannedProductRepository.normalizeTitle(it)) }
+        }
+}
 
 /** Answer to a scan: what is known about the barcode. */
 data class ScanLookupResult(
@@ -30,6 +61,21 @@ data class ScanLookupResult(
     /** Title to put into the field: the last alias, otherwise the name of Open Food Facts. */
     val preferredTitle: String?
         get() = aliases.firstOrNull()?.text ?: product?.takeIf { it.hasOffData }?.offName
+
+    /**
+     * Category for a new item of this product: the choice of the user for the product, else the
+     * category stored in the history for the title ([historyArea]), else the one mapped from the
+     * Open Food Facts tags. Each narrowed to the categories turned on in the active market.
+     */
+    fun suggestedArea(historyArea: ShoppingArea?, enabledAreas: Collection<ShoppingArea>): ShoppingArea? {
+        ShoppingArea.fromKey(product?.userAreaKey)
+            ?.let { OffCategoryMapping.enabledAreaFor(it, enabledAreas) }
+            ?.let { return it }
+        historyArea
+            ?.let { OffCategoryMapping.enabledAreaFor(it, enabledAreas) }
+            ?.let { return it }
+        return OffCategoryMapping.areaFor(OffCategoryMapping.parseStoredTags(product?.categoryTags), enabledAreas)
+    }
 
     /** Titles from Open Food Facts to choose from: the name, and the name with the brand. */
     val offTitleSuggestions: List<String>
@@ -57,7 +103,7 @@ data class ScanLookupResult(
  * product data is kept for [OFF_DATA_MAX_AGE_MS], an unknown barcode for [NOT_FOUND_MAX_AGE_MS].
  * Aliases, the category of the user and links never expire.
  */
-class ScannedProductRepository private constructor(
+class ScannedProductRepository internal constructor(
     private val dao: ScannedProductDao,
     private val imageDir: File,
     private val offClient: OpenFoodFactsClient
@@ -127,6 +173,63 @@ class ScannedProductRepository private constructor(
         }
     }
 
+    /** What is stored for [barcode], without asking Open Food Facts. */
+    suspend fun details(barcode: String): ProductDetails? {
+        val product = dao.getProduct(barcode) ?: return null
+        return ProductDetails(product, dao.getAliases(barcode))
+    }
+
+    /**
+     * The product an item title belongs to: the product that has the title as an alias.
+     * If several have it, the one whose alias was used last.
+     */
+    suspend fun findByTitle(title: String): ProductDetails? {
+        val normalized = normalizeTitle(title)
+        if (normalized.isEmpty()) return null
+        val barcode = dao.findAliases(normalized).firstOrNull()?.barcode ?: return null
+        return details(barcode)
+    }
+
+    /**
+     * Saves [text] as an alias of the product, or marks it as used again. Creates the product
+     * if nothing is stored for the barcode yet (for example when Open Food Facts was not reachable).
+     * Keeps at most [MAX_ALIASES] aliases, the oldest go.
+     */
+    suspend fun rememberAlias(barcode: String, text: String, now: Long = System.currentTimeMillis()) {
+        val clean = text.trim().replace(Regex("\\s+"), " ")
+        val normalized = normalizeTitle(clean)
+        if (normalized.isEmpty() || normalizeBarcode(barcode) == null) return
+        if (dao.getProduct(barcode) == null) {
+            dao.upsertProduct(emptyProduct(barcode, now))
+        }
+        val existing = dao.getAlias(barcode, normalized)
+        dao.upsertAlias(
+            ProductAliasEntity(
+                barcode = barcode,
+                normalized = normalized,
+                text = clean,
+                useCount = (existing?.useCount ?: 0) + 1,
+                lastUsedAt = now
+            )
+        )
+        dao.getAliases(barcode).drop(MAX_ALIASES).forEach { dao.deleteAlias(barcode, it.normalized) }
+    }
+
+    suspend fun deleteAlias(alias: ProductAliasEntity) {
+        dao.deleteAlias(alias.barcode, alias.normalized)
+    }
+
+    /** Puts back an alias deleted by mistake. */
+    suspend fun restoreAlias(alias: ProductAliasEntity) {
+        dao.upsertAlias(alias)
+    }
+
+    /** The category the user chose for the product; used for every later scan. */
+    suspend fun setUserArea(barcode: String, area: ShoppingArea?) {
+        if (dao.getProduct(barcode) == null) return
+        dao.updateUserArea(barcode, area?.key)
+    }
+
     /**
      * Drops Open Food Facts data that has expired. A product the user has done nothing with is removed,
      * otherwise only its cached fields and image go.
@@ -179,7 +282,22 @@ class ScannedProductRepository private constructor(
 
     private fun imageFile(barcode: String) = File(imageDir, "$barcode.jpg")
 
+    private fun emptyProduct(barcode: String, now: Long) = ScannedProductEntity(
+        barcode = barcode,
+        offName = null,
+        offBrand = null,
+        offQuantity = null,
+        categoryTags = null,
+        imageUrl = null,
+        imagePath = null,
+        fetchedAt = 0L,
+        notFound = false,
+        userAreaKey = null,
+        lastScannedAt = now
+    )
+
     companion object {
+        const val MAX_ALIASES = 10
         val OFF_DATA_MAX_AGE_MS: Long = TimeUnit.DAYS.toMillis(183)
         val NOT_FOUND_MAX_AGE_MS: Long = TimeUnit.DAYS.toMillis(7)
 
@@ -200,6 +318,9 @@ class ScannedProductRepository private constructor(
             product.notFound -> now - product.fetchedAt <= NOT_FOUND_MAX_AGE_MS
             else -> now - product.fetchedAt <= OFF_DATA_MAX_AGE_MS
         }
+
+        /** Same normalization as the product history, so titles match however they are typed. */
+        fun normalizeTitle(title: String): String = ProductHistoryRepository.normalizeName(title).trim()
 
         /** Digits of an EAN-8, UPC-A, EAN-13 or GTIN-14; null for anything else. */
         fun normalizeBarcode(raw: String): String? {

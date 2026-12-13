@@ -344,4 +344,17 @@
     <string name="scan_looking_up">Ricerca del prodotto…</string>
     <string name="scan_product_not_found">Prodotto non trovato. Inserisci un nome.</string>
     <string name="scan_lookup_failed">Impossibile raggiungere Open Food Facts. Inserisci un nome per il prodotto.</string>
+    <string name="product_title_label">Titolo</string>
+    <string name="product_suggestions">Suggerimenti</string>
+    <string name="product_aliases">Alias</string>
+    <string name="product_category">Categoria</string>
+    <string name="product_scan_next">Scansiona il prossimo</string>
+    <string name="product_apply">Applica</string>
+    <string name="product_assign_barcode">Associa codice a barre</string>
+    <string name="product_already_on_list">Questo prodotto è già nella tua lista</string>
+    <string name="product_delete_alias">Elimina alias</string>
+    <string name="product_alias_deleted">Alias «%1$s» eliminato</string>
+    <string name="product_undo">Annulla</string>
+    <string name="product_off_attribution">Dati: Open Food Facts (ODbL)</string>
+    <string name="product_image">Immagine del prodotto</string>
 </resources>

@@ -344,4 +344,17 @@
     <string name="scan_looking_up">Product wordt gezocht…</string>
     <string name="scan_product_not_found">Product niet gevonden. Voer een naam in.</string>
     <string name="scan_lookup_failed">Open Food Facts is niet bereikbaar. Voer een naam voor het product in.</string>
+    <string name="product_title_label">Titel</string>
+    <string name="product_suggestions">Suggesties</string>
+    <string name="product_aliases">Aliassen</string>
+    <string name="product_category">Categorie</string>
+    <string name="product_scan_next">Volgende scannen</string>
+    <string name="product_apply">Toepassen</string>
+    <string name="product_assign_barcode">Barcode koppelen</string>
+    <string name="product_already_on_list">Dit product staat al op je lijst</string>
+    <string name="product_delete_alias">Alias verwijderen</string>
+    <string name="product_alias_deleted">Alias ‘%1$s’ verwijderd</string>
+    <string name="product_undo">Ongedaan maken</string>
+    <string name="product_off_attribution">Gegevens: Open Food Facts (ODbL)</string>
+    <string name="product_image">Productafbeelding</string>
 </resources>

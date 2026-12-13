@@ -32,10 +32,15 @@ sealed interface OffLookup {
  * Only the barcode goes to the server; see the privacy notes in the plan.
  */
 class OpenFoodFactsClient(
-    private val client: OkHttpClient = defaultClient()
+    private val client: OkHttpClient = defaultClient(),
+    private val limiter: RequestLimiter = RequestLimiter(MAX_PRODUCT_REQUESTS_PER_MINUTE, 60_000L)
 ) {
 
     suspend fun lookup(barcode: String, language: String): OffLookup = withContext(Dispatchers.IO) {
+        // Open Food Facts bans IP addresses that exceed its limits; never ask more often than allowed
+        if (!limiter.tryAcquire()) {
+            return@withContext OffLookup.Failed("local rate limit")
+        }
         val lang = language.lowercase().filter { it in 'a'..'z' }.take(3).ifBlank { "en" }
         val fields = listOf(
             "product_name",
@@ -56,6 +61,11 @@ class OpenFoodFactsClient(
                 val body = response.body.string()
                 when (response.code) {
                     200, 404 -> parse(body, lang) ?: OffLookup.Failed("HTTP ${response.code}: unreadable answer")
+                    429, 503 -> {
+                        // The server is at its limit (or ours): no further requests for a while
+                        limiter.pause(SERVER_BUSY_PAUSE_MS)
+                        OffLookup.Failed("HTTP ${response.code}")
+                    }
                     else -> OffLookup.Failed("HTTP ${response.code}")
                 }
             }
@@ -118,6 +128,15 @@ class OpenFoodFactsClient(
         const val USER_AGENT = "HomeShopList/" + BuildConfig.VERSION_NAME + " (hashoplist@robnice.de)"
         private const val MAX_IMAGE_BYTES = 1_000_000L
 
+        /**
+         * Open Food Facts allows 15 product requests per minute and IP address (as of 2026-12).
+         * The app stays well below, also when several scans follow each other quickly.
+         */
+        const val MAX_PRODUCT_REQUESTS_PER_MINUTE = 10
+
+        /** Pause after the server answered "too many requests" or "unavailable". */
+        const val SERVER_BUSY_PAUSE_MS = 5 * 60_000L
+
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(5, TimeUnit.SECONDS)
@@ -175,5 +194,33 @@ class OpenFoodFactsClient(
             if (!has(key) || isNull(key)) return null
             return optString(key).replace(Regex("\\s+"), " ").trim().takeIf { it.isNotEmpty() }
         }
+    }
+}
+
+/** Allows at most [maxRequests] within any [windowMillis]; thread safe. */
+class RequestLimiter(
+    private val maxRequests: Int,
+    private val windowMillis: Long,
+    private val clock: () -> Long = { android.os.SystemClock.elapsedRealtime() }
+) {
+    private val times = ArrayDeque<Long>()
+    private var pausedUntil = Long.MIN_VALUE
+
+    @Synchronized
+    fun tryAcquire(): Boolean {
+        val now = clock()
+        if (now < pausedUntil) return false
+        while (times.isNotEmpty() && now - times.first() >= windowMillis) {
+            times.removeFirst()
+        }
+        if (times.size >= maxRequests) return false
+        times.addLast(now)
+        return true
+    }
+
+    /** No requests for [millis] from now. */
+    @Synchronized
+    fun pause(millis: Long) {
+        pausedUntil = maxOf(pausedUntil, clock() + millis)
     }
 }

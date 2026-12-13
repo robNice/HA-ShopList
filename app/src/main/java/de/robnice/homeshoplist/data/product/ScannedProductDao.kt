@@ -42,6 +42,10 @@ interface ScannedProductDao {
     @Query("DELETE FROM product_alias WHERE barcode = :barcode AND normalized = :normalized")
     suspend fun deleteAlias(barcode: String, normalized: String)
 
+    /** Products that have [normalized] as an alias, the most recently used alias first. */
+    @Query("SELECT * FROM product_alias WHERE normalized = :normalized ORDER BY lastUsedAt DESC")
+    suspend fun findAliases(normalized: String): List<ProductAliasEntity>
+
     @Query("SELECT COUNT(*) FROM product_alias WHERE barcode = :barcode")
     suspend fun countAliases(barcode: String): Int
 

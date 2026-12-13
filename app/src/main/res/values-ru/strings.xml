@@ -346,4 +346,17 @@
     <string name="scan_looking_up">Поиск товара…</string>
     <string name="scan_product_not_found">Товар не найден. Введите название.</string>
     <string name="scan_lookup_failed">Не удалось связаться с Open Food Facts. Введите название товара.</string>
+    <string name="product_title_label">Название</string>
+    <string name="product_suggestions">Предложения</string>
+    <string name="product_aliases">Псевдонимы</string>
+    <string name="product_category">Категория</string>
+    <string name="product_scan_next">Сканировать дальше</string>
+    <string name="product_apply">Применить</string>
+    <string name="product_assign_barcode">Привязать штрихкод</string>
+    <string name="product_already_on_list">Этот товар уже есть в вашем списке</string>
+    <string name="product_delete_alias">Удалить псевдоним</string>
+    <string name="product_alias_deleted">Псевдоним «%1$s» удалён</string>
+    <string name="product_undo">Отменить</string>
+    <string name="product_off_attribution">Данные: Open Food Facts (ODbL)</string>
+    <string name="product_image">Изображение товара</string>
 </resources>
