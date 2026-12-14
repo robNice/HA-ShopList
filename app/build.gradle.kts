@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    // Open source licenses of all libraries, generated at build time (shown next to the privacy policy)
+    alias(libs.plugins.aboutlibraries.android)
 }
 
 android {
@@ -115,6 +117,7 @@ dependencies {
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
     implementation(libs.zxing.cpp)
+    implementation(libs.aboutlibraries.core)
     add("ksp", libs.androidx.room.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.json)

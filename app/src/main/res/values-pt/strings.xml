@@ -50,7 +50,7 @@
     <string name="product_history_description">Os produtos salvos são usados para o preenchimento automático ao adicionar novos itens.</string>
     <string name="product_history_clear">Limpar histórico de produtos</string>
     <string name="product_history_clear_title">Limpar histórico</string>
-    <string name="product_history_clear_message">Excluir todas as sugestões de produtos salvas neste dispositivo?</string>
+    <string name="product_history_clear_message">Apagar todas as sugestões de produtos, os produtos digitalizados e as imagens de produtos guardados neste dispositivo?</string>
     <string name="product_history_clear_confirm">Limpar</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="support_dialog_title">Apoiar o HomeShopList</string>
@@ -74,11 +74,11 @@
     <string name="help_area_visibility_title">Seções</string>
     <string name="help_area_visibility_text">Ative apenas as seções da loja que devem aparecer nos menus suspensos de seção. As seções desativadas ficam ocultas nos menus de novos itens ou itens editados, mas continuam visíveis na lista de compras se itens existentes já as utilizarem.\n\nPode criar definições de categorias separadas para cada loja. A seleção acima da lista apenas indica qual loja está a editar aqui. Assim que houver pelo menos duas lojas, escolhe a loja da lista de compras no ecrã principal.</string>
     <string name="help_product_history_title">Histórico de produtos</string>
-    <string name="help_product_history_text">O aplicativo salva localmente neste dispositivo os nomes de produtos já usados para oferecer preenchimento automático ao adicionar novos itens. Limpar o histórico remove apenas essas sugestões locais.</string>
+    <string name="help_product_history_text">A app guarda localmente neste dispositivo os nomes de produtos já usados para oferecer preenchimento automático ao adicionar novos itens. Guarda também os produtos digitalizados com os seus alias e imagens. «Limpar histórico de produtos» apaga tudo de uma vez.</string>
     <string name="help_list_display_mode_title">Exibição da lista</string>
     <string name="help_list_display_mode_text">Simples mostra todos os itens numa única lista. Categorizado agrupa os itens por secção da loja pela ordem definida abaixo. O interruptor abaixo oculta o ícone da categoria ao lado de cada item. Em Simples, a seleção de categoria também some e os novos itens são adicionados sem categoria.</string>
     <string name="help_backup_title">Cópia de segurança e restauro</string>
-    <string name="help_backup_text">Exporta os dados selecionados (ligação, definições de categorias, histórico de produtos) para um ficheiro encriptado com palavra-passe. Ao restaurar, escolhe quais as partes da cópia a importar. A palavra-passe não é guardada – sem ela não é possível abrir a cópia.</string>
+    <string name="help_backup_text">Exporta os dados selecionados (ligação, definições de categorias, histórico de produtos, produtos digitalizados) para um ficheiro encriptado com palavra-passe. As imagens dos produtos são incluídas a pedido; a caixa mostra quanto ocupam. Ao restaurar, escolhes que partes da cópia importar; produtos e alias são combinados e ganham os dados mais recentes. A palavra-passe não é guardada – sem ela não é possível abrir a cópia.</string>
     <string name="help_updates_title">Atualizações</string>
     <string name="help_updates_text">Esta versão não foi instalada através de uma loja de aplicações, por isso a app procura regularmente novas versões no GitHub. Se houver uma atualização, pode transferi-la e instalá-la aqui. O Android pedirá a confirmação da instalação.</string>
     <string name="offline_chip">Offline</string>
@@ -285,6 +285,8 @@
     <string name="area_crates_deposits">Vasilhames e depósito</string>
     <string name="area_party_supplies">Artigos de festa</string>
     <string name="area_ice_cubes">Cubos e gelo picado</string>
+    <string name="area_electronics">Eletrónica</string>
+    <string name="area_toys">Brinquedos e jogos</string>
 
     <!-- Home screen widgets -->
     <string name="widget_list_input_name">Lista de compras</string>
@@ -338,7 +340,7 @@
     <string name="scan_camera_denied">A leitura de códigos de barras precisa de acesso à câmara.</string>
     <string name="scan_open_app_settings">Abrir definições da app</string>
     <string name="off_consent_title">Pesquisar produtos online?</string>
-    <string name="off_consent_text">Para encontrar o nome e a imagem de um produto, a app envia o código de barras lido para o Open Food Facts, uma base de dados alimentar aberta e sem fins lucrativos sediada em França. O seu endereço IP também é transmitido. Nada do seu Home Assistant é enviado.\n\nPode desativar a leitura nas definições a qualquer momento.</string>
+    <string name="off_consent_text">Para encontrar o nome e a imagem de um produto, a app envia o código de barras lido ou as tuas palavras de pesquisa para o Open Food Facts, uma base de dados aberta de alimentos sem fins lucrativos sediada em França. O teu endereço IP também é transmitido. Nada do teu Home Assistant é enviado.\n\nPodes retirar o teu consentimento nas definições a qualquer momento.</string>
     <string name="off_consent_accept">Aceitar</string>
     <string name="off_consent_decline">Agora não</string>
     <string name="scan_looking_up">A procurar produto…</string>
@@ -351,10 +353,37 @@
     <string name="product_scan_next">Ler o próximo</string>
     <string name="product_apply">Aplicar</string>
     <string name="product_assign_barcode">Associar código de barras</string>
+    <string name="product_more_actions">Mais ações</string>
     <string name="product_already_on_list">Este produto já está na sua lista</string>
     <string name="product_delete_alias">Eliminar alias</string>
     <string name="product_alias_deleted">Alias «%1$s» eliminado</string>
     <string name="product_undo">Anular</string>
     <string name="product_off_attribution">Dados: Open Food Facts (ODbL)</string>
     <string name="product_image">Imagem do produto</string>
+    <string name="show_product_images">Mostrar imagens dos produtos na lista</string>
+    <string name="no_category">Sem categoria</string>
+    <string name="product_refresh">Atualizar dados do produto</string>
+    <string name="settings_card_barcode_scan">Leitura de códigos de barras</string>
+    <string name="off_consent_setting">Procurar produtos no Open Food Facts</string>
+    <string name="help_barcode_scan_text">Open Food Facts: para encontrar o nome, a imagem e a categoria de um produto, a app envia o código de barras lido ou as tuas palavras de pesquisa para o Open Food Facts, uma base de dados aberta de alimentos sem fins lucrativos sediada em França. O teu endereço IP também é transmitido. Nada do teu Home Assistant é enviado.\n\nSó com este consentimento a app mostra o botão de leitura no campo de entrada e a pesquisa no Open Food Facts na janela do produto. Desligado, a app não envia nada para o Open Food Facts; os produtos guardados mantêm-se.</string>
+    <string name="privacy_tab">Privacidade</string>
+    <string name="licenses_tab">Licenças</string>
+    <string name="licenses_off_text">Dados de produtos sob a Open Database License (ODbL), imagens de produtos sob CC BY-SA. Toca para abrir openfoodfacts.org.</string>
+    <string name="licenses_intro">Esta app usa as seguintes bibliotecas de código aberto. Toca numa para ver a licença.</string>
+    <string name="settings_backup_section_scanned_products">Produtos digitalizados e alias</string>
+    <string name="settings_backup_include_images">Incluir imagens dos produtos (%1$s)</string>
+    <string name="off_search_button">Pesquisar no Open Food Facts</string>
+    <string name="off_search_title">Pesquisar no Open Food Facts</string>
+    <string name="off_search_action">Pesquisar</string>
+    <string name="off_search_hint">Nome do produto</string>
+    <string name="off_search_count">%1$d resultados</string>
+    <string name="off_search_page">Página %1$d de %2$d</string>
+    <string name="off_search_empty">Nenhum produto encontrado.</string>
+    <string name="off_search_intro">Altera as palavras se necessário e toca em «Pesquisar».</string>
+    <string name="off_search_failed">Não é possível aceder ao Open Food Facts. Tenta mais tarde.</string>
+    <string name="off_search_previous">Página anterior</string>
+    <string name="off_search_next">Página seguinte</string>
+    <string name="off_search_throttled">Acabaste de fazer muitas pesquisas. A próxima será possível dentro de %1$d s.</string>
+    <string name="off_search_server_busy">O Open Food Facts está sobrecarregado neste momento. Podes tentar de novo dentro de %1$d s.</string>
+    <string name="off_search_wait">Pesquisar (%1$d s)</string>
 </resources>

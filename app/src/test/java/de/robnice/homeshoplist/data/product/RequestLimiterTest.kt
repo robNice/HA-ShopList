@@ -46,4 +46,24 @@ class RequestLimiterTest {
         now = OpenFoodFactsClient.SERVER_BUSY_PAUSE_MS
         assertTrue(limiter.tryAcquire())
     }
+
+    @Test
+    fun waitMillisTellsWhenTheNextRequestIsAllowed() {
+        var now = 0L
+        val limiter = RequestLimiter(maxRequests = 2, windowMillis = 60_000L, clock = { now })
+        assertEquals(0L, limiter.waitMillis())
+        limiter.tryAcquire()
+        now = 10_000L
+        limiter.tryAcquire()
+        assertEquals(50_000L, limiter.waitMillis())
+        now = 60_000L
+        assertEquals(0L, limiter.waitMillis())
+        assertEquals(0L, limiter.pausedMillis())
+
+        limiter.pause(30_000L)
+        assertEquals(30_000L, limiter.pausedMillis())
+        assertEquals(30_000L, limiter.waitMillis())
+        now = 90_000L
+        assertEquals(0L, limiter.pausedMillis())
+    }
 }

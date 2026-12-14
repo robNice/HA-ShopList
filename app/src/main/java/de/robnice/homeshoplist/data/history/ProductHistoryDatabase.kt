@@ -18,7 +18,7 @@ import de.robnice.homeshoplist.data.product.ScannedProductEntity
         ProductAliasEntity::class,
         ItemProductLinkEntity::class
     ],
-    version = 3,
+    version = 5,
     exportSchema = false
 )
 abstract class ProductHistoryDatabase : RoomDatabase() {
@@ -58,6 +58,20 @@ abstract class ProductHistoryDatabase : RoomDatabase() {
             }
         }
 
+        /** Uncropped photo of a scanned product. */
+        internal val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `scanned_product` ADD COLUMN `photoUrl` TEXT")
+            }
+        }
+
+        /** The database of the association that has a scanned product (non-food products). */
+        internal val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `scanned_product` ADD COLUMN `productType` TEXT")
+            }
+        }
+
         @Volatile
         private var instance: ProductHistoryDatabase? = null
 
@@ -67,7 +81,7 @@ abstract class ProductHistoryDatabase : RoomDatabase() {
                     context.applicationContext,
                     ProductHistoryDatabase::class.java,
                     "product_history.db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                     .also { instance = it }
             }

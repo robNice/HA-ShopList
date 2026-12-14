@@ -476,7 +476,10 @@ private fun InputBar(data: WidgetData, showListName: Boolean, standalone: Boolea
     val style = if (standalone) widgetStyle() else WidgetStyle()
     val views = RemoteViews(context.packageName, R.layout.widget_input_bar).apply {
         setTextViewText(R.id.widget_input_hint, hint)
+        val noCategory = data.selectedArea == ShoppingArea.OTHER
         setTextViewText(R.id.widget_input_area_emoji, data.selectedArea.emoji)
+        setViewVisibility(R.id.widget_input_area_emoji, if (noCategory) View.GONE else View.VISIBLE)
+        setViewVisibility(R.id.widget_input_area_none, if (noCategory) View.VISIBLE else View.GONE)
         setContentDescription(R.id.widget_input_add, context.getString(R.string.add))
         setImageViewResource(
             R.id.widget_input_bar_background,
@@ -487,6 +490,7 @@ private fun InputBar(data: WidgetData, showListName: Boolean, standalone: Boolea
         }
         setTextColor(context, R.id.widget_input_hint, style) { it.onSurfaceVariant }
         setIconColor(context, R.id.widget_input_area_dropdown, style) { it.onSurfaceVariant }
+        setIconColor(context, R.id.widget_input_area_none, style) { it.onSurfaceVariant }
         val add = dialogPendingIntent(context, WidgetDialogActivity.MODE_ADD)
         setOnClickPendingIntent(R.id.widget_input_bar, add)
         setOnClickPendingIntent(R.id.widget_input_add, add)
@@ -702,7 +706,12 @@ private fun ItemRow(row: WidgetRow.Item) {
             )
             if (row.showIcon) {
                 Spacer(GlanceModifier.width(8.dp))
-                Text(text = (item.area ?: ShoppingArea.OTHER).emoji, style = TextStyle(fontSize = 16.sp))
+                val area = item.area ?: ShoppingArea.OTHER
+                if (area == ShoppingArea.OTHER) {
+                    Icon(R.drawable.ic_no_category, size = 18, tint = textColor)
+                } else {
+                    Text(text = area.emoji, style = TextStyle(fontSize = 16.sp))
+                }
             }
         }
     }

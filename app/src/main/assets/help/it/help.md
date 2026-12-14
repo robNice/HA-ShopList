@@ -8,16 +8,34 @@ ShopList mostra una lista della spesa di Home Assistant, oppure una lista offlin
 
 ![Schermata principale](main.webp)
 
-- Inserisci i nuovi articoli nel campo «Nuovo elemento». I suggerimenti vengono dalla cronologia prodotti. Il «?» accanto al campo sceglie il reparto, «+» aggiunge l’articolo.
-- Tocca la casella per spuntare un articolo. Tocca il nome per modificarlo, anche il suo reparto.
+- Inserisci i nuovi articoli nel campo «Nuovo elemento». I suggerimenti provengono dalla cronologia prodotti. Il simbolo accanto al campo sceglie il reparto del negozio (un’etichetta vuota significa «Nessuna categoria»), «+» aggiunge l’articolo. Il simbolo dello scanner nel campo scansiona un codice a barre.
+- Tocca la casella per spuntare un articolo. Tocca il nome o l’immagine del prodotto per aprire la finestra del prodotto: titolo, reparto e, per i prodotti scansionati, immagine e alias.
 - Tieni premuto un articolo e trascinalo per ordinare la lista. Gli articoli completati finiscono in basso e si rimuovono con «Elimina completati».
-- Nella scheda «Liste» scegli se i nuovi articoli vanno in cima o in fondo, se compaiono le icone delle categorie e il «?» e se viene mostrato «Elimina completati».
+- Nella scheda «Liste» scegli se i nuovi articoli vanno in alto o in basso, se compaiono le icone di categoria e le immagini dei prodotti e se viene mostrato «Elimina completati».
 
 ### Cambiare lista
 
 ![Menu delle liste](list_menu.webp)
 
 Tocca il nome della lista in alto a sinistra. Vengono proposte tutte le liste di cose da fare di Home Assistant; quella attuale è spuntata.
+
+## Scansionare i prodotti
+
+Puoi aggiungere articoli anche con la fotocamera. La funzione è disattivata all’inizio; attivala nella scheda «Liste», sotto «Scansione codici a barre».
+
+- Il simbolo dello scanner nel campo «Nuovo elemento» apre la fotocamera. Tieni il codice a barre nella cornice; viene riconosciuto da solo.
+- L’app chiede a Open Food Facts, un database aperto di alimenti, nome, immagine e categoria. Per farlo le serve il tuo consenso: lo dai al primo avvio o nella scheda «Liste», e puoi revocarlo lì in qualsiasi momento. I prodotti trovati restano sul dispositivo e non vengono richiesti di nuovo.
+- Se il prodotto è già aperto nella lista, l’app lo segnala e non aggiunge un secondo articolo.
+- L’app salva il codice a barre nell’articolo in Home Assistant. Così anche gli altri dispositivi con ShopList mostrano il prodotto con la sua immagine.
+
+### La finestra del prodotto
+
+- La finestra del prodotto si apre dopo una scansione e quando tocchi un articolo. Qui modifichi titolo e reparto.
+- Come suggerimenti trovi il nome di Open Food Facts, anche con la marca, e i tuoi alias. Un alias è un titolo che hai dato a un prodotto, per esempio «12 x Latte». Alla scansione successiva è preselezionato l’ultimo usato; ✕ elimina un alias.
+- L’app ricorda il reparto scelto per il prodotto.
+- Tocca l’immagine per vederla in grande. La freccia circolare ricarica i dati del prodotto da Open Food Facts.
+- «Scansiona il prossimo» aggiunge l’articolo e riapre subito la fotocamera.
+- «Associa codice a barre» collega in seguito, con una scansione, un articolo digitato a un prodotto.
 
 ## Negozi: un ordine per ogni punto vendita
 
@@ -49,11 +67,12 @@ Le impostazioni hanno cinque schede. Cambi scheda toccando un’icona o scorrend
 ![Scheda Liste](settings_lists.webp)
 
 - Visualizzazione lista: «Semplice» mostra una lista unica, «Per categoria» raggruppa gli articoli per reparto nell’ordine del negozio attivo.
-- «Mostra l’icona della categoria accanto all’articolo»: se disattivato, le icone accanto agli articoli spariscono. In «Semplice» sparisce anche il «?» accanto al campo e i nuovi articoli vengono aggiunti senza reparto.
+- «Mostra icona categoria accanto al prodotto»: se disattivato, le icone accanto agli articoli scompaiono. In «Semplice» scompare anche il simbolo di categoria accanto al campo di inserimento e i nuovi articoli non ricevono un reparto.
 - «Nuovi articoli»: «In cima» o «In fondo». «In cima» porta i nuovi articoli all’inizio anche in Home Assistant, se la lista permette di riordinare, compresi quelli aggiunti offline. In «Per categoria» stanno primi o ultimi nel loro reparto.
 - L’interruttore di «Elimina completati» mostra o nasconde il pulsante nell’app e nei widget. Anche queste impostazioni si applicano con «Salva».
 - Le tue liste: tutte le liste di cose da fare di Home Assistant, ognuna con il suo negozio.
 - Creare ed eliminare liste richiede il token di un amministratore. Si possono eliminare solo le liste dell’integrazione «Lista di cose da fare locale»; per altre integrazioni Home Assistant rimuoverebbe l’intera integrazione.
+- «Scansione codici a barre»: «Mostra pulsante di scansione» mostra lo scanner nel campo di inserimento. «Cerca i prodotti su Open Food Facts» dà o revoca il tuo consenso. «Mostra le immagini dei prodotti nella lista» mostra le immagini dei prodotti scansionati accanto agli articoli.
 
 ### Negozi
 
@@ -71,8 +90,8 @@ Le impostazioni hanno cinque schede. Cambi scheda toccando un’icona o scorrend
 ![Scheda Dati](settings_data.webp)
 
 - Notifiche: l’app reagisce anche in background alle modifiche di Home Assistant.
-- Cronologia prodotti: la base dei suggerimenti; qui si può cancellare.
-- Backup e ripristino: un file cifrato con connessione, negozi e cronologia prodotti.
+- Cronologia prodotti: la base dei suggerimenti, più i prodotti scansionati con le loro immagini. Il pulsante mostra quanto spazio occupa il tutto e lo cancella in una volta.
+- Backup e ripristino: un file cifrato con connessione, negozi, cronologia prodotti e prodotti scansionati. Le immagini dei prodotti vengono incluse su richiesta; la casella ne mostra la dimensione.
 
 ## Widget della schermata Home
 

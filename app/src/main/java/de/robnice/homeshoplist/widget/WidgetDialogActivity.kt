@@ -1,5 +1,6 @@
 package de.robnice.homeshoplist.widget
 
+import de.robnice.homeshoplist.ui.components.CategoryIcon
 import android.content.Intent
 import android.graphics.Rect
 import androidx.activity.compose.BackHandler
@@ -262,8 +263,13 @@ private fun AddItemDialog(onClose: () -> Unit, onOpenApp: () -> Unit) {
         val target = repo ?: return
         val trimmed = name.trim()
         if (trimmed.isBlank()) return
-        target.addItem(trimmed, area, atTop = addItemsAtTop)
-        PendingSyncWorker.enqueueIfNeeded(context)
+        scope.launch {
+            // A title of a scanned product gets its barcode, as in the app
+            val barcode = de.robnice.homeshoplist.data.product.ScannedProductRepository.getInstance(context)
+                .barcodeForTitle(trimmed)
+            target.addItem(trimmed, area, atTop = addItemsAtTop, barcode = barcode)
+            PendingSyncWorker.enqueueIfNeeded(context)
+        }
         if (area != null) selectedArea = area
         lastAdded = trimmed
         text = ""
@@ -400,7 +406,8 @@ private fun AreaDialog(onClose: () -> Unit) {
         LazyColumn(modifier = Modifier.heightIn(max = 440.dp)) {
             items(areas, key = { it.key }) { area ->
                 ChoiceRow(
-                    text = "${area.emoji}  ${area.label()}",
+                    text = area.label(),
+                    leading = { CategoryIcon(area = area, iconSize = 20.dp) },
                     selected = area == selected,
                     onClick = {
                         scope.launch {
@@ -521,7 +528,13 @@ private fun ClearCompletedDialog(onClose: () -> Unit) {
 }
 
 @Composable
-private fun ChoiceRow(text: String, selected: Boolean, onClick: () -> Unit, loading: Boolean = false) {
+private fun ChoiceRow(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    loading: Boolean = false,
+    leading: (@Composable () -> Unit)? = null
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -531,6 +544,10 @@ private fun ChoiceRow(text: String, selected: Boolean, onClick: () -> Unit, load
     ) {
         RadioButton(selected = selected, onClick = onClick)
         Spacer(Modifier.width(4.dp))
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(10.dp))
+        }
         Text(
             text,
             style = MaterialTheme.typography.bodyLarge,

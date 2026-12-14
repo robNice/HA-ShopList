@@ -108,6 +108,9 @@ class ProductHistoryRepository private constructor(
         dao.deleteByNormalizedName(normalizedName)
     }
 
+    /** Size of the stored history in bytes, see [ProductHistoryDao.observeDataSize]. */
+    fun observeDataSize(): kotlinx.coroutines.flow.Flow<Long> = dao.observeDataSize()
+
     suspend fun clearAll() {
         dao.deleteAll()
     }

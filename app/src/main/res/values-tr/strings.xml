@@ -50,7 +50,7 @@
     <string name="product_history_description">Kaydedilen ürünler, yeni ögeler eklenirken otomatik tamamlama için kullanılır.</string>
     <string name="product_history_clear">Ürün geçmişini temizle</string>
     <string name="product_history_clear_title">Geçmişi temizle</string>
-    <string name="product_history_clear_message">Bu cihazdaki tüm kayıtlı ürün önerileri silinsin mi?</string>
+    <string name="product_history_clear_message">Bu cihazda kayıtlı tüm ürün önerileri, taranan ürünler ve ürün resimleri silinsin mi?</string>
     <string name="product_history_clear_confirm">Temizle</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="support_dialog_title">HomeShopList\'i destekle</string>
@@ -74,11 +74,11 @@
     <string name="help_area_visibility_title">Bölümler</string>
     <string name="help_area_visibility_text">Bölüm açılır listelerinde yalnızca görünmesini istediğiniz mağaza bölümlerini etkinleştirin. Devre dışı bırakılan bölümler yeni veya düzenlenen ögelerin açılır listelerinden gizlenir, ancak mevcut ögeler onları zaten kullanıyorsa alışveriş listesinde görünmeye devam eder.\n\nHer mağaza için ayrı kategori ayarları oluşturabilirsiniz. Listenin üstündeki seçim yalnızca burada hangi mağazayı düzenlediğinizi belirler. En az iki mağaza olduğunda alışveriş listesi için mağazayı ana ekranda seçersiniz.</string>
     <string name="help_product_history_title">Ürün geçmişi</string>
-    <string name="help_product_history_text">Uygulama, yeni ögeler eklerken otomatik tamamlama sunmak için daha önce kullanılan ürün adlarını bu cihazda yerel olarak saklar. Geçmişi temizlemek yalnızca bu yerel önerileri kaldırır.</string>
+    <string name="help_product_history_text">Uygulama, yeni öğe eklerken otomatik tamamlama sunmak için daha önce kullanılan ürün adlarını bu cihazda yerel olarak saklar. Taranan ürünler de takma adları ve resimleriyle birlikte saklanır. “Ürün geçmişini temizle” hepsini tek seferde siler.</string>
     <string name="help_list_display_mode_title">Liste görünümü</string>
     <string name="help_list_display_mode_text">Basit, tüm öğeleri tek bir listede gösterir. Kategorize, öğeleri aşağıda belirlenen sırayla mağaza reyonlarına göre gruplar. Aşağıdaki anahtar her ögenin yanındaki kategori simgesini gizler. Basit görünümde kategori seçimi de kaybolur ve yeni ögeler kategorisiz eklenir.</string>
     <string name="help_backup_title">Yedekleme ve geri yükleme</string>
-    <string name="help_backup_text">Seçilen verileri (bağlantı, kategori ayarları, ürün geçmişi) parolayla şifrelenmiş bir dosyaya aktarır. Geri yüklerken yedeğin hangi bölümlerinin içe aktarılacağını seçersiniz. Parola kaydedilmez – parola olmadan yedek açılamaz.</string>
+    <string name="help_backup_text">Seçilen verileri (bağlantı, kategori ayarları, ürün geçmişi, taranan ürünler) parola ile şifrelenmiş bir dosyaya aktarır. Ürün resimleri istenirse eklenir; onay kutusu ne kadar yer kapladıklarını gösterir. Geri yüklerken yedeğin hangi bölümlerinin içe aktarılacağını seçersin; ürünler ve takma adlar birleştirilir, daha yeni veriler kazanır. Parola kaydedilmez – parola olmadan yedek açılamaz.</string>
     <string name="help_updates_title">Güncellemeler</string>
     <string name="help_updates_text">Bu sürüm bir uygulama mağazasından yüklenmediği için uygulama GitHub\'da düzenli olarak yeni sürümleri kontrol eder. Bir güncelleme varsa buradan indirip yükleyebilirsiniz. Android yüklemeyi onaylamanızı ister.</string>
     <string name="offline_chip">Çevrimdışı</string>
@@ -285,6 +285,8 @@
     <string name="area_crates_deposits">Boş şişeler &amp; depozito</string>
     <string name="area_party_supplies">Parti malzemeleri</string>
     <string name="area_ice_cubes">Buz küpleri &amp; kırma buz</string>
+    <string name="area_electronics">Elektronik</string>
+    <string name="area_toys">Oyuncak ve oyunlar</string>
 
     <!-- Home screen widgets -->
     <string name="widget_list_input_name">Alışveriş listesi</string>
@@ -338,7 +340,7 @@
     <string name="scan_camera_denied">Barkod taraması için uygulamanın kameraya erişmesi gerekiyor.</string>
     <string name="scan_open_app_settings">Uygulama ayarlarını aç</string>
     <string name="off_consent_title">Ürünler çevrimiçi aransın mı?</string>
-    <string name="off_consent_text">Bir ürünün adını ve resmini bulmak için uygulama, taranan barkodu Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. Bu sırada IP adresiniz de iletilir. Home Assistant\'ınızdan hiçbir veri gönderilmez.\n\nTaramayı istediğiniz zaman ayarlardan kapatabilirsiniz.</string>
+    <string name="off_consent_text">Bir ürünün adını ve resmini bulmak için uygulama, taranan barkodu veya arama kelimelerini Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. IP adresin de iletilir. Home Assistant\'ından hiçbir şey gönderilmez.\n\nOnayını ayarlardan istediğin zaman geri alabilirsin.</string>
     <string name="off_consent_accept">Kabul et</string>
     <string name="off_consent_decline">Şimdi değil</string>
     <string name="scan_looking_up">Ürün aranıyor…</string>
@@ -351,10 +353,37 @@
     <string name="product_scan_next">Sonrakini tara</string>
     <string name="product_apply">Uygula</string>
     <string name="product_assign_barcode">Barkod ata</string>
+    <string name="product_more_actions">Diğer işlemler</string>
     <string name="product_already_on_list">Bu ürün zaten listenizde</string>
     <string name="product_delete_alias">Takma adı sil</string>
     <string name="product_alias_deleted">“%1$s” takma adı silindi</string>
     <string name="product_undo">Geri al</string>
     <string name="product_off_attribution">Veriler: Open Food Facts (ODbL)</string>
     <string name="product_image">Ürün resmi</string>
+    <string name="show_product_images">Listede ürün resimlerini göster</string>
+    <string name="no_category">Kategori yok</string>
+    <string name="product_refresh">Ürün verilerini güncelle</string>
+    <string name="settings_card_barcode_scan">Barkod tarama</string>
+    <string name="off_consent_setting">Ürünleri Open Food Facts\'te ara</string>
+    <string name="help_barcode_scan_text">Open Food Facts: bir ürünün adını, resmini ve kategorisini bulmak için uygulama, taranan barkodu veya arama kelimelerini Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. IP adresin de iletilir. Home Assistant\'ından hiçbir şey gönderilmez.\n\nUygulama tarama düğmesini giriş alanında ve Open Food Facts aramasını ürün penceresinde yalnızca bu onayla gösterir. Kapalıyken uygulama Open Food Facts\'e hiçbir şey göndermez; kayıtlı ürünler korunur.</string>
+    <string name="privacy_tab">Gizlilik</string>
+    <string name="licenses_tab">Lisanslar</string>
+    <string name="licenses_off_text">Ürün verileri Open Database License (ODbL), ürün resimleri CC BY-SA lisansı altındadır. openfoodfacts.org\'u açmak için dokun.</string>
+    <string name="licenses_intro">Bu uygulama aşağıdaki açık kaynak kütüphaneleri kullanır. Lisansını görmek için birine dokun.</string>
+    <string name="settings_backup_section_scanned_products">Taranan ürünler ve takma adlar</string>
+    <string name="settings_backup_include_images">Ürün resimlerini dahil et (%1$s)</string>
+    <string name="off_search_button">Open Food Facts\'te ara</string>
+    <string name="off_search_title">Open Food Facts\'te ara</string>
+    <string name="off_search_action">Ara</string>
+    <string name="off_search_hint">Ürün adı</string>
+    <string name="off_search_count">%1$d sonuç</string>
+    <string name="off_search_page">Sayfa %1$d / %2$d</string>
+    <string name="off_search_empty">Ürün bulunamadı.</string>
+    <string name="off_search_intro">Gerekirse kelimeleri değiştir, ardından “Ara”ya dokun.</string>
+    <string name="off_search_failed">Open Food Facts\'e ulaşılamıyor. Daha sonra tekrar dene.</string>
+    <string name="off_search_previous">Önceki sayfa</string>
+    <string name="off_search_next">Sonraki sayfa</string>
+    <string name="off_search_throttled">Az önce çok sayıda arama yaptın. Sonraki arama %1$d sn sonra mümkün.</string>
+    <string name="off_search_server_busy">Open Food Facts şu anda aşırı yüklü. %1$d sn sonra yeniden deneyebilirsin.</string>
+    <string name="off_search_wait">Ara (%1$d sn)</string>
 </resources>

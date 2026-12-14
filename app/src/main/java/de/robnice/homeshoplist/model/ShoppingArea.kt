@@ -89,6 +89,8 @@ enum class ShoppingArea(
     CRATES_DEPOSITS("crates_deposits", "\u267B\uFE0F"),
     PARTY_SUPPLIES("party_supplies", "\uD83C\uDF89"),
     ICE_CUBES("ice_cubes", "\uD83E\uDDCA"),
+    ELECTRONICS("electronics", "\uD83D\uDCF1"),
+    TOYS("toys", "\uD83E\uDDF8"),
     AREA_1("area_1", "1\uFE0F\u20E3"),
     AREA_2("area_2", "2\uFE0F\u20E3"),
     AREA_3("area_3", "3\uFE0F\u20E3"),
@@ -216,7 +218,9 @@ enum class ShoppingArea(
             MIXERS,
             CRATES_DEPOSITS,
             PARTY_SUPPLIES,
-            ICE_CUBES
+            ICE_CUBES,
+            ELECTRONICS,
+            TOYS
         )
 
         /** Categories enabled in a new store or after "reset". */
@@ -355,6 +359,8 @@ fun ShoppingArea.labelRes(): Int {
         ShoppingArea.CRATES_DEPOSITS -> R.string.area_crates_deposits
         ShoppingArea.PARTY_SUPPLIES -> R.string.area_party_supplies
         ShoppingArea.ICE_CUBES -> R.string.area_ice_cubes
+        ShoppingArea.ELECTRONICS -> R.string.area_electronics
+        ShoppingArea.TOYS -> R.string.area_toys
         ShoppingArea.OTHER -> R.string.area_other
         ShoppingArea.AREA_1 -> R.string.area_1
         ShoppingArea.AREA_2 -> R.string.area_2

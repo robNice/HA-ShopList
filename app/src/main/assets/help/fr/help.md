@@ -8,16 +8,34 @@ ShopList affiche une liste de courses de Home Assistant, ou une liste hors ligne
 
 ![Écran principal](main.webp)
 
-- Saisissez les nouveaux articles dans le champ « Nouvel élément ». Les suggestions viennent de votre historique des produits. Le « ? » à côté du champ choisit le rayon, « + » ajoute l’article.
-- Touchez la case pour cocher un article. Touchez le nom pour le modifier, y compris son rayon.
+- Saisis les nouveaux articles dans le champ « Nouvel élément ». Les suggestions viennent de ton historique des produits. Le symbole à côté du champ choisit le rayon du magasin (une étiquette vide signifie « Aucune catégorie »), « + » ajoute l’article. Le symbole du scanner dans le champ scanne un code-barres.
+- Appuie sur la case pour cocher un article. Appuie sur le nom ou l’image du produit pour ouvrir la boîte de dialogue du produit : titre, rayon et, pour les produits scannés, image et alias.
 - Appuyez longuement sur un article puis faites-le glisser pour trier la liste. Les articles terminés sont regroupés en bas et retirés avec « Supprimer les éléments terminés ».
-- Dans l’onglet « Listes », vous choisissez si les nouveaux articles vont en haut ou en bas, si les icônes de catégorie et le « ? » s’affichent et si « Supprimer les éléments terminés » apparaît.
+- L’onglet « Listes » règle si les nouveaux articles vont en haut ou en bas, si les icônes de catégorie et les images des produits apparaissent et si « Effacer les terminés » est affiché.
 
 ### Changer de liste
 
 ![Menu des listes](list_menu.webp)
 
 Touchez le nom de la liste en haut à gauche. Toutes les listes de tâches de Home Assistant sont proposées ; la liste actuelle est cochée.
+
+## Scanner des produits
+
+Tu peux aussi ajouter des articles avec l’appareil photo. La fonction est désactivée au départ ; active-la dans l’onglet « Listes », sous « Scan de codes-barres ».
+
+- Le symbole du scanner dans le champ « Nouvel élément » ouvre l’appareil photo. Tiens le code-barres dans le cadre ; il est reconnu tout seul.
+- L’app demande à Open Food Facts, une base de données alimentaire ouverte, le nom, l’image et la catégorie. Il lui faut ton consentement : tu le donnes au premier démarrage ou dans l’onglet « Listes », et tu peux le retirer là à tout moment. Les produits trouvés restent sur l’appareil et ne sont pas redemandés.
+- Si le produit figure déjà, non coché, sur la liste, l’app le signale et n’ajoute pas de second article.
+- L’app enregistre le code-barres dans l’article de Home Assistant. Ainsi, les autres appareils avec ShopList affichent aussi le produit avec son image.
+
+### La boîte de dialogue du produit
+
+- La boîte de dialogue du produit s’ouvre après un scan et quand tu appuies sur un article. Tu y modifies le titre et le rayon.
+- Les suggestions proposent le nom d’Open Food Facts, aussi avec la marque, et tes alias. Un alias est un titre que tu as donné à un produit, par exemple « 12 x Lait ». Au scan suivant, le dernier utilisé est présélectionné ; ✕ supprime un alias.
+- L’app retient le rayon choisi pour le produit.
+- Appuie sur l’image pour l’afficher en grand. La flèche circulaire recharge les données du produit depuis Open Food Facts.
+- « Scanner le suivant » ajoute l’article et rouvre aussitôt l’appareil photo.
+- « Associer un code-barres » relie après coup, par un scan, un article saisi à la main à un produit.
 
 ## Magasins : un ordre par boutique
 
@@ -49,11 +67,12 @@ Les paramètres ont cinq onglets. Touchez une icône ou balayez sur le côté po
 ![Onglet Listes](settings_lists.webp)
 
 - Affichage de la liste : « Simple » affiche une liste à plat, « Par catégories » regroupe les articles par rayon dans l’ordre du magasin actif.
-- « Afficher l’icône de catégorie à côté de l’article » : désactivé, les icônes à côté des articles disparaissent. En mode « Simple », le « ? » du champ de saisie disparaît aussi et les nouveaux articles sont ajoutés sans rayon.
+- « Afficher l’icône de catégorie à côté du produit » : désactivé, les icônes à côté des articles disparaissent. En mode « Simple », le symbole de catégorie à côté du champ de saisie disparaît aussi et les nouveaux articles n’ont pas de rayon.
 - « Nouveaux articles » : « En haut » ou « En bas ». « En haut » place aussi les nouveaux articles en tête dans Home Assistant si la liste permet de réordonner, y compris ceux ajoutés hors connexion. En mode « Par catégories », ils arrivent en premier ou en dernier dans leur rayon.
 - L’interrupteur de « Supprimer les éléments terminés » affiche ou masque ce bouton dans l’app et dans les widgets. Ces réglages s’appliquent eux aussi avec « Enregistrer ».
 - Vos listes : toutes les listes de tâches de Home Assistant, chacune avec son magasin.
 - Créer et supprimer des listes nécessite le jeton d’un administrateur. Seules les listes de l’intégration « Liste de tâches locale » peuvent être supprimées ; pour les autres intégrations, Home Assistant supprimerait toute l’intégration.
+- « Scan de codes-barres » : « Afficher le bouton de scan » affiche le scanner dans le champ de saisie. « Rechercher les produits sur Open Food Facts » donne ou retire ton consentement. « Afficher les images des produits dans la liste » montre les images des produits scannés à côté des articles.
 
 ### Magasins
 
@@ -71,8 +90,8 @@ Les paramètres ont cinq onglets. Touchez une icône ou balayez sur le côté po
 ![Onglet Données](settings_data.webp)
 
 - Notifications : l’application réagit aussi en arrière-plan aux modifications venant de Home Assistant.
-- Historique des produits : la base des suggestions ; il peut être effacé ici.
-- Sauvegarde et restauration : un fichier chiffré avec la connexion, les magasins et l’historique des produits.
+- Historique des produits : la base des suggestions, ainsi que les produits scannés avec leurs images. Le bouton indique la place occupée et efface tout en une fois.
+- Sauvegarde et restauration : un fichier chiffré avec la connexion, les magasins, l’historique des produits et les produits scannés. Les images des produits sont incluses sur demande ; la case indique leur taille.
 
 ## Widgets de l’écran d’accueil
 

@@ -50,7 +50,7 @@
     <string name="product_history_description">Збережені продукти використовуються для автодоповнення під час додавання нових елементів.</string>
     <string name="product_history_clear">Очистити історію продуктів</string>
     <string name="product_history_clear_title">Очистити історію</string>
-    <string name="product_history_clear_message">Видалити всі збережені підказки продуктів на цьому пристрої?</string>
+    <string name="product_history_clear_message">Видалити всі збережені підказки продуктів, відскановані товари та зображення товарів на цьому пристрої?</string>
     <string name="product_history_clear_confirm">Очистити</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="support_dialog_title">Підтримати HomeShopList</string>
@@ -74,11 +74,11 @@
     <string name="help_area_visibility_title">Відділи магазину</string>
     <string name="help_area_visibility_text">Увімкніть лише ті відділи магазину, які ви хочете використовувати в меню вибору відділу. Вимкнені відділи приховані в меню для нових або відредагованих елементів, але залишаються видимими у списку покупок, якщо існуючі елементи вже їх використовують.\n\nДля кожного магазину можна створити окремі налаштування категорій. Вибір над списком лише визначає, який магазин ви редагуєте тут. Щойно магазинів буде щонайменше два, магазин для списку покупок обирається на головному екрані.</string>
     <string name="help_product_history_title">Історія продуктів</string>
-    <string name="help_product_history_text">Програма зберігає раніше використані назви продуктів на цьому пристрої для пропонування автодоповнення під час додавання нових елементів. Очищення історії видаляє ці локальні підказки.</string>
+    <string name="help_product_history_text">Застосунок локально зберігає на цьому пристрої вже використані назви продуктів, щоб пропонувати автодоповнення під час додавання нових позицій. Також зберігаються відскановані товари з їхніми псевдонімами та зображеннями. «Очистити історію продуктів» видаляє все одразу.</string>
     <string name="help_list_display_mode_title">Вигляд списку</string>
     <string name="help_list_display_mode_text">Простий показує всі товари одним списком. За категоріями групує товари за відділами магазину в порядку, заданому нижче. Перемикач нижче приховує значок категорії поруч із кожним товаром. У режимі «Простий» також зникає вибір категорії, а нові товари додаються без категорії.</string>
     <string name="help_backup_title">Резервне копіювання та відновлення</string>
-    <string name="help_backup_text">Експортує вибрані дані (підключення, налаштування категорій, історію товарів) у файл, зашифрований паролем. Під час відновлення ви обираєте, які частини копії імпортувати. Пароль не зберігається – без нього резервну копію відкрити неможливо.</string>
+    <string name="help_backup_text">Експортує вибрані дані (підключення, налаштування категорій, історія продуктів, відскановані товари) у файл, зашифрований паролем. Зображення товарів додаються за бажанням; прапорець показує, скільки вони займають. Під час відновлення ви вибираєте, які частини імпортувати; товари й псевдоніми об’єднуються, перемагають новіші дані. Пароль не зберігається — без нього резервну копію відкрити неможливо.</string>
     <string name="help_updates_title">Оновлення</string>
     <string name="help_updates_text">Цю версію встановлено не з магазину застосунків, тому застосунок регулярно перевіряє наявність нових версій на GitHub. Якщо оновлення доступне, його можна завантажити й установити тут. Android попросить підтвердити встановлення.</string>
     <string name="offline_chip">Офлайн</string>
@@ -285,6 +285,8 @@
     <string name="area_crates_deposits">Тара та застава</string>
     <string name="area_party_supplies">Товари для вечірок</string>
     <string name="area_ice_cubes">Кубики та колотий лід</string>
+    <string name="area_electronics">Електроніка</string>
+    <string name="area_toys">Іграшки та ігри</string>
 
     <!-- Home screen widgets -->
     <string name="widget_list_input_name">Список покупок</string>
@@ -340,7 +342,7 @@
     <string name="scan_camera_denied">Для сканування штрихкодів застосунку потрібен доступ до камери.</string>
     <string name="scan_open_app_settings">Відкрити налаштування застосунку</string>
     <string name="off_consent_title">Шукати товари в інтернеті?</string>
-    <string name="off_consent_text">Щоб знайти назву та зображення товару, застосунок надсилає відсканований штрихкод до Open Food Facts — некомерційної відкритої бази даних продуктів із Франції. Також передається ваша IP-адреса. Дані з вашого Home Assistant не надсилаються.\n\nСканування можна будь-коли вимкнути в налаштуваннях.</string>
+    <string name="off_consent_text">Щоб знайти назву й зображення товару, застосунок надсилає відсканований штрихкод або ваші пошукові слова до Open Food Facts — некомерційної відкритої бази даних про продукти харчування у Франції. Також передається ваша IP-адреса. Нічого з вашого Home Assistant не надсилається.\n\nВи можете будь-коли відкликати згоду в налаштуваннях.</string>
     <string name="off_consent_accept">Погоджуюся</string>
     <string name="off_consent_decline">Не зараз</string>
     <string name="scan_looking_up">Пошук товару…</string>
@@ -353,10 +355,37 @@
     <string name="product_scan_next">Сканувати далі</string>
     <string name="product_apply">Застосувати</string>
     <string name="product_assign_barcode">Прив’язати штрихкод</string>
+    <string name="product_more_actions">Інші дії</string>
     <string name="product_already_on_list">Цей товар уже є у вашому списку</string>
     <string name="product_delete_alias">Видалити псевдонім</string>
     <string name="product_alias_deleted">Псевдонім «%1$s» видалено</string>
     <string name="product_undo">Скасувати</string>
     <string name="product_off_attribution">Дані: Open Food Facts (ODbL)</string>
     <string name="product_image">Зображення товару</string>
+    <string name="show_product_images">Показувати зображення товарів у списку</string>
+    <string name="no_category">Без категорії</string>
+    <string name="product_refresh">Оновити дані товару</string>
+    <string name="settings_card_barcode_scan">Сканування штрихкодів</string>
+    <string name="off_consent_setting">Шукати товари в Open Food Facts</string>
+    <string name="help_barcode_scan_text">Open Food Facts: щоб знайти назву, зображення й категорію товару, застосунок надсилає відсканований штрихкод або ваші пошукові слова до Open Food Facts — некомерційної відкритої бази даних про продукти харчування у Франції. Також передається ваша IP-адреса. Нічого з вашого Home Assistant не надсилається.\n\nЛише з цією згодою застосунок показує кнопку сканування в полі введення та пошук в Open Food Facts у вікні товару. Якщо вимкнено, застосунок нічого не надсилає до Open Food Facts; збережені товари залишаються.</string>
+    <string name="privacy_tab">Конфіденційність</string>
+    <string name="licenses_tab">Ліцензії</string>
+    <string name="licenses_off_text">Дані про товари — за ліцензією Open Database License (ODbL), зображення товарів — за CC BY-SA. Торкніться, щоб відкрити openfoodfacts.org.</string>
+    <string name="licenses_intro">Цей застосунок використовує такі бібліотеки з відкритим кодом. Торкніться бібліотеки, щоб побачити ліцензію.</string>
+    <string name="settings_backup_section_scanned_products">Відскановані товари та псевдоніми</string>
+    <string name="settings_backup_include_images">Додати зображення товарів (%1$s)</string>
+    <string name="off_search_button">Шукати в Open Food Facts</string>
+    <string name="off_search_title">Шукати в Open Food Facts</string>
+    <string name="off_search_action">Шукати</string>
+    <string name="off_search_hint">Назва товару</string>
+    <string name="off_search_count">Знайдено: %1$d</string>
+    <string name="off_search_page">Сторінка %1$d з %2$d</string>
+    <string name="off_search_empty">Товарів не знайдено.</string>
+    <string name="off_search_intro">За потреби змініть слова й торкніться «Шукати».</string>
+    <string name="off_search_failed">Open Food Facts недоступний. Спробуйте пізніше.</string>
+    <string name="off_search_previous">Попередня сторінка</string>
+    <string name="off_search_next">Наступна сторінка</string>
+    <string name="off_search_throttled">Ви щойно виконали багато пошуків. Наступний буде можливий через %1$d с.</string>
+    <string name="off_search_server_busy">Open Food Facts зараз перевантажений. Повторити можна через %1$d с.</string>
+    <string name="off_search_wait">Шукати (%1$d с)</string>
 </resources>

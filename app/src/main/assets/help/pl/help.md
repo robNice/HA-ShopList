@@ -8,16 +8,34 @@ ShopList pokazuje listę zakupów z Home Assistant albo listę offline zapisaną
 
 ![Ekran główny](main.webp)
 
-- Nowe pozycje wpisujesz w polu „Nowy element”. Podpowiedzi pochodzą z historii produktów. „?” obok pola wybiera dział sklepu, „+” dodaje pozycję.
-- Dotknij pola wyboru, aby odhaczyć pozycję. Dotknij nazwy, aby ją edytować, także jej dział.
+- Nowe artykuły wpisujesz w polu „Nowy element”. Podpowiedzi pochodzą z historii produktów. Symbol obok pola wybiera dział sklepu (pusta etykieta oznacza „Brak kategorii”), „+” dodaje artykuł. Symbol skanera w polu skanuje kod kreskowy.
+- Dotknij pola wyboru, aby odhaczyć artykuł. Dotknij nazwy lub zdjęcia produktu, aby otworzyć okno produktu: tytuł, dział, a przy zeskanowanych produktach zdjęcie i aliasy.
 - Przytrzymaj pozycję i przeciągnij ją, aby posortować listę. Zakończone pozycje trafiają na dół i usuwa się je przyciskiem „Usuń zakończone”.
-- W karcie „Listy” ustawiasz, czy nowe pozycje trafiają na górę, czy na dół, czy widać ikony kategorii i „?” oraz czy wyświetla się „Usuń zakończone”.
+- Czy nowe artykuły trafiają na górę, czy na dół, czy widać ikony kategorii i zdjęcia produktów oraz czy pokazywać „Usuń ukończone”, ustawiasz na karcie „Listy”.
 
 ### Zmiana listy
 
 ![Menu list](list_menu.webp)
 
 Dotknij nazwy listy w lewym górnym rogu. Dostępne są wszystkie listy zadań z Home Assistant; bieżąca jest zaznaczona.
+
+## Skanowanie produktów
+
+Artykuły możesz dodawać także aparatem. Funkcja jest na początku wyłączona; włączasz ją na karcie „Listy” w sekcji „Skanowanie kodów kreskowych”.
+
+- Symbol skanera w polu „Nowy element” otwiera aparat. Trzymaj kod kreskowy w ramce; zostanie rozpoznany sam.
+- Aplikacja pyta Open Food Facts, otwartą bazę danych żywności, o nazwę, zdjęcie i kategorię. Potrzebuje do tego twojej zgody: udzielasz jej przy pierwszym uruchomieniu lub na karcie „Listy” i możesz ją tam w każdej chwili cofnąć. Raz znalezione produkty zostają na urządzeniu i nie są wyszukiwane ponownie.
+- Jeśli produkt jest już nieodhaczony na liście, aplikacja o tym informuje i nie dodaje drugiego artykułu.
+- Aplikacja zapisuje kod kreskowy w elemencie w Home Assistant. Dzięki temu inne urządzenia z ShopList też pokazują produkt ze zdjęciem.
+
+### Okno produktu
+
+- Okno produktu otwiera się po skanowaniu i po dotknięciu artykułu. Tutaj zmieniasz tytuł i dział.
+- Jako podpowiedzi masz nazwę z Open Food Facts, także z marką, oraz swoje aliasy. Alias to tytuł, który nadałeś produktowi, np. „12 x Mleko”. Przy następnym skanowaniu wybrany jest ostatnio użyty; ✕ usuwa alias.
+- Aplikacja zapamiętuje wybrany dział dla produktu.
+- Dotknij zdjęcia, aby zobaczyć je w dużym rozmiarze. Okrągła strzałka ponownie wczytuje dane produktu z Open Food Facts.
+- „Skanuj dalej” dodaje artykuł i od razu znów otwiera aparat.
+- „Przypisz kod kreskowy” łączy później, przez skanowanie, wpisany ręcznie artykuł z produktem.
 
 ## Sklepy: jedna kolejność na sklep
 
@@ -49,11 +67,12 @@ Ustawienia mają pięć kart. Przełączasz je, dotykając ikony lub przesuwają
 ![Karta Listy](settings_lists.webp)
 
 - Widok listy: „Prosty” pokazuje jedną płaską listę, „Kategoryzowany” grupuje pozycje według działów w kolejności aktywnego sklepu.
-- „Pokazuj ikonę kategorii obok produktu”: po wyłączeniu ikony obok pozycji znikają. W widoku „Prosty” znika też „?” przy polu wpisywania, a nowe pozycje są dodawane bez działu.
+- „Pokazuj ikonę kategorii obok produktu”: po wyłączeniu ikony obok artykułów znikają. W trybie „Prosty” znika też symbol kategorii przy polu wprowadzania, a nowe artykuły nie dostają działu.
 - „Nowe elementy”: „Na górze” lub „Na dole”. „Na górze” umieszcza nowe pozycje na początku także w Home Assistant, jeśli lista obsługuje zmianę kolejności – również te dodane offline. W widoku „Kategoryzowany” trafiają na początek lub koniec swojego działu.
 - Przełącznik dla „Usuń zakończone” pokazuje lub ukrywa ten przycisk w aplikacji i w widżetach. Te ustawienia również zatwierdzasz przyciskiem „Zapisz”.
 - Twoje listy: wszystkie listy zadań z Home Assistant, każda ze swoim sklepem.
 - Tworzenie i usuwanie list wymaga tokenu administratora. Usuwać można tylko listy z integracji „Lokalna lista zadań” – w innych integracjach Home Assistant usunąłby całą integrację.
+- „Skanowanie kodów kreskowych”: „Pokazuj przycisk skanowania” pokazuje skaner w polu wprowadzania. „Wyszukuj produkty w Open Food Facts” udziela lub cofa twoją zgodę. „Pokazuj zdjęcia produktów na liście” pokazuje zdjęcia zeskanowanych produktów obok artykułów.
 
 ### Sklepy
 
@@ -71,8 +90,8 @@ Ustawienia mają pięć kart. Przełączasz je, dotykając ikony lub przesuwają
 ![Karta Dane](settings_data.webp)
 
 - Powiadomienia: aplikacja reaguje także w tle na zmiany z Home Assistant.
-- Historia produktów: podstawa podpowiedzi; tutaj można ją usunąć.
-- Kopia zapasowa i przywracanie: zaszyfrowany plik z połączeniem, sklepami i historią produktów.
+- Historia produktów: podstawa podpowiedzi oraz zeskanowane produkty z ich zdjęciami. Przycisk pokazuje, ile miejsca to zajmuje, i usuwa wszystko naraz.
+- Kopia zapasowa i przywracanie: zaszyfrowany plik z połączeniem, sklepami, historią produktów i zeskanowanymi produktami. Zdjęcia produktów są dołączane na życzenie; pole wyboru pokazuje ich rozmiar.
 
 ## Widżety na ekranie głównym
 

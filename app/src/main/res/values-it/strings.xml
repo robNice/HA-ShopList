@@ -50,7 +50,7 @@
     <string name="product_history_description">I prodotti salvati vengono usati per l’autocompletamento quando aggiungi nuovi elementi.</string>
     <string name="product_history_clear">Cancella cronologia prodotti</string>
     <string name="product_history_clear_title">Cancella cronologia</string>
-    <string name="product_history_clear_message">Eliminare tutti i suggerimenti di prodotto salvati su questo dispositivo?</string>
+    <string name="product_history_clear_message">Eliminare tutti i suggerimenti di prodotti, i prodotti scansionati e le immagini dei prodotti salvati su questo dispositivo?</string>
     <string name="product_history_clear_confirm">Cancella</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="support_dialog_title">Sostieni HomeShopList</string>
@@ -74,11 +74,11 @@
     <string name="help_area_visibility_title">Reparti</string>
     <string name="help_area_visibility_text">Attiva solo i reparti del negozio che devono comparire nei menu a discesa dei reparti. I reparti disattivati vengono nascosti nei menu a discesa per gli elementi nuovi o modificati, ma restano visibili nella lista della spesa se elementi già esistenti li usano ancora.\n\nPuoi creare impostazioni delle categorie separate per ogni negozio. La selezione sopra l\'elenco indica solo quale negozio stai modificando qui. Non appena ci sono almeno due negozi, scegli il negozio per la lista della spesa nella schermata principale.</string>
     <string name="help_product_history_title">Cronologia prodotti</string>
-    <string name="help_product_history_text">L’app salva localmente su questo dispositivo i nomi dei prodotti già usati per offrire l’autocompletamento quando aggiungi nuovi elementi. Cancellare la cronologia rimuove solo questi suggerimenti locali.</string>
+    <string name="help_product_history_text">L’app salva localmente su questo dispositivo i nomi dei prodotti già usati per offrire il completamento automatico quando aggiungi nuovi elementi. Salva anche i prodotti scansionati con i loro alias e le immagini. «Cancella cronologia prodotti» elimina tutto in una volta.</string>
     <string name="help_list_display_mode_title">Visualizzazione lista</string>
     <string name="help_list_display_mode_text">Semplice mostra tutti gli articoli in un unico elenco. Per categoria raggruppa gli articoli per reparto nell’ordine impostato sotto. L’interruttore sotto nasconde l’icona della categoria accanto a ogni articolo. In Semplice sparisce anche la scelta della categoria e i nuovi articoli vengono aggiunti senza categoria.</string>
     <string name="help_backup_title">Backup e ripristino</string>
-    <string name="help_backup_text">Esporta i dati selezionati (connessione, impostazioni delle categorie, cronologia prodotti) in un file cifrato con password. Durante il ripristino scegli quali parti del backup importare. La password non viene salvata: senza di essa il backup non può essere aperto.</string>
+    <string name="help_backup_text">Esporta i dati selezionati (connessione, impostazioni delle categorie, cronologia prodotti, prodotti scansionati) in un file cifrato con password. Le immagini dei prodotti vengono incluse su richiesta; la casella mostra quanto pesano. Durante il ripristino scegli quali parti importare; prodotti e alias vengono uniti e vincono i dati più recenti. La password non viene salvata: senza di essa il backup non si può aprire.</string>
     <string name="help_updates_title">Aggiornamenti</string>
     <string name="help_updates_text">Questa versione non è stata installata da uno store, quindi l’app cerca regolarmente nuove versioni su GitHub. Se è disponibile un aggiornamento, puoi scaricarlo e installarlo qui. Android ti chiederà di confermare l’installazione.</string>
     <string name="offline_chip">Offline</string>
@@ -285,6 +285,8 @@
     <string name="area_crates_deposits">Vuoti a rendere</string>
     <string name="area_party_supplies">Articoli per feste</string>
     <string name="area_ice_cubes">Cubetti e ghiaccio tritato</string>
+    <string name="area_electronics">Elettronica</string>
+    <string name="area_toys">Giocattoli e giochi</string>
 
     <!-- Home screen widgets -->
     <string name="widget_list_input_name">Lista della spesa</string>
@@ -338,7 +340,7 @@
     <string name="scan_camera_denied">La scansione dei codici a barre richiede l’accesso alla fotocamera.</string>
     <string name="scan_open_app_settings">Apri impostazioni dell’app</string>
     <string name="off_consent_title">Cercare i prodotti online?</string>
-    <string name="off_consent_text">Per trovare nome e immagine di un prodotto, l’app invia il codice a barre scansionato a Open Food Facts, un database alimentare aperto e senza scopo di lucro con sede in Francia. Viene trasmesso anche il tuo indirizzo IP. Nulla del tuo Home Assistant viene inviato.\n\nPuoi disattivare la scansione nelle impostazioni in qualsiasi momento.</string>
+    <string name="off_consent_text">Per trovare nome e immagine di un prodotto, l’app invia il codice a barre scansionato o le tue parole di ricerca a Open Food Facts, un database alimentare aperto senza scopo di lucro con sede in Francia. Viene trasmesso anche il tuo indirizzo IP. Nulla del tuo Home Assistant viene inviato.\n\nPuoi revocare il consenso nelle impostazioni in qualsiasi momento.</string>
     <string name="off_consent_accept">Accetta</string>
     <string name="off_consent_decline">Non ora</string>
     <string name="scan_looking_up">Ricerca del prodotto…</string>
@@ -351,10 +353,37 @@
     <string name="product_scan_next">Scansiona il prossimo</string>
     <string name="product_apply">Applica</string>
     <string name="product_assign_barcode">Associa codice a barre</string>
+    <string name="product_more_actions">Altre azioni</string>
     <string name="product_already_on_list">Questo prodotto è già nella tua lista</string>
     <string name="product_delete_alias">Elimina alias</string>
     <string name="product_alias_deleted">Alias «%1$s» eliminato</string>
     <string name="product_undo">Annulla</string>
     <string name="product_off_attribution">Dati: Open Food Facts (ODbL)</string>
     <string name="product_image">Immagine del prodotto</string>
+    <string name="show_product_images">Mostra le immagini dei prodotti nella lista</string>
+    <string name="no_category">Nessuna categoria</string>
+    <string name="product_refresh">Aggiorna i dati del prodotto</string>
+    <string name="settings_card_barcode_scan">Scansione codici a barre</string>
+    <string name="off_consent_setting">Cerca i prodotti su Open Food Facts</string>
+    <string name="help_barcode_scan_text">Open Food Facts: per trovare nome, immagine e categoria di un prodotto, l’app invia il codice a barre scansionato o le tue parole di ricerca a Open Food Facts, un database alimentare aperto senza scopo di lucro con sede in Francia. Viene trasmesso anche il tuo indirizzo IP. Nulla del tuo Home Assistant viene inviato.\n\nSolo con questo consenso l’app mostra il pulsante di scansione nel campo di inserimento e la ricerca su Open Food Facts nella finestra del prodotto. Se disattivato, l’app non invia nulla a Open Food Facts; i prodotti già salvati restano.</string>
+    <string name="privacy_tab">Privacy</string>
+    <string name="licenses_tab">Licenze</string>
+    <string name="licenses_off_text">Dati dei prodotti con licenza Open Database License (ODbL), immagini dei prodotti con CC BY-SA. Tocca per aprire openfoodfacts.org.</string>
+    <string name="licenses_intro">Questa app usa le seguenti librerie open source. Toccane una per vedere la licenza.</string>
+    <string name="settings_backup_section_scanned_products">Prodotti scansionati e alias</string>
+    <string name="settings_backup_include_images">Includi immagini dei prodotti (%1$s)</string>
+    <string name="off_search_button">Cerca su Open Food Facts</string>
+    <string name="off_search_title">Cerca su Open Food Facts</string>
+    <string name="off_search_action">Cerca</string>
+    <string name="off_search_hint">Nome del prodotto</string>
+    <string name="off_search_count">%1$d risultati</string>
+    <string name="off_search_page">Pagina %1$d di %2$d</string>
+    <string name="off_search_empty">Nessun prodotto trovato.</string>
+    <string name="off_search_intro">Modifica le parole se serve, poi tocca «Cerca».</string>
+    <string name="off_search_failed">Open Food Facts non è raggiungibile. Riprova più tardi.</string>
+    <string name="off_search_previous">Pagina precedente</string>
+    <string name="off_search_next">Pagina successiva</string>
+    <string name="off_search_throttled">Hai appena fatto molte ricerche. La prossima sarà possibile tra %1$d s.</string>
+    <string name="off_search_server_busy">Open Food Facts è sovraccarico in questo momento. Puoi riprovare tra %1$d s.</string>
+    <string name="off_search_wait">Cerca (%1$d s)</string>
 </resources>

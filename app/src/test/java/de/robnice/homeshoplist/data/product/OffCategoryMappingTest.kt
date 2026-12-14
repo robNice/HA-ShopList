@@ -8,8 +8,6 @@ import org.junit.Test
 
 class OffCategoryMappingTest {
 
-    private val defaultAreas = ShoppingArea.enabledByDefault
-
     @Test
     fun rulesHaveNoDuplicateTags() {
         val tags = OffCategoryMapping.rules.map { it.first }
@@ -68,37 +66,47 @@ class OffCategoryMappingTest {
     }
 
     @Test
-    fun disabledCategoryFallsBackToClosestEnabledOne() {
-        // Drinks store categories are off by default: an energy drink lands in "Drinks"
+    fun nonFoodProductsOfTheOtherDatabases() {
+        // Open Beauty Facts: shower gel, shampoo, toothpaste (tags with their parents, as stored)
+        assertEquals(ShoppingArea.BODY_CARE, OffCategoryMapping.mappedArea(listOf("en:hygiene", "en:showers-and-baths", "en:shower-gels")))
+        assertEquals(ShoppingArea.HAIR_CARE, OffCategoryMapping.mappedArea(listOf("en:hair", "en:shampoos")))
+        assertEquals(ShoppingArea.ORAL_CARE, OffCategoryMapping.mappedArea(listOf("en:hygiene", "en:toothpastes")))
+        // Open Products Facts: dishwasher tablets, toilet paper, laundry detergent
+        assertEquals(ShoppingArea.CLEANING, OffCategoryMapping.mappedArea(listOf("en:household-chemicals", "en:dishwasher-tablets")))
         assertEquals(
-            ShoppingArea.DRINKS,
-            OffCategoryMapping.areaFor(listOf("en:energy-drinks"), defaultAreas)
+            ShoppingArea.PAPER_GOODS,
+            OffCategoryMapping.mappedArea(listOf("en:home-garden", "en:household-supplies", "en:household-paper-products", "en:toilet-papers"))
         )
-        assertEquals(
-            ShoppingArea.ENERGY_DRINKS,
-            OffCategoryMapping.areaFor(listOf("en:energy-drinks"), ShoppingArea.entries)
-        )
-        // Sparkling wine goes to wine before alcohol
-        assertEquals(
-            ShoppingArea.WINE,
-            OffCategoryMapping.enabledAreaFor(ShoppingArea.SPARKLING_WINE, listOf(ShoppingArea.WINE, ShoppingArea.ALCOHOL))
-        )
+        assertEquals(ShoppingArea.LAUNDRY, OffCategoryMapping.mappedArea(listOf("en:household-supplies", "en:laundry-supplies", "en:laundry-detergent")))
+        // Open Pet Food Facts
+        assertEquals(ShoppingArea.PET, OffCategoryMapping.mappedArea(listOf("en:dog-and-cat-food", "en:cat-food", "en:wet-cat-food")))
     }
 
     @Test
-    fun nothingEnabledInTheChainGivesNoCategory() {
-        assertNull(OffCategoryMapping.enabledAreaFor(ShoppingArea.MILK, listOf(ShoppingArea.PRODUCE)))
+    fun gardenProductsOfOpenProductsFacts() {
+        assertEquals(ShoppingArea.SEEDS_BULBS, OffCategoryMapping.mappedArea(listOf("en:home-garden", "en:plants", "en:seeds")))
+        assertEquals(
+            ShoppingArea.SOIL_SUBSTRATES,
+            OffCategoryMapping.mappedArea(listOf("en:lawn-garden", "en:gardening", "en:sands-soils", "en:soil"))
+        )
+        assertEquals(
+            ShoppingArea.GARDEN_MACHINERY,
+            OffCategoryMapping.mappedArea(listOf("en:lawn-garden", "en:outdoor-power-equipment", "en:lawn-mowers", "en:robotic-mowers"))
+        )
+        assertEquals(ShoppingArea.WATERING_IRRIGATION, OffCategoryMapping.mappedArea(listOf("en:watering-irrigation", "en:garden-hoses")))
     }
 
     @Test
-    fun everyFallbackChainEndsInDefaultCategories() {
-        // A supermarket with the default categories always finds a place for a mapped product
-        OffCategoryMapping.rules.map { it.second }.distinct().forEach { area ->
-            assertTrue(
-                "no default category for $area",
-                OffCategoryMapping.enabledAreaFor(area, defaultAreas) != null
-            )
-        }
+    fun electronicsAndToys() {
+        assertEquals(ShoppingArea.ELECTRONICS, OffCategoryMapping.mappedArea(listOf("en:electronics", "en:audio", "en:headphones")))
+        assertEquals(ShoppingArea.TOYS, OffCategoryMapping.mappedArea(listOf("en:toys-games", "en:toys", "en:puzzles")))
+        assertEquals(ShoppingArea.PHOTO, OffCategoryMapping.mappedArea(listOf("en:cameras-optics", "en:cameras")))
+        // Batteries belong to electronics as well, but go to the household goods
+        assertEquals(
+            ShoppingArea.HOUSEHOLD,
+            OffCategoryMapping.mappedArea(listOf("en:electronics", "en:electronics-accessories", "en:power", "en:batteries"))
+        )
+        assertEquals(ShoppingArea.BABY, OffCategoryMapping.mappedArea(listOf("en:baby-toddler", "en:baby-toys-activity-equipment")))
     }
 
     @Test
@@ -110,15 +118,21 @@ class OffCategoryMappingTest {
         )
         fun result(p: ScannedProductEntity) =
             ScanLookupResult(p.barcode, ScanLookupResult.Status.FOUND, p, emptyList(), fromCache = true)
-        val all = ShoppingArea.entries
 
-        assertEquals(ShoppingArea.SOFT_DRINKS, result(product).suggestedArea(null, all))
-        assertEquals(ShoppingArea.DRINKS, result(product).suggestedArea(ShoppingArea.DRINKS, all))
+        assertEquals(ShoppingArea.SOFT_DRINKS, result(product).suggestedArea(null))
+        assertEquals(ShoppingArea.DRINKS, result(product).suggestedArea(ShoppingArea.DRINKS))
         assertEquals(
             ShoppingArea.IMPULSE_BUY,
-            result(product.copy(userAreaKey = ShoppingArea.IMPULSE_BUY.key)).suggestedArea(ShoppingArea.DRINKS, all)
+            result(product.copy(userAreaKey = ShoppingArea.IMPULSE_BUY.key)).suggestedArea(ShoppingArea.DRINKS)
         )
-        assertNull(result(product.copy(categoryTags = null)).suggestedArea(null, all))
+        assertNull(result(product.copy(categoryTags = null)).suggestedArea(null))
+        // "Other" is no category: neither from the user nor from the history it hides the mapping
+        assertEquals(
+            ShoppingArea.SOFT_DRINKS,
+            result(product.copy(userAreaKey = ShoppingArea.OTHER.key)).suggestedArea(ShoppingArea.OTHER)
+        )
+        // Soft drinks are off in a new store, but still suggested: turning off only shortens the choice
+        assertTrue(ShoppingArea.SOFT_DRINKS in ShoppingArea.disabledByDefault)
     }
 
     @Test

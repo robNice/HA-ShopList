@@ -28,7 +28,17 @@ data class ScannedProductEntity(
     val notFound: Boolean,
     /** Category chosen by the user for this product; wins over the automatic mapping. */
     val userAreaKey: String?,
-    val lastScannedAt: Long
+    /**
+     * Uncropped photo behind the front image (Open Food Facts, 400 px); the full size is the same
+     * address without ".400". Its local copy is [ScannedProductRepository.photoFile].
+     */
+    val photoUrl: String? = null,
+    val lastScannedAt: Long,
+    /**
+     * The database of the association that has the product ("food", "beauty", "petfood",
+     * "product", see [OffProject]); null for Open Food Facts and entries stored before.
+     */
+    val productType: String? = null
 ) {
     val hasOffData: Boolean
         get() = !notFound && fetchedAt > 0L && !offName.isNullOrBlank()
@@ -52,4 +62,22 @@ data class ItemProductLinkEntity(
     val listEntityId: String,
     val barcode: String,
     val createdAt: Long
+)
+
+/** Image of the product an alias belongs to; result of [ScannedProductDao.observeTitleImages]. */
+data class TitleImage(
+    val title: String,
+    val imagePath: String
+)
+
+/** Image of a product; result of [ScannedProductDao.observeBarcodeImages]. */
+data class BarcodeImage(
+    val barcode: String,
+    val imagePath: String
+)
+
+/** Product of an alias; result of [ScannedProductDao.observeTitleBarcodes]. */
+data class TitleBarcode(
+    val title: String,
+    val barcode: String
 )

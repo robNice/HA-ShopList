@@ -10,7 +10,8 @@ import de.robnice.homeshoplist.model.ShoppingArea.*
  * That is why frozen and canned food come before fruit, vegetables, meat and fish, and milk and
  * cheese before the general dairy tag.
  *
- * If the category found is turned off in the active market, [fallbacks] gives the next ones to try.
+ * The category found is used even if it is turned off in the active market: turning a category
+ * off only keeps the category choice short, items of it are still shown with it.
  */
 object OffCategoryMapping {
 
@@ -28,7 +29,7 @@ object OffCategoryMapping {
         "en:pickles" to CANNED_JARS,
         "en:canned-foods" to CANNED_JARS,
 
-        // Baby food and supplements (pet food is not in Open Food Facts)
+        // Baby food and supplements (pet food comes from Open Pet Food Facts, see below)
         "en:baby-milks" to BABY,
         "en:baby-foods" to BABY,
         "en:dietary-supplements" to SUPPLEMENTS,
@@ -140,66 +141,147 @@ object OffCategoryMapping {
         "en:fruits" to PRODUCE,
 
         "en:soups" to GROCERIES,
-        "en:meals" to GROCERIES
+        "en:meals" to GROCERIES,
+
+        // Non-food products come from the other databases of the association (OffProject), each
+        // with its own categories; tags as in their taxonomies, specific before general.
+        // Open Beauty Facts
+        "en:tampons" to FEMININE_HYGIENE,
+        "en:intimate-hygiene" to FEMININE_HYGIENE,
+        "en:toothpastes" to ORAL_CARE,
+        "en:mouthwash" to ORAL_CARE,
+        "en:baby-wipes" to BABY,
+        "en:razors" to SHAVING,
+        "en:shaving" to SHAVING,
+        "en:shampoos" to HAIR_CARE,
+        "en:hair-conditioners" to HAIR_CARE,
+        "en:hair-dyes" to HAIR_CARE,
+        "en:hair-styling-products" to HAIR_CARE,
+        "en:hair-care" to HAIR_CARE,
+        "en:hair" to HAIR_CARE,
+        "en:perfumes" to FRAGRANCES,
+        "en:makeup" to COSMETICS,
+        "en:nail-products" to COSMETICS,
+        "en:suncare" to SKIN_CARE,
+        "en:face" to SKIN_CARE,
+        "en:deodorants" to BODY_CARE,
+        "en:shower-gels" to BODY_CARE,
+        "en:showers-and-baths" to BODY_CARE,
+        "en:soaps" to BODY_CARE,
+        "en:body" to BODY_CARE,
+        "en:hygiene" to BODY_CARE,
+
+        // Open Products Facts
+        "en:toothbrushes" to ORAL_CARE,
+        "en:oral-care" to ORAL_CARE,
+        "en:shaving-grooming" to SHAVING,
+        "en:feminine-sanitary-supplies" to FEMININE_HYGIENE,
+        "en:deodorant-anti-perspirant" to BODY_CARE,
+        "en:personal-care" to PERSONAL_CARE,
+        "en:cosmetics" to COSMETICS,
+        "en:personal-care-products" to PERSONAL_CARE,
+        "en:diapers" to BABY,
+        "en:diapering" to BABY,
+        "en:baby-toddler" to BABY,
+        "en:laundry-detergents" to LAUNDRY,
+        "en:laundry-detergent" to LAUNDRY,
+        "en:fabric-softeners-dryer-sheets" to LAUNDRY,
+        "en:laundry-supplies" to LAUNDRY,
+        "en:dishwasher-tablets" to CLEANING,
+        "en:dish-detergent-soap" to CLEANING,
+        "en:bleach" to CLEANING,
+        "en:household-cleaning-products" to CLEANING,
+        "en:household-cleaning-supplies" to CLEANING,
+        "en:detergents" to CLEANING,
+        "en:household-chemicals" to CLEANING,
+        "en:household-paper-products" to PAPER_GOODS,
+        "en:garbage-bags" to HOUSEHOLD,
+        "en:food-wraps" to HOUSEHOLD,
+        "en:batteries" to HOUSEHOLD,
+        "en:household-supplies" to HOUSEHOLD,
+        "en:light-bulbs" to LIGHTING,
+        "en:lighting" to LIGHTING,
+        "en:first-aid" to HEALTH,
+        "en:medicine-drugs" to HEALTH,
+        "en:health-care" to HEALTH,
+        "en:pet-supplies" to PET,
+        "en:animals-pet-supplies" to PET,
+        "en:party-supplies" to PARTY_SUPPLIES,
+        "en:halloween-supplies" to PARTY_SUPPLIES,
+        "en:party-celebration" to PARTY_SUPPLIES,
+        "en:power-electrical-supplies" to ELECTRICAL,
+        "en:plumbing" to PLUMBING,
+        "en:building-materials" to BUILDING_MATERIALS,
+        "en:tools" to TOOLS,
+        "en:hardware" to HARDWARE,
+        "en:vehicle-parts-accessories" to CAR_ACCESSORIES,
+        // Garden
+        "en:seeds" to SEEDS_BULBS,
+        "en:plant-herb-growing-kits" to HARVEST_GROWING,
+        "en:flowers" to FLOWERS,
+        "en:aquatic-plants" to PONDS_WATER_FEATURES,
+        "en:fountains-ponds" to PONDS_WATER_FEATURES,
+        "en:indoor-outdoor-plants" to OUTDOOR_PLANTS,
+        "en:trees" to OUTDOOR_PLANTS,
+        "en:plants" to OUTDOOR_PLANTS,
+        "en:fertilizers" to FERTILIZERS,
+        "en:herbicides" to PLANT_PROTECTION,
+        "en:disease-control" to PLANT_PROTECTION,
+        "en:pesticides" to PLANT_PROTECTION,
+        "en:soil" to SOIL_SUBSTRATES,
+        "en:sands-soils" to SOIL_SUBSTRATES,
+        "en:mulch" to SOIL_SUBSTRATES,
+        "en:composting" to SOIL_SUBSTRATES,
+        "en:pots-planters" to PLANTERS_POTS,
+        "en:pot-planter-liners" to PLANTERS_POTS,
+        "en:garden-pot-saucers-trays" to PLANTERS_POTS,
+        "en:plant-stands" to PLANTERS_POTS,
+        "en:watering-irrigation" to WATERING_IRRIGATION,
+        "en:rain-barrels" to WATERING_IRRIGATION,
+        "en:lawn-mowers" to GARDEN_MACHINERY,
+        "en:outdoor-power-equipment" to GARDEN_MACHINERY,
+        "en:outdoor-power-equipment-accessories" to GARDEN_MACHINERY,
+        "en:gardening-tools" to GARDEN_TOOLS,
+        "en:gardening-tool-accessories" to GARDEN_TOOLS,
+        "en:greenhouses" to GARDEN_BUILDINGS,
+        "en:outdoor-structures" to GARDEN_BUILDINGS,
+        "en:outdoor-furniture" to GARDEN_FURNITURE,
+        "en:outdoor-living" to GARDEN_FURNITURE,
+        "en:lawn-ornaments-garden-sculptures" to GARDEN_DECOR,
+        "en:outdoor-grills" to GRILLS_BBQ,
+        "en:outdoor-grill-accessories" to GRILLS_BBQ,
+        // Electronics and toys. Batteries (above) are electronics too, but stay with the household goods
+        "en:baby-toys-activity-equipment" to BABY,
+        "en:cameras" to PHOTO,
+        "en:photography" to PHOTO,
+        "en:electronics" to ELECTRONICS,
+        "en:toys-games" to TOYS,
+
+        // Open Pet Food Facts: all of it is pet food
+        "en:dog-and-cat-food" to PET,
+        "en:dry-pet-food" to PET,
+        "en:wet-pet-food" to PET,
+        "en:bird-food" to PET,
+        "en:bird-and-fowl-food" to PET,
+        "en:fish-food" to PET,
+        "en:rabbit-food" to PET,
+        "en:rodent-food" to PET,
+        "en:horse-food" to PET,
+        "en:reptile-food" to PET,
+        "en:livestock-feed" to PET,
+        "en:miscellaneous-pet-food" to PET
     )
 
     private val ruleIndex: Map<String, Int> = rules
         .mapIndexed { index, rule -> rule.first to index }
         .toMap()
 
-    /** Next categories to try when a category is turned off, closest first. */
-    internal val fallbacks: Map<ShoppingArea, List<ShoppingArea>> = mapOf(
-        PRODUCE to listOf(GROCERIES),
-        BAKERY to listOf(GROCERIES),
-        MEAT to listOf(REFRIGERATED_CASES, GROCERIES),
-        FISH_SEAFOOD to listOf(REFRIGERATED_CASES, GROCERIES),
-        DAIRY_EGGS to listOf(REFRIGERATED_CASES, GROCERIES),
-        CHEESE_DELI to listOf(DAIRY_EGGS, REFRIGERATED_CASES, GROCERIES),
-        MILK to listOf(DAIRY_EGGS, REFRIGERATED_CASES, GROCERIES),
-        EGGS to listOf(DAIRY_EGGS, GROCERIES),
-        COLD_CUTS to listOf(REFRIGERATED_CASES, MEAT, GROCERIES),
-        REFRIGERATED_CASES to listOf(GROCERIES),
-        FROZEN to listOf(GROCERIES),
-        ICE_CUBES to listOf(FROZEN, GROCERIES),
-        DRY_GOODS to listOf(GROCERIES),
-        CANNED_JARS to listOf(DRY_GOODS, GROCERIES),
-        SAUCES_SPICES to listOf(DRY_GOODS, GROCERIES),
-        BREAKFAST to listOf(GROCERIES),
-        SNACKS_SWEETS to listOf(GROCERIES),
-        COFFEE_TEA to listOf(GROCERIES),
-        DRINKS to listOf(GROCERIES),
-        ALCOHOL to listOf(DRINKS, GROCERIES),
-        WATER to listOf(DRINKS, GROCERIES),
-        SOFT_DRINKS to listOf(DRINKS, GROCERIES),
-        JUICES to listOf(DRINKS, GROCERIES),
-        ENERGY_DRINKS to listOf(SOFT_DRINKS, DRINKS, GROCERIES),
-        SPORTS_DRINKS to listOf(SOFT_DRINKS, DRINKS, GROCERIES),
-        MIXERS to listOf(SOFT_DRINKS, DRINKS, GROCERIES),
-        SYRUPS to listOf(DRINKS, GROCERIES),
-        NON_ALCOHOLIC to listOf(DRINKS, GROCERIES),
-        BEER to listOf(ALCOHOL, DRINKS, GROCERIES),
-        WINE to listOf(ALCOHOL, DRINKS, GROCERIES),
-        SPIRITS to listOf(ALCOHOL, DRINKS, GROCERIES),
-        SPARKLING_WINE to listOf(WINE, ALCOHOL, DRINKS, GROCERIES),
-        SUPPLEMENTS to listOf(HEALTH),
-        BABY to listOf(GROCERIES),
-        PET to listOf(GROCERIES)
-    )
-
-    /** Category for the tags of a product, without regard to which categories are turned on. */
+    /** Category for the tags of a product; null if no rule matches. */
     fun mappedArea(categoryTags: Collection<String>): ShoppingArea? =
         categoryTags
             .mapNotNull { ruleIndex[it.trim().lowercase()] }
             .minOrNull()
             ?.let { rules[it].second }
-
-    /** [area] itself if it is turned on, otherwise the closest fallback that is; null if none is. */
-    fun enabledAreaFor(area: ShoppingArea, enabledAreas: Collection<ShoppingArea>): ShoppingArea? =
-        (listOf(area) + fallbacks[area].orEmpty()).firstOrNull { it in enabledAreas }
-
-    /** Category for a product in the active market: mapped from the tags, then narrowed to [enabledAreas]. */
-    fun areaFor(categoryTags: Collection<String>, enabledAreas: Collection<ShoppingArea>): ShoppingArea? =
-        mappedArea(categoryTags)?.let { enabledAreaFor(it, enabledAreas) }
 
     /** Splits the tags as stored in [ScannedProductEntity.categoryTags]. */
     fun parseStoredTags(stored: String?): List<String> =

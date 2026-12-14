@@ -8,16 +8,34 @@ ShopList shows a shopping list from Home Assistant – or an offline list that i
 
 ![Main screen](main.webp)
 
-- Type new items into the field “New item”. Suggestions come from your product history. The “?” next to the field chooses the section of the store, “+” adds the item.
-- Tap the checkbox to tick an item off. Tap the name to edit it, including its section.
+- Type new items into the field “New item”. Suggestions come from your product history. The symbol next to the field chooses the section of the store (an empty label means “No category”), “+” adds the item. The scanner symbol in the field scans a barcode.
+- Tap the checkbox to tick an item off. Tap the name or the product picture to open the product dialog: title, section and, for scanned products, picture and aliases.
 - Press and hold an item, then drag it to sort the list. Done items are collected below and removed with “Clear completed”.
-- Whether new items go to the top or the bottom, whether the category icons and the “?” appear and whether “Clear completed” is shown is set in the “Lists” tab.
+- Whether new items go to the top or the bottom, whether category icons and product pictures appear and whether “Clear completed” is shown is set in the “Lists” tab.
 
 ### Switching the list
 
 ![List menu](list_menu.webp)
 
 Tap the list name at the top left. All to-do lists from Home Assistant are offered; the current one is ticked.
+
+## Scanning products
+
+Add items with the camera. The function is off at first; switch it on in the “Lists” tab under “Barcode scan”.
+
+- The scanner symbol in the field “New item” opens the camera. Hold the barcode in the frame; it is recognized by itself.
+- The app asks Open Food Facts, an open food database, for the name, picture and category. This needs your consent: you give it at the first start or in the “Lists” tab, and can withdraw it there at any time. Products found once stay on this device and are not looked up again.
+- If the product is already open on the list, the app says so and adds no second item.
+- The app stores the barcode in the item in Home Assistant, so other devices with ShopList show the product with its picture too.
+
+### The product dialog
+
+- The product dialog opens after a scan and when you tap an item. Change title and section here.
+- Suggestions offer the name from Open Food Facts, also with the brand, and your aliases. An alias is a title you gave a product, for example “12 x Milk”. At the next scan the one used last is preselected; ✕ deletes an alias.
+- The app remembers the chosen section for the product.
+- Tap the picture to see it large. The circular arrow loads the product data again from Open Food Facts.
+- “Scan next” adds the item and opens the camera again right away.
+- “Assign barcode” links an item you typed to a product afterwards, by scanning.
 
 ## Stores: one order per shop
 
@@ -49,11 +67,12 @@ The settings have five tabs. Tap an icon or swipe sideways to switch. Changes to
 ![Lists tab](settings_lists.webp)
 
 - List display: “Simple” shows one flat list, “Categorized” groups the items by section in the order of the active store.
-- “Show category icon next to the item”: when off, the icons next to the items disappear. In “Simple”, the “?” next to the input field goes too, and new items get no section.
+- “Show category icon next to the item”: when off, the icons next to the items disappear. In “Simple”, the category symbol next to the input field goes too, and new items get no section.
 - “New items”: “Top” or “Bottom”. “Top” also moves new items to the start of the list in Home Assistant if the list supports reordering, including items added offline. In “Categorized” they come first or last within their section.
 - The switch for “Clear completed” shows or hides that button in the app and in the widgets. These settings are also applied with “Save”.
 - Your lists: all to-do lists from Home Assistant, each with its store.
 - Creating and deleting lists needs the token of an administrator. Only lists of the “Local To-do” integration can be deleted – for other integrations Home Assistant would remove the whole integration.
+- “Barcode scan”: “Show scan button” shows the scanner in the input field. “Look up products at Open Food Facts” gives or withdraws your consent. “Show product pictures in the list” shows the pictures of scanned products next to the items.
 
 ### Stores
 
@@ -71,8 +90,8 @@ The settings have five tabs. Tap an icon or swipe sideways to switch. Changes to
 ![Data tab](settings_data.webp)
 
 - Notifications: the app reacts to changes from Home Assistant in the background as well.
-- Product history: the basis for suggestions; it can be cleared here.
-- Backup and restore: an encrypted file with connection, stores and product history.
+- Product history: the basis for suggestions, plus the scanned products with their pictures. The button shows how much space it all takes and deletes it at once.
+- Backup and restore: an encrypted file with connection, stores, product history and scanned products. Product pictures are included on request; the checkbox shows their size.
 
 ## Home screen widgets
 

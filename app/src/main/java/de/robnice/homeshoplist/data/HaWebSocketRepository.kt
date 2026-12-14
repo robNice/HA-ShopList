@@ -63,7 +63,8 @@ private fun parseTodoItemsFromServiceResponsePayload(
             name = managedItemName.visibleName,
             complete = item.optString("status") == "completed",
             description = itemDescription,
-            area = managedItemName.area
+            area = managedItemName.area,
+            barcode = managedItemName.barcode
         )
     }
 
@@ -157,7 +158,8 @@ class HaWebSocketRepository(
             val name: String,
             val complete: Boolean,
             val area: ShoppingArea?,
-            val lastSentAtMillis: Long?
+            val lastSentAtMillis: Long?,
+            val barcode: String? = null
         ) : PendingAction
 
         data class Remove(
@@ -178,7 +180,8 @@ class HaWebSocketRepository(
         val complete: Boolean,
         val area: ShoppingArea?,
         val atTop: Boolean,
-        val lastSentAtMillis: Long?
+        val lastSentAtMillis: Long?,
+        val barcode: String? = null
     )
 
     private val lock = Any()
@@ -448,7 +451,8 @@ class HaWebSocketRepository(
                 name = managedItemName.visibleName,
                 complete = item.getString("status") == "completed",
                 description = itemDescription,
-                area = managedItemName.area
+                area = managedItemName.area,
+                barcode = managedItemName.barcode
             )
         }
 
@@ -545,7 +549,8 @@ class HaWebSocketRepository(
                     name = pendingAdd.name,
                     complete = pendingAdd.complete,
                     area = pendingAdd.area,
-                    lastSentAtMillis = null
+                    lastSentAtMillis = null,
+                    barcode = pendingAdd.barcode
                 )
             }
 
@@ -630,7 +635,8 @@ class HaWebSocketRepository(
                 name = managedItemName.visibleName,
                 complete = item.optString("status") == "completed",
                 description = itemDescription,
-                area = managedItemName.area
+                area = managedItemName.area,
+                barcode = managedItemName.barcode
             )
         }
 
@@ -693,7 +699,7 @@ class HaWebSocketRepository(
         return HaListAdminQueries.registryInfo(client, entityIds, timeoutMillis)
     }
 
-    override fun addItem(name: String, area: ShoppingArea?, atTop: Boolean) {
+    override fun addItem(name: String, area: ShoppingArea?, atTop: Boolean, barcode: String?) {
         val trimmed = name.trim()
         if (trimmed.isBlank()) {
             return
@@ -707,7 +713,8 @@ class HaWebSocketRepository(
                 complete = false,
                 area = area,
                 atTop = atTop && supportsTopMoves,
-                lastSentAtMillis = null
+                lastSentAtMillis = null,
+                barcode = barcode
             )
             pendingLocalAdds[tempId] = add
             val item = add.toShoppingItem()
@@ -751,7 +758,8 @@ class HaWebSocketRepository(
             itemId = item.id,
             name = item.name,
             complete = newStatus,
-            area = item.area
+            area = item.area,
+            barcode = item.barcode
         )
     }
 
@@ -784,18 +792,20 @@ class HaWebSocketRepository(
         client.ensureConnected()
     }
 
-    override fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?) {
+    override fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?, barcode: String?) {
         val trimmed = newName.trim()
         if (trimmed.isBlank()) {
             return
         }
         val nameChanged = trimmed != item.name
-        val areaChanged = area != item.area
+        // A new barcode is stored in the name as well, so it needs the same update
+        val areaChanged = area != item.area || barcode != item.barcode
 
         updateLocalItem(item.id) { current ->
             current.copy(
                 name = trimmed,
-                area = area
+                area = area,
+                barcode = barcode
             )
         }
         if (nameChanged) {
@@ -807,7 +817,7 @@ class HaWebSocketRepository(
         if (item.id.startsWith(LOCAL_ID_PREFIX)) {
             synchronized(lock) {
                 pendingLocalAdds[item.id]?.let { add ->
-                    pendingLocalAdds[item.id] = add.copy(name = trimmed, area = area)
+                    pendingLocalAdds[item.id] = add.copy(name = trimmed, area = area, barcode = barcode)
                     syncPendingMetaLocked(_items.value)
                     persistPendingChangesLocked()
                 }
@@ -815,19 +825,13 @@ class HaWebSocketRepository(
             return
         }
 
-        if (nameChanged) {
+        if (nameChanged || areaChanged) {
             enqueueOrSendUpdate(
                 itemId = item.id,
                 name = trimmed,
                 complete = item.complete,
-                area = area
-            )
-        } else if (areaChanged) {
-            enqueueOrSendUpdate(
-                itemId = item.id,
-                name = trimmed,
-                complete = item.complete,
-                area = area
+                area = area,
+                barcode = barcode
             )
         }
     }
@@ -862,7 +866,8 @@ class HaWebSocketRepository(
                     name = currentItem.name,
                     complete = currentItem.complete,
                     area = area,
-                    lastSentAtMillis = null
+                    lastSentAtMillis = null,
+                    barcode = currentItem.barcode
                 )
             }
             pendingMove = PendingMove(
@@ -973,9 +978,10 @@ class HaWebSocketRepository(
         itemId: String,
         name: String,
         complete: Boolean,
-        area: ShoppingArea?
+        area: ShoppingArea?,
+        barcode: String?
     ) {
-        val sentAtMillis = if (client.isReady() && sendUpdateItem(itemId, name, complete, area)) {
+        val sentAtMillis = if (client.isReady() && sendUpdateItem(itemId, name, complete, area, barcode)) {
             currentTimeMillis()
         } else {
             null
@@ -991,7 +997,8 @@ class HaWebSocketRepository(
                 name = name,
                 complete = complete,
                 area = area,
-                lastSentAtMillis = sentAtMillis
+                lastSentAtMillis = sentAtMillis,
+                barcode = barcode
             )
             syncPendingMetaLocked(_items.value)
             persistPendingChangesLocked()
@@ -1070,7 +1077,7 @@ class HaWebSocketRepository(
                 .filter { shouldSendPending(it.lastSentAtMillis, now) }
                 .forEach { add ->
                     locallyAddedItemNames.add(add.name.trim())
-                    if (sendAddItem(add.name, add.area)) {
+                    if (sendAddItem(add.name, add.area, add.barcode)) {
                         sentLocalAddIds += add.tempId
                     }
                 }
@@ -1098,7 +1105,8 @@ class HaWebSocketRepository(
                                     itemId = resolvedId,
                                     name = action.name,
                                     complete = action.complete,
-                                    area = action.area
+                                    area = action.area,
+                                    barcode = action.barcode
                                 )
                             ) {
                                 sentUpdateIds += action.itemId
@@ -1175,7 +1183,8 @@ class HaWebSocketRepository(
                 name = remote.name,
                 complete = complete,
                 area = remote.area,
-                lastSentAtMillis = null
+                lastSentAtMillis = null,
+                barcode = remote.barcode
             )
         }
         pendingCompletions.clear()
@@ -1196,7 +1205,8 @@ class HaWebSocketRepository(
                             item.copy(
                                 name = action.name,
                                 complete = action.complete,
-                                area = action.area
+                                area = action.area,
+                                barcode = action.barcode
                             )
                         } else {
                             item
@@ -1308,9 +1318,9 @@ class HaWebSocketRepository(
         }
     }
 
-    private fun sendAddItem(name: String, area: ShoppingArea?): Boolean {
+    private fun sendAddItem(name: String, area: ShoppingArea?, barcode: String?): Boolean {
         val serviceData = JSONObject()
-            .put("item", managedNameForService(name, area))
+            .put("item", managedNameForService(name, area, barcode))
 
         return client.send(
             type = "call_service",
@@ -1325,10 +1335,16 @@ class HaWebSocketRepository(
         )
     }
 
-    private fun sendUpdateItem(itemId: String, name: String, complete: Boolean, area: ShoppingArea?): Boolean {
+    private fun sendUpdateItem(
+        itemId: String,
+        name: String,
+        complete: Boolean,
+        area: ShoppingArea?,
+        barcode: String?
+    ): Boolean {
         val serviceData = JSONObject()
             .put("item", itemId)
-            .put("rename", managedNameForService(name, area))
+            .put("rename", managedNameForService(name, area, barcode))
             .put("status", if (complete) "completed" else "needs_action")
 
         return client.send(
@@ -1521,7 +1537,8 @@ class HaWebSocketRepository(
                         complete = add.optBoolean("complete"),
                         area = ShoppingArea.fromKey(add.optNullableString("area")),
                         atTop = add.optBoolean("atTop"),
-                        lastSentAtMillis = add.optNullableLong("lastSentAtMillis")
+                        lastSentAtMillis = add.optNullableLong("lastSentAtMillis"),
+                        barcode = add.optNullableString("barcode")
                     )
                 }
 
@@ -1535,7 +1552,8 @@ class HaWebSocketRepository(
                             name = action.optString("name"),
                             complete = action.optBoolean("complete"),
                             area = ShoppingArea.fromKey(action.optNullableString("area")),
-                            lastSentAtMillis = action.optNullableLong("lastSentAtMillis")
+                            lastSentAtMillis = action.optNullableLong("lastSentAtMillis"),
+                            barcode = action.optNullableString("barcode")
                         )
 
                         "remove" -> pendingActions += PendingAction.Remove(
@@ -1621,6 +1639,7 @@ class HaWebSocketRepository(
                     .put("area", add.area?.key ?: JSONObject.NULL)
                     .put("atTop", add.atTop)
                     .put("lastSentAtMillis", add.lastSentAtMillis ?: JSONObject.NULL)
+                    .put("barcode", add.barcode ?: JSONObject.NULL)
             )
         }
 
@@ -1642,6 +1661,7 @@ class HaWebSocketRepository(
                         .put("complete", action.complete)
                         .put("area", action.area?.key ?: JSONObject.NULL)
                         .put("lastSentAtMillis", action.lastSentAtMillis ?: JSONObject.NULL)
+                        .put("barcode", action.barcode ?: JSONObject.NULL)
                 )
             }
         }
@@ -1686,7 +1706,8 @@ class HaWebSocketRepository(
 
     /** Name without NUL bytes and without a trailing (possibly empty) " | <area>" suffix. */
     private fun looseItemName(name: String): String {
-        var result = name.replace("\u0000", "").trim()
+        // The product segment ("~ off-<barcode>") is not part of the name either
+        var result = name.replace(Regex("""\u0000*\s*~\s*off-\d+"""), "").replace("\u0000", "").trim()
         val separatorIndex = result.lastIndexOf('|')
         if (separatorIndex > 0) {
             val suffix = result.substring(separatorIndex + 1)
@@ -1699,15 +1720,16 @@ class HaWebSocketRepository(
 
     private fun nextTempId(): String ="$LOCAL_ID_PREFIX${tempIdCounter.getAndIncrement()}"
 
-    private fun managedNameForService(name: String, area: ShoppingArea?): String {
-        return encodeManagedItemName(name, area)
+    private fun managedNameForService(name: String, area: ShoppingArea?, barcode: String?): String {
+        return encodeManagedItemName(name, area, barcode)
     }
 
     private fun PendingLocalAdd.toShoppingItem(): ShoppingItem = ShoppingItem(
         id = tempId,
         name = name,
         complete = complete,
-        area = area
+        area = area,
+        barcode = barcode
     )
 
     companion object {

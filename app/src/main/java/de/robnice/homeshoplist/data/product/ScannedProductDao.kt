@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ScannedProductDao {
@@ -17,6 +18,10 @@ interface ScannedProductDao {
 
     @Query("SELECT * FROM scanned_product")
     suspend fun getAllProducts(): List<ScannedProductEntity>
+
+    /** All stored products, last scanned first (list "Scanned products" in the settings). */
+    @Query("SELECT * FROM product_alias")
+    suspend fun getAllAliases(): List<ProductAliasEntity>
 
     @Query("UPDATE scanned_product SET lastScannedAt = :timestamp WHERE barcode = :barcode")
     suspend fun markScanned(barcode: String, timestamp: Long)
@@ -46,6 +51,25 @@ interface ScannedProductDao {
     @Query("SELECT * FROM product_alias WHERE normalized = :normalized ORDER BY lastUsedAt DESC")
     suspend fun findAliases(normalized: String): List<ProductAliasEntity>
 
+    /** Image of the product for every alias, oldest alias first (so later ones win in a map). */
+    @Query(
+        """
+        SELECT a.normalized AS title, p.imagePath AS imagePath
+        FROM product_alias a JOIN scanned_product p ON a.barcode = p.barcode
+        WHERE p.imagePath IS NOT NULL
+        ORDER BY a.lastUsedAt ASC
+        """
+    )
+    fun observeTitleImages(): Flow<List<TitleImage>>
+
+    /** Barcode for every alias, oldest alias first (so later ones win in a map). */
+    @Query("SELECT normalized AS title, barcode FROM product_alias ORDER BY lastUsedAt ASC")
+    fun observeTitleBarcodes(): Flow<List<TitleBarcode>>
+
+    /** All pictures are gone: forget them and let the product data expire, so it is fetched again. */
+    @Query("SELECT barcode, imagePath FROM scanned_product WHERE imagePath IS NOT NULL")
+    fun observeBarcodeImages(): Flow<List<BarcodeImage>>
+
     @Query("SELECT COUNT(*) FROM product_alias WHERE barcode = :barcode")
     suspend fun countAliases(barcode: String): Int
 
@@ -69,6 +93,23 @@ interface ScannedProductDao {
 
     @Query("DELETE FROM item_product_link WHERE barcode = :barcode")
     suspend fun deleteLinksOf(barcode: String)
+
+    @Query("DELETE FROM scanned_product")
+    suspend fun deleteAllProducts()
+
+    @Query("DELETE FROM product_alias")
+    suspend fun deleteAllAliases()
+
+    @Query("DELETE FROM item_product_link")
+    suspend fun deleteAllLinks()
+
+    /** Removes all products with their aliases and links (clearing the product history). */
+    @Transaction
+    suspend fun deleteEverything() {
+        deleteAllAliases()
+        deleteAllLinks()
+        deleteAllProducts()
+    }
 
     /** Removes a product with its aliases and links. */
     @Transaction

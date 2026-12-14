@@ -62,6 +62,9 @@ fun SettingsBackupSection(
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<BackupDialog?>(null) }
     var selected by remember { mutableStateOf(BackupSection.entries.toSet()) }
+    // Product pictures make the file much larger, so they are only included on request
+    var includeImages by remember { mutableStateOf(false) }
+    var imagesSize by remember { mutableStateOf<Long?>(null) }
     var pendingPassword by remember { mutableStateOf<CharArray?>(null) }
     var importUri by remember { mutableStateOf<Uri?>(null) }
     var importPayload by remember { mutableStateOf<SettingsBackupPayload?>(null) }
@@ -77,6 +80,7 @@ fun SettingsBackupSection(
     ) { uri ->
         val password = pendingPassword
         val sections = selected
+        val withImages = includeImages && BackupSection.SCANNED_PRODUCTS in sections
         pendingPassword = null
         if (uri != null && password != null) {
             scope.launch {
@@ -84,7 +88,7 @@ fun SettingsBackupSection(
                 busyText = context.getString(R.string.settings_backup_busy_export)
                 status = null
                 try {
-                    withContext(Dispatchers.IO) { service.export(uri, password, sections) }
+                    withContext(Dispatchers.IO) { service.export(uri, password, sections, withImages) }
                     status = context.getString(R.string.settings_backup_export_success)
                 } catch (e: Exception) {
                     val message = context.getString(R.string.settings_backup_export_error, e.message.orEmpty())
@@ -118,9 +122,12 @@ fun SettingsBackupSection(
         Button(
             onClick = {
                 selected = BackupSection.entries.toSet()
+                includeImages = false
+                imagesSize = null
                 status = null
                 errorMessage = null
                 dialog = BackupDialog.EXPORT_SELECTION
+                scope.launch { imagesSize = service.productImagesBackupSize() }
             },
             enabled = !busy,
             modifier = Modifier.weight(1f)
@@ -146,6 +153,13 @@ fun SettingsBackupSection(
             available = BackupSection.entries.toSet(),
             selected = selected,
             onSelected = { selected = it },
+            imagesOption = imagesSize?.takeIf { it > 0L }?.let { size ->
+                ImagesOption(
+                    checked = includeImages,
+                    size = android.text.format.Formatter.formatShortFileSize(context, size),
+                    onCheckedChange = { includeImages = it }
+                )
+            },
             onDismiss = { dialog = null },
             onConfirm = { dialog = BackupDialog.EXPORT_PASSWORD }
         )
@@ -264,7 +278,8 @@ private fun BackupSectionSelectionDialog(
     selected: Set<BackupSection>,
     onSelected: (Set<BackupSection>) -> Unit,
     onDismiss: () -> Unit,
-    onConfirm: () -> Unit
+    onConfirm: () -> Unit,
+    imagesOption: ImagesOption? = null
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -284,6 +299,27 @@ private fun BackupSectionSelectionDialog(
                         )
                         Text(sectionLabel(section))
                     }
+                    if (section == BackupSection.SCANNED_PRODUCTS && imagesOption != null) {
+                        val enabled = section in selected
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(start = 32.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = imagesOption.checked && enabled,
+                                enabled = enabled,
+                                onCheckedChange = imagesOption.onCheckedChange
+                            )
+                            Text(
+                                androidx.compose.ui.res.stringResource(
+                                    R.string.settings_backup_include_images,
+                                    imagesOption.size
+                                ),
+                                color = if (enabled) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
         },
@@ -293,6 +329,13 @@ private fun BackupSectionSelectionDialog(
         dismissButton = { TextButton(onClick = onDismiss) { Text(t(R.string.clear_completed_confirm_btn_cancel)) } }
     )
 }
+
+/** Checkbox "Include product pictures" under the scanned products, with the size it adds. */
+private class ImagesOption(
+    val checked: Boolean,
+    val size: String,
+    val onCheckedChange: (Boolean) -> Unit
+)
 
 @Composable
 private fun BackupPasswordDialog(
@@ -343,4 +386,5 @@ private fun sectionLabel(section: BackupSection): String = when (section) {
     BackupSection.CONNECTION -> t(R.string.settings_backup_section_connection)
     BackupSection.CATEGORIES -> t(R.string.settings_backup_section_categories)
     BackupSection.PRODUCT_HISTORY -> t(R.string.settings_backup_section_history)
+    BackupSection.SCANNED_PRODUCTS -> t(R.string.settings_backup_section_scanned_products)
 }

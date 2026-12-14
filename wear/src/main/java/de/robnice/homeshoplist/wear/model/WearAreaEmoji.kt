@@ -83,6 +83,8 @@ val AREA_EMOJIS: Map<String, String> = mapOf(
     "crates_deposits"     to "♻️",
     "party_supplies"      to "🎉",
     "ice_cubes"           to "🧊",
+    "electronics"         to "📱",
+    "toys"                to "🧸",
     "area_1"              to "1️⃣",
     "area_2"              to "2️⃣",
     "area_3"              to "3️⃣",
