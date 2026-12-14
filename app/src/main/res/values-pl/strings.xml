@@ -342,7 +342,7 @@
     <string name="scan_camera_denied">Skanowanie kodów kreskowych wymaga dostępu do aparatu.</string>
     <string name="scan_open_app_settings">Otwórz ustawienia aplikacji</string>
     <string name="off_consent_title">Wyszukiwać produkty online?</string>
-    <string name="off_consent_text">Aby znaleźć nazwę i zdjęcie produktu, aplikacja wysyła zeskanowany kod kreskowy lub twoje słowa wyszukiwania do Open Food Facts, otwartej bazy danych żywności non-profit z siedzibą we Francji. Przesyłany jest też twój adres IP. Nic z twojego Home Assistant nie jest wysyłane.\n\nZgodę możesz w każdej chwili cofnąć w ustawieniach.</string>
+    <string name="off_consent_text">Aby znaleźć nazwę i zdjęcie produktu, aplikacja wysyła zeskanowany kod kreskowy lub twoje słowa wyszukiwania do Open Food Facts, otwartej bazy danych żywności non-profit z siedzibą we Francji. Przesyłany jest też twój adres IP. Nic z twojego Home Assistant nie jest wysyłane.\n\nJeśli udostępniasz listę innym, wszyscy powinni używać aplikacji na telefon w wersji %1$s lub nowszej. Starsze wersje usuwają kod kreskowy i zdjęcie produktu z artykułu, gdy ktoś za ich pomocą go zmieni; na innych urządzeniach produkt nie ma wtedy zdjęcia.\n\nZgodę możesz w każdej chwili cofnąć w ustawieniach.</string>
     <string name="off_consent_accept">Zgadzam się</string>
     <string name="off_consent_decline">Nie teraz</string>
     <string name="scan_looking_up">Wyszukiwanie produktu…</string>

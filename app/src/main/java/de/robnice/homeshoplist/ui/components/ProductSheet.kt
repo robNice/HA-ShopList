@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -62,6 +61,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -188,6 +190,9 @@ fun ProductSheet(
         androidx.activity.compose.BackHandler(onBack = onDismiss)
         Column(
             modifier = Modifier
+                // The sheet is a window of its own: the tag is visible to the screenshot tools only like this
+                .semantics { testTagsAsResourceId = true }
+                .testTag("product_sheet")
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
@@ -463,7 +468,9 @@ private fun ProductHeader(
                             Text(
                                 text = area.label(),
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -672,12 +679,15 @@ private fun CategoryRow(
                 tint = MaterialTheme.colorScheme.primary
             )
             Spacer(Modifier.width(16.dp))
+            // The label keeps its line; the chosen category gets the rest of the row and shortens if needed
             Text(
                 text = t(R.string.product_category),
                 style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f)
+                maxLines = 1,
+                softWrap = false
             )
-            Box {
+            Spacer(Modifier.width(12.dp))
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
@@ -693,7 +703,7 @@ private fun CategoryRow(
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 150.dp)
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Icon(Icons.Default.KeyboardArrowDown, contentDescription = null)
                 }

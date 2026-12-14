@@ -340,7 +340,7 @@
     <string name="scan_camera_denied">Voor het scannen van barcodes heeft de app toegang tot de camera nodig.</string>
     <string name="scan_open_app_settings">App-instellingen openen</string>
     <string name="off_consent_title">Producten online opzoeken?</string>
-    <string name="off_consent_text">Om naam en afbeelding van een product te vinden, stuurt de app de gescande barcode of je zoekwoorden naar Open Food Facts, een open voedingsdatabase zonder winstoogmerk in Frankrijk. Ook je IP-adres wordt verzonden. Er wordt niets uit je Home Assistant verzonden.\n\nJe kunt je toestemming altijd intrekken in de instellingen.</string>
+    <string name="off_consent_text">Om naam en afbeelding van een product te vinden, stuurt de app de gescande barcode of je zoekwoorden naar Open Food Facts, een open voedingsdatabase zonder winstoogmerk in Frankrijk. Ook je IP-adres wordt verzonden. Er wordt niets uit je Home Assistant verzonden.\n\nDeel je je lijst met anderen, dan moet iedereen de telefoon-app vanaf versie %1$s gebruiken. Oudere versies halen barcode en productafbeelding uit een artikel zodra iemand het artikel daarmee wijzigt; op de andere apparaten heeft het product dan geen afbeelding meer.\n\nJe kunt je toestemming altijd intrekken in de instellingen.</string>
     <string name="off_consent_accept">Akkoord</string>
     <string name="off_consent_decline">Niet nu</string>
     <string name="scan_looking_up">Product wordt gezocht…</string>

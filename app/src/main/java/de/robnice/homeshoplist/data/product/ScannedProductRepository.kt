@@ -1,5 +1,7 @@
 package de.robnice.homeshoplist.data.product
 
+import de.robnice.homeshoplist.model.ProductImageRefs
+
 import android.content.Context
 import de.robnice.homeshoplist.data.history.ProductHistoryDatabase
 import de.robnice.homeshoplist.data.history.ProductHistoryRepository
@@ -138,7 +140,7 @@ class ScannedProductRepository internal constructor(
     /** Front images downloaded again in this run of the app (once each). */
     private val imageRetried = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
-    /** Barcodes [fetchMissing] has dealt with in this run of the app. */
+    /** Barcodes [fetchImages] has dealt with in this run of the app. */
     private val missingFetched = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
     /** Barcodes whose photo could not be found in this run of the app; not asked again until restart. */
@@ -385,20 +387,40 @@ class ScannedProductRepository internal constructor(
             .flowOn(Dispatchers.IO)
 
     /**
-     * Looks up products that are on the list (added by someone else, the barcode is in the item's
-     * name) but not stored here. One at a time with [spacingMillis] in between, so that scans of
-     * the user still fit into the request limit; each barcode at most once per run of the app.
+     * Downloads the pictures of products that are on the list (added by someone else: barcode and
+     * front image are in the item's name, see [ProductImageRef]) but have none here. Only the image
+     * server, no request to the product API: the other data is only asked for when the user opens
+     * the product. Each barcode at most once per run of the app.
      */
-    suspend fun fetchMissing(barcodes: Collection<String>, language: String, spacingMillis: Long = 12_000L) {
-        for (code in barcodes) {
+    suspend fun fetchImages(images: Map<String, String>, spacingMillis: Long = 1_000L) = withContext(Dispatchers.IO) {
+        for ((code, ref) in images) {
             val barcode = normalizeBarcode(code) ?: continue
             if (!missingFetched.add(barcode)) continue
-            if (dao.getProduct(barcode) != null) {
-                // Known, but its picture may have failed to download
-                ensureImage(barcode)
-                continue
+            val stored = dao.getProduct(barcode)
+            if (stored?.imagePath?.let { File(it).exists() } == true) continue
+            val url = ProductImageRef.toUrl(barcode, ref) ?: continue
+            val file = imageFile(barcode)
+            if (offClient.downloadImage(url, file)) {
+                // Without product data (fetchedAt 0): opening the product asks Open Food Facts for it
+                dao.upsertProduct(
+                    stored?.copy(imagePath = file.absolutePath, imageUrl = stored.imageUrl ?: url)
+                        ?: ScannedProductEntity(
+                            barcode = barcode,
+                            offName = null,
+                            offBrand = null,
+                            offQuantity = null,
+                            categoryTags = null,
+                            imageUrl = url,
+                            imagePath = file.absolutePath,
+                            fetchedAt = 0L,
+                            notFound = false,
+                            userAreaKey = null,
+                            lastScannedAt = 0L,
+                            productType = ProductImageRef.productTypeOf(ref)
+                        )
+                )
+                ProductImageRefs.remember(barcode, ref)
             }
-            lookup(barcode, language)
             delay(spacingMillis)
         }
     }
@@ -530,6 +552,8 @@ class ScannedProductRepository internal constructor(
             failed -> ScanLookupResult.Status.UNAVAILABLE
             else -> ScanLookupResult.Status.NOT_FOUND
         }
+        // Items of this product written from now on carry its image, for the other devices
+        ProductImageRefs.remember(barcode, ProductImageRef.fromUrl(barcode, product.imageUrl))
         return ScanLookupResult(barcode, status, product, dao.getAliases(barcode), fromCache)
     }
 

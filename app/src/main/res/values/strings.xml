@@ -341,7 +341,7 @@
     <string name="scan_camera_denied">The barcode scan needs access to the camera.</string>
     <string name="scan_open_app_settings">Open app settings</string>
     <string name="off_consent_title">Look up products online?</string>
-    <string name="off_consent_text">To find the name and picture of a product, the app sends the scanned barcode, or the words you search for, to Open Food Facts, a non-profit open food database based in France. Your IP address is transmitted as well. Nothing from your Home Assistant is sent.\n\nYou can withdraw your consent in the settings at any time.</string>
+    <string name="off_consent_text">To find the name and picture of a product, the app sends the scanned barcode, or the words you search for, to Open Food Facts, a non-profit open food database based in France. Your IP address is transmitted as well. Nothing from your Home Assistant is sent.\n\nIf you share your list with others, everyone should use the phone app from version %1$s on. Older versions remove barcode and product picture from an item as soon as someone changes the item with them; on the other devices the product then has no picture.\n\nYou can withdraw your consent in the settings at any time.</string>
     <string name="off_consent_accept">Agree</string>
     <string name="off_consent_decline">Not now</string>
     <string name="scan_looking_up">Looking up product…</string>

@@ -682,18 +682,25 @@ fun SettingsScreen(
                                     text = t(R.string.new_items_label),
                                     icon = Icons.Outlined.AddBox
                                 ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    // One above the other, so the label keeps enough room in every language;
+                                    // both as wide as the wider one
+                                    Column(
+                                        modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
                                         SettingsChoiceButton(
                                             text = t(R.string.new_item_position_top),
                                             icon = Icons.Default.ArrowUpward,
                                             selected = addItemsAtTop,
-                                            onClick = { addItemsAtTop = true }
+                                            onClick = { addItemsAtTop = true },
+                                            modifier = Modifier.fillMaxWidth()
                                         )
                                         SettingsChoiceButton(
                                             text = t(R.string.new_item_position_bottom),
                                             icon = Icons.Default.ArrowDownward,
                                             selected = !addItemsAtTop,
-                                            onClick = { addItemsAtTop = false }
+                                            onClick = { addItemsAtTop = false },
+                                            modifier = Modifier.fillMaxWidth()
                                         )
                                     }
                                 }
@@ -1266,7 +1273,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { showOffConsentDialog = false },
             title = { Text(t(R.string.off_consent_title)) },
-            text = { Text(t(R.string.off_consent_text)) },
+            text = { Text(t(R.string.off_consent_text, de.robnice.homeshoplist.model.ProductImageRefs.MIN_APP_VERSION)) },
             confirmButton = {
                 TextButton(onClick = {
                     offConsent = true

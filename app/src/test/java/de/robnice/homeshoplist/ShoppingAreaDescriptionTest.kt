@@ -162,4 +162,46 @@ class ShoppingAreaDescriptionTest {
         assertEquals("Milch", encodeManagedItemName("Milch", null, "abc"))
         assertEquals("Milch", encodeManagedItemName("Milch", null, "123"))
     }
+
+    @Test
+    fun imageFollowsTheBarcode() {
+        val encoded = encodeManagedItemName("Milch", ShoppingArea.DAIRY_EGGS, "4006040000017", "front_de.4.200.jpg")
+
+        assertEquals("Milch\u0000 ~ off-4006040000017 front_de.4.200.jpg\u0000 | dairy_eggs", encoded)
+        val managed = parseManagedItemName(encoded)
+        assertEquals("Milch", managed.visibleName)
+        assertEquals(ShoppingArea.DAIRY_EGGS, managed.area)
+        assertEquals("4006040000017", managed.barcode)
+        assertEquals("front_de.4.200.jpg", managed.productImage)
+        // Versions without images still find the barcode
+        assertEquals("4006040000017", Regex("""~\s*off-(\d{8,14})""").find(encoded)?.groupValues?.get(1))
+    }
+
+    @Test
+    fun imageOfAnotherDatabaseAndOwnFolder() {
+        val managed = parseManagedItemName(
+            encodeManagedItemName("Seife", null, "87157278", "beauty:000/008/715/7278/front_fr.3.200.jpg")
+        )
+
+        assertEquals("87157278", managed.barcode)
+        assertEquals("beauty:000/008/715/7278/front_fr.3.200.jpg", managed.productImage)
+    }
+
+    @Test
+    fun renamingKeepsTheImageKnownForTheBarcode() {
+        // Read from the list: the image is remembered and written again with the new name
+        parseManagedItemName("Milch\u0000 ~ off-4006040000024 front_de.7.200.jpg\u0000 | dairy_eggs")
+
+        assertEquals(
+            "12 x Milch\u0000 ~ off-4006040000024 front_de.7.200.jpg\u0000 | dairy_eggs",
+            encodeManagedItemName("12 x Milch", ShoppingArea.DAIRY_EGGS, "4006040000024")
+        )
+    }
+
+    @Test
+    fun invalidImagesAreNotWritten() {
+        assertEquals("Milch\u0000 ~ off-4006040000031", encodeManagedItemName("Milch", null, "4006040000031", "../a.jpg"))
+        assertEquals("Milch\u0000 ~ off-4006040000031", encodeManagedItemName("Milch", null, "4006040000031", "a b.jpg"))
+        assertEquals("Milch\u0000 ~ off-4006040000031", encodeManagedItemName("Milch", null, "4006040000031", "front.png"))
+    }
 }

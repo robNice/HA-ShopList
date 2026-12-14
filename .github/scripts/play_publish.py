@@ -179,6 +179,9 @@ def main():
     parser.add_argument("--wear-track")
     parser.add_argument("--wear-aab", type=Path)
     parser.add_argument("--store-dir", type=Path)
+    # The store listing (texts, pictures) is the same for all tracks: only a production release
+    # sends it, so a test release does not change what everyone sees
+    parser.add_argument("--sync-listing", action="store_true")
     args = parser.parse_args()
 
     publisher = PlayPublisher(args.package, os.environ["PLAY_SERVICE_ACCOUNT_JSON"])
@@ -212,7 +215,10 @@ def main():
             sys.exit(f"Uploaded watch bundle has versionCode {uploaded}, expected {args.wear_version_code}")
         print(f"Uploaded watch bundle {uploaded}")
 
-    sync_store(publisher, args.store_dir)
+    if args.sync_listing:
+        sync_store(publisher, args.store_dir)
+    else:
+        print("Store listing not sent (only with a production release)")
 
     languages = publisher.listing_languages()
     skipped = sorted(set(notes) - languages)

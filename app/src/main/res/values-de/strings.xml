@@ -340,7 +340,7 @@
     <string name="scan_camera_denied">Für den Barcode-Scan braucht die App Zugriff auf die Kamera.</string>
     <string name="scan_open_app_settings">App-Einstellungen öffnen</string>
     <string name="off_consent_title">Produkte online nachschlagen?</string>
-    <string name="off_consent_text">Um Name und Bild eines Produkts zu finden, sendet die App den gescannten Barcode oder deine Suchwörter an Open Food Facts, eine gemeinnützige, offene Lebensmitteldatenbank mit Sitz in Frankreich. Dabei wird auch deine IP-Adresse übertragen. Aus deinem Home Assistant wird nichts gesendet.\n\nDu kannst deine Zustimmung jederzeit in den Einstellungen zurücknehmen.</string>
+    <string name="off_consent_text">Um Name und Bild eines Produkts zu finden, sendet die App den gescannten Barcode oder deine Suchwörter an Open Food Facts, eine gemeinnützige, offene Lebensmitteldatenbank mit Sitz in Frankreich. Dabei wird auch deine IP-Adresse übertragen. Aus deinem Home Assistant wird nichts gesendet.\n\nTeilst du deine Liste mit anderen, sollten alle die Handy-App ab Version %1$s nutzen. Ältere Versionen entfernen Barcode und Produktbild aus einem Eintrag, sobald jemand damit den Eintrag ändert; auf den anderen Geräten fehlt dem Produkt dann das Bild.\n\nDu kannst deine Zustimmung jederzeit in den Einstellungen zurücknehmen.</string>
     <string name="off_consent_accept">Zustimmen</string>
     <string name="off_consent_decline">Nicht jetzt</string>
     <string name="scan_looking_up">Produkt wird gesucht…</string>

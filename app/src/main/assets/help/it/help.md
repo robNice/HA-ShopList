@@ -30,12 +30,15 @@ Puoi aggiungere articoli anche con la fotocamera. La funzione è disattivata all
 
 ### La finestra del prodotto
 
+![Finestra del prodotto](product.webp)
+
 - La finestra del prodotto si apre dopo una scansione e quando tocchi un articolo. Qui modifichi titolo e reparto.
 - Come suggerimenti trovi il nome di Open Food Facts, anche con la marca, e i tuoi alias. Un alias è un titolo che hai dato a un prodotto, per esempio «12 x Latte». Alla scansione successiva è preselezionato l’ultimo usato; ✕ elimina un alias.
 - L’app ricorda il reparto scelto per il prodotto.
-- Tocca l’immagine per vederla in grande. La freccia circolare ricarica i dati del prodotto da Open Food Facts.
+- Tocca l’immagine per vederla in grande. La freccia circolare ricarica i dati del prodotto da Open Food Facts e imposta il reparto trovato lì.
 - «Scansiona il prossimo» aggiunge l’articolo e riapre subito la fotocamera.
-- «Associa codice a barre» collega in seguito, con una scansione, un articolo digitato a un prodotto.
+- In «Altre azioni», «Associa codice a barre» collega l’articolo a un prodotto con una scansione, «Cerca su Open Food Facts» lo trova per nome. Entrambi sostituiscono anche un prodotto già associato.
+- La nota in basso apre la pagina del prodotto. I prodotti che non sono alimenti provengono dai database gemelli (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Negozi: un ordine per ogni punto vendita
 

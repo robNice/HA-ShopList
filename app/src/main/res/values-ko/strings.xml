@@ -339,7 +339,7 @@
     <string name="scan_camera_denied">바코드 스캔에는 카메라 접근 권한이 필요합니다.</string>
     <string name="scan_open_app_settings">앱 설정 열기</string>
     <string name="off_consent_title">제품을 온라인으로 검색할까요?</string>
-    <string name="off_consent_text">제품의 이름과 이미지를 찾기 위해 앱은 스캔한 바코드나 검색어를 프랑스에 있는 비영리 공개 식품 데이터베이스 Open Food Facts로 보냅니다. IP 주소도 함께 전송됩니다. Home Assistant의 데이터는 전송되지 않습니다.\n\n설정에서 언제든지 동의를 철회할 수 있습니다.</string>
+    <string name="off_consent_text">제품의 이름과 이미지를 찾기 위해 앱은 스캔한 바코드나 검색어를 프랑스에 있는 비영리 공개 식품 데이터베이스 Open Food Facts로 보냅니다. IP 주소도 함께 전송됩니다. Home Assistant의 데이터는 전송되지 않습니다.\n\n목록을 다른 사람과 공유한다면 모두 휴대폰 앱 버전 %1$s 이상을 사용해야 합니다. 이전 버전으로 품목을 수정하면 그 품목에서 바코드와 제품 이미지가 지워져, 다른 기기에서는 제품 이미지가 보이지 않습니다.\n\n설정에서 언제든지 동의를 철회할 수 있습니다.</string>
     <string name="off_consent_accept">동의</string>
     <string name="off_consent_decline">나중에</string>
     <string name="scan_looking_up">제품 검색 중…</string>

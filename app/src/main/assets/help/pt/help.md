@@ -30,12 +30,15 @@ Também podes adicionar artigos com a câmara. A função está desligada no in�
 
 ### A janela do produto
 
+![Janela do produto](product.webp)
+
 - A janela do produto abre-se depois de uma leitura e quando tocas num artigo. Aqui alteras o título e a secção.
 - Como sugestões aparecem o nome do Open Food Facts, também com a marca, e os teus alias. Um alias é um título que deste a um produto, por exemplo «12 x Leite». Na leitura seguinte, o último usado fica pré-selecionado; ✕ apaga um alias.
 - A app lembra-se da secção escolhida para o produto.
-- Toca na imagem para a ver em grande. A seta circular volta a carregar os dados do produto do Open Food Facts.
+- Toca na imagem para a ver em grande. A seta circular volta a carregar os dados do produto do Open Food Facts e define a secção encontrada lá.
 - «Ler o próximo» adiciona o artigo e volta logo a abrir a câmara.
-- «Associar código de barras» liga mais tarde, com uma leitura, um artigo escrito à mão a um produto.
+- Em «Mais ações», «Associar código de barras» liga o artigo a um produto com uma leitura, «Pesquisar no Open Food Facts» encontra-o pelo nome. Ambos substituem também um produto já associado.
+- A nota em baixo abre a página do produto. Os produtos que não são alimentos vêm das bases de dados irmãs (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Lojas: uma ordem para cada estabelecimento
 

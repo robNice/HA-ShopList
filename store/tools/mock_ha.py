@@ -23,6 +23,7 @@ import help_demo  # noqa: E402
 
 # Same separator as the app uses between item name and area key
 SEP = "\x00 | "
+PRODUCT_SEP = "\x00 ~ "
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
 WATCH_NAMES = {
@@ -79,6 +80,10 @@ if len(sys.argv) > 2 and sys.argv[2] == "name":
     # Name of the phone demo list, e.g. for help_prefs.py
     sys.stdout.buffer.write(PHONE_LISTS.get(language, PHONE_LISTS["en"])[0].encode("utf-8"))
     sys.exit()
+if len(sys.argv) > 2 and sys.argv[2] == "item":
+    # Name of the phone demo item linked to the demo product, for help_product.py
+    sys.stdout.buffer.write(PHONE_LISTS.get(language, PHONE_LISTS["en"])[1][help_demo.PRODUCT_ITEM_INDEX].encode("utf-8"))
+    sys.exit()
 if len(sys.argv) > 2 and sys.argv[2] == "letter":
     # The first letter shared by most item names, so typing it shows several suggestions
     words = [n.lower() for n in PHONE_LISTS.get(language, PHONE_LISTS["en"])[1]]
@@ -101,6 +106,11 @@ items = [
     {"uid": str(i + 1), "summary": name + SEP + area, "status": "completed" if i >= completed_from else "needs_action"}
     for i, (name, area) in enumerate(zip(names, areas))
 ]
+if help_mode and phone:
+    # The item linked to the demo product of the product dialog carries its barcode, as the app stores it
+    product_item = items[help_demo.PRODUCT_ITEM_INDEX]
+    name, area = names[help_demo.PRODUCT_ITEM_INDEX], areas[help_demo.PRODUCT_ITEM_INDEX]
+    product_item["summary"] = name + PRODUCT_SEP + "off-" + help_demo.PRODUCT_BARCODE + SEP + area
 lock = threading.Lock()
 subscribers = []  # (send function, subscription id)
 

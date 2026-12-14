@@ -30,12 +30,15 @@ Sol üstteki liste adına dokunun. Home Assistant’taki tüm yapılacaklar list
 
 ### Ürün penceresi
 
+![Ürün penceresi](product.webp)
+
 - Ürün penceresi bir taramadan sonra ve bir ürüne dokunduğunda açılır. Başlığı ve reyonu burada değiştirirsin.
 - Öneri olarak Open Food Facts'teki ad, markasıyla birlikte de, ve takma adların sunulur. Takma ad, bir ürüne verdiğin başlıktır, örneğin “12 x Süt”. Sonraki taramada en son kullanılan önceden seçilidir; ✕ bir takma adı siler.
 - Uygulama ürün için seçilen reyonu hatırlar.
-- Resmi büyük görmek için ona dokun. Dairesel ok ürün verilerini Open Food Facts'ten yeniden yükler.
+- Resmi büyük görmek için ona dokun. Dairesel ok ürün verilerini Open Food Facts'ten yeniden yükler ve orada bulunan reyonu ayarlar.
 - “Sonrakini tara” ürünü ekler ve kamerayı hemen yeniden açar.
-- “Barkod ata” elle yazılmış bir ürünü sonradan tarayarak bir ürünle bağlar.
+- “Diğer işlemler” altında “Barkod ata” ürünü tarayarak bir ürünle bağlar, “Open Food Facts'te ara” onu adıyla bulur. İkisi de önceden atanmış bir ürünü değiştirebilir.
+- Alttaki not ürün sayfasını açar. Gıda olmayan ürünler kardeş veritabanlarından (Open Beauty Facts, Open Pet Food Facts, Open Products Facts) gelir.
 
 ## Mağazalar: her dükkân için bir sıra
 

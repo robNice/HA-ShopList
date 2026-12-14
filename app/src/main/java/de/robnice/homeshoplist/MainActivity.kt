@@ -524,11 +524,12 @@ fun ShoppingScreen(
     }
 
     val items by viewModel.items.collectAsState()
-    // Items someone else scanned carry the barcode in their name: look those products up here too
-    val listBarcodes = items.mapNotNull { it.barcode }.distinct()
-    LaunchedEffect(listBarcodes, offConsentGiven) {
-        if (offConsentGiven && listBarcodes.isNotEmpty()) {
-            scannedProductRepository.fetchMissing(listBarcodes, context.resources.configuration.locales[0].language)
+    // Items someone else scanned carry barcode and front image in their name: only the picture is
+    // downloaded here, the product API is not asked
+    val listImages = items.mapNotNull { item -> item.barcode?.let { code -> item.productImage?.let { code to it } } }.toMap()
+    LaunchedEffect(listImages, offConsentGiven) {
+        if (offConsentGiven && listImages.isNotEmpty()) {
+            scannedProductRepository.fetchImages(listImages)
         }
     }
 
@@ -536,6 +537,8 @@ fun ShoppingScreen(
     if (authFailed) {
         Box(
             modifier = Modifier
+                // Test tags as resource ids, for the screenshot tools (like the list screen)
+                .semantics { testTagsAsResourceId = true }
                 .fillMaxSize()
                 .padding(24.dp),
             contentAlignment = Alignment.Center
@@ -570,7 +573,8 @@ fun ShoppingScreen(
                     OutlinedButton(
                         onClick = {
                             navController.navigate(Screen.Settings.route)
-                        }
+                        },
+                        modifier = Modifier.testTag("auth_open_settings")
                     ) {
                         Icon(Icons.Default.Settings, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
@@ -1887,7 +1891,7 @@ fun ShoppingScreen(
                 )
             },
             title = { Text(t(R.string.off_consent_title)) },
-            text = { Text(t(R.string.off_consent_text)) },
+            text = { Text(t(R.string.off_consent_text, de.robnice.homeshoplist.model.ProductImageRefs.MIN_APP_VERSION)) },
             confirmButton = {
                 TextButton(onClick = { answer(true) }) {
                     Text(t(R.string.off_consent_accept))
@@ -1914,7 +1918,7 @@ fun ShoppingScreen(
                 )
             },
             title = { Text(t(R.string.off_consent_title)) },
-            text = { Text(t(R.string.off_consent_text)) },
+            text = { Text(t(R.string.off_consent_text, de.robnice.homeshoplist.model.ProductImageRefs.MIN_APP_VERSION)) },
             confirmButton = {
                 TextButton(
                     onClick = {

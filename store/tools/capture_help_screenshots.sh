@@ -11,6 +11,7 @@
 #   store/tools/capture_help_screenshots.sh [language ...]     e.g. ... en de
 #   HELP_ONLY=connection store/tools/capture_help_screenshots.sh   only the "Connection" tab
 #   HELP_ONLY=lists store/tools/capture_help_screenshots.sh        only the "Lists" tab
+#   HELP_ONLY=product store/tools/capture_help_screenshots.sh      only the product dialog
 set -u
 export MSYS_NO_PATHCONV=1
 
@@ -76,10 +77,14 @@ demo_status_bar() {
 
 # Fresh app data: demo connection, three stores, a store per list
 use_help_settings() {
-  local lang=$1 entity=$2 name=$3 url=${4:-http://10.0.2.2:8123}
-  python "$(hostpath "$TOOLS/help_prefs.py")" "$(hostpath "$TMP/settings.preferences_pb")" "$lang" "$entity" "$name" "$url"
+  local lang=$1 entity=$2 name=$3 url=${4:-http://10.0.2.2:8123} consent=${5:-}
+  python "$(hostpath "$TOOLS/help_prefs.py")" "$(hostpath "$TMP/settings.preferences_pb")" "$lang" "$entity" "$name" "$url" $consent
   adb shell am force-stop "$PKG"
   adb shell "run-as $PKG sh -c 'rm -rf databases shared_prefs files'"
+  push_settings
+}
+
+push_settings() {
   adb push "$(hostpath "$TMP/settings.preferences_pb")" /data/local/tmp/settings.preferences_pb > /dev/null
   adb shell "run-as $PKG sh -c 'mkdir -p files/datastore && cp /data/local/tmp/settings.preferences_pb files/datastore/'"
   adb shell rm /data/local/tmp/settings.preferences_pb
@@ -114,14 +119,53 @@ wait_for() {
 # Settings are open: switches to the "Lists" tab and takes its screenshot
 shot_lists_tab() {
   tap tab_lists
-  # Lists and admin check loaded; if the check came back empty, leaving the tab and coming back repeats it
-  for _ in 1 2 3; do
-    wait_for list_delete && break
-    tap tab_markets; sleep 2
-    tap tab_lists
-  done
-  sleep 1                                                    # page animation finished
+  # The top of the tab shows the display settings, which need nothing loaded; page animation finished
+  sleep 2
   shot "$1/settings_lists.png"
+}
+
+# Puts the demo product (help_product.py) into the app's database and only then gives the consent to
+# Open Food Facts, so the app never asks it for the demo barcode. The app has to have run once with the
+# settings of use_help_settings ... noconsent, so its product database exists
+seed_product() {
+  local lang=$1 entity=$2 name=$3 item
+  item="$(python "$(hostpath "$TOOLS/mock_ha.py")" "$lang" item)"
+  adb shell am force-stop "$PKG"
+  rm -rf "$TMP/db" && mkdir -p "$TMP/db"
+  for suffix in "" -wal -shm; do
+    adb exec-out run-as "$PKG" cat "databases/product_history.db$suffix" > "$TMP/db/product_history.db$suffix" 2> /dev/null
+    [ -s "$TMP/db/product_history.db$suffix" ] || rm -f "$TMP/db/product_history.db$suffix"
+  done
+  python "$(hostpath "$TOOLS/help_product.py")" "$(hostpath "$TMP/db/product_history.db")" \
+    "$(hostpath "$TMP/db/images")" "$lang" "$entity" "$item" || return 1
+  adb push "$(hostpath "$TMP/db/product_history.db")" /data/local/tmp/product_history.db > /dev/null
+  adb shell "run-as $PKG sh -c 'rm -f databases/product_history.db-wal databases/product_history.db-shm \
+    && cp /data/local/tmp/product_history.db databases/ && mkdir -p files/product_images'"
+  adb shell rm /data/local/tmp/product_history.db
+  # run-as cannot list /data/local/tmp, so each picture is copied by its name
+  for image in "$TMP"/db/images/*.jpg; do
+    adb push "$(hostpath "$image")" "/data/local/tmp/$(basename "$image")" > /dev/null
+    adb shell "run-as $PKG cp /data/local/tmp/$(basename "$image") files/product_images/"
+    adb shell rm "/data/local/tmp/$(basename "$image")"
+  done
+  python "$(hostpath "$TOOLS/help_prefs.py")" "$(hostpath "$TMP/settings.preferences_pb")" "$lang" "$entity" "$name"
+  push_settings
+}
+
+# The product dialog of the demo product, opened by tapping its item (after seed_product)
+shot_product() {
+  local out=$1 lang=$2 item
+  item="$(python "$(hostpath "$TOOLS/mock_ha.py")" "$lang" item)"
+  start_app
+  # The item may be further down the list
+  for _ in 1 2 3 4; do
+    tap "text=$item" 2> /dev/null && break
+    adb shell input swipe 540 1700 540 1000 400; sleep 1
+  done || true
+  wait_for product_sheet || return 1
+  sleep 3
+  shot "$out/product.png"
+  adb shell input keyevent KEYCODE_BACK; sleep 1
 }
 
 capture() {
@@ -136,7 +180,9 @@ capture() {
 
   adb shell cmd locale set-app-locales "$PKG" --locales "$locale"
   if [ "${HELP_ONLY:-}" = lists ]; then
-    use_help_settings "$lang" "$entity" "$name"
+    use_help_settings "$lang" "$entity" "$name" "" noconsent
+    start_app
+    seed_product "$lang" "$entity" "$name"
     start_app
     tap open_settings; sleep 3
     shot_lists_tab "$out"
@@ -144,8 +190,19 @@ capture() {
     echo "Wrote $out"
     return
   fi
+  if [ "${HELP_ONLY:-}" = product ]; then
+    use_help_settings "$lang" "$entity" "$name" "" noconsent
+    start_app
+    seed_product "$lang" "$entity" "$name"
+    shot_product "$out" "$lang"
+    stop_server
+    echo "Wrote $out"
+    return
+  fi
   if [ "${HELP_ONLY:-}" != connection ]; then
-  use_help_settings "$lang" "$entity" "$name"
+  use_help_settings "$lang" "$entity" "$name" "" noconsent
+  start_app
+  seed_product "$lang" "$entity" "$name"
   start_app
   shot "$out/main.png"
 
@@ -163,12 +220,16 @@ capture() {
   tap tab_data; sleep 2
   shot "$out/settings_data.png"
 
+  # Last of these, as it scrolls the list down to the item of the product
+  shot_product "$out" "$lang"
+
   fi
 
-  # Connection last, with a typical address instead of the emulator's host address
+  # Connection last, with a typical address instead of the emulator's host address. The app cannot reach
+  # it and shows its message about the failed sign-in, with its own button to the settings
   use_help_settings "$lang" "$entity" "$name" "http://homeassistant.local:8123"
   start_app
-  tap open_settings; sleep 3
+  tap open_settings 2> /dev/null || tap auth_open_settings; sleep 3
   tap tab_connection; sleep 2
   shot "$out/settings_connection.png"
 

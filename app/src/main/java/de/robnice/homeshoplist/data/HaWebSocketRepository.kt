@@ -64,7 +64,8 @@ private fun parseTodoItemsFromServiceResponsePayload(
             complete = item.optString("status") == "completed",
             description = itemDescription,
             area = managedItemName.area,
-            barcode = managedItemName.barcode
+            barcode = managedItemName.barcode,
+            productImage = managedItemName.productImage
         )
     }
 
@@ -452,7 +453,8 @@ class HaWebSocketRepository(
                 complete = item.getString("status") == "completed",
                 description = itemDescription,
                 area = managedItemName.area,
-                barcode = managedItemName.barcode
+                barcode = managedItemName.barcode,
+                productImage = managedItemName.productImage
             )
         }
 
@@ -636,7 +638,8 @@ class HaWebSocketRepository(
                 complete = item.optString("status") == "completed",
                 description = itemDescription,
                 area = managedItemName.area,
-                barcode = managedItemName.barcode
+                barcode = managedItemName.barcode,
+                productImage = managedItemName.productImage
             )
         }
 
@@ -1706,8 +1709,8 @@ class HaWebSocketRepository(
 
     /** Name without NUL bytes and without a trailing (possibly empty) " | <area>" suffix. */
     private fun looseItemName(name: String): String {
-        // The product segment ("~ off-<barcode>") is not part of the name either
-        var result = name.replace(Regex("""\u0000*\s*~\s*off-\d+"""), "").replace("\u0000", "").trim()
+        // The product segment ("~ off-<barcode>", maybe with its image) is not part of the name either
+        var result = name.replace(Regex("""\u0000*\s*~\s*off-\d+(?: [^\u0000|]*\.jpg)?"""), "").replace("\u0000", "").trim()
         val separatorIndex = result.lastIndexOf('|')
         if (separatorIndex > 0) {
             val suffix = result.substring(separatorIndex + 1)

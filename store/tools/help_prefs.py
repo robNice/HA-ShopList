@@ -1,7 +1,9 @@
 """Writes the phone app's settings DataStore (settings.preferences_pb) for the help screenshots:
 demo connection, three stores and a store per list.
 
-Usage: python help_prefs.py <out file> <language> <entity id> <list name> [<ha url>]
+Usage: python help_prefs.py <out file> <language> <entity id> <list name> [<ha url> [noconsent]]
+  noconsent: without the consent to Open Food Facts, so the app asks it nothing (before the demo
+             product is in its database)
 """
 import json
 import os
@@ -38,6 +40,7 @@ def preference_map(prefs: dict) -> bytes:
 
 out, language, entity, list_name = sys.argv[1:5]
 url = sys.argv[5] if len(sys.argv) > 5 else "http://10.0.2.2:8123"
+consent = not (len(sys.argv) > 6 and sys.argv[6] == "noconsent")
 
 _, store_names = help_demo.DEMO.get(language, help_demo.DEMO["en"])
 store_ids = ["store_supermarket", "store_discount", "store_market"]
@@ -56,6 +59,10 @@ with open(out, "wb") as f:
         "todo_list_name": list_name,
         "list_display_mode": "categorized",
         "notifications_enabled": False,
+        # Barcode scan with Open Food Facts on, so the product dialog shows its actions
+        "off_consent_given": consent,
+        "off_consent_asked": True,
+        "show_product_images": True,
         "markets": json.dumps(markets, ensure_ascii=False),
         "active_market_id": store_ids[0],
         "list_market_links": json.dumps(links),

@@ -30,12 +30,15 @@ Artikel fügst du auch mit der Kamera hinzu. Die Funktion ist anfangs aus; du sc
 
 ### Der Produkt-Dialog
 
+![Produkt-Dialog](product.webp)
+
 - Der Produkt-Dialog öffnet sich nach einem Scan und wenn du einen Artikel antippst. Hier änderst du Titel und Bereich.
 - Als Vorschläge stehen der Name von Open Food Facts, auch mit Marke, und deine Aliase bereit. Ein Alias ist ein Titel, den du einem Produkt gegeben hast, zum Beispiel „12 x Milch“. Beim nächsten Scan ist der zuletzt benutzte vorausgewählt; ✕ löscht einen Alias.
 - Den gewählten Bereich merkt sich die App für das Produkt.
-- Ein Tipp auf das Bild zeigt es groß. Der Kreispfeil lädt die Produktdaten neu von Open Food Facts.
+- Ein Tipp auf das Bild zeigt es groß. Der Kreispfeil lädt die Produktdaten neu von Open Food Facts und setzt den Bereich, der dort gefunden wird.
 - „Weiter scannen“ fügt den Artikel hinzu und öffnet gleich wieder die Kamera.
-- „Barcode zuordnen“ verknüpft einen getippten Artikel nachträglich per Scan mit einem Produkt.
+- Unter „Weitere Aktionen“ verknüpft „Barcode zuordnen“ den Artikel per Scan mit einem Produkt, „Bei Open Food Facts suchen“ findet es über seinen Namen. Beides ersetzt auch ein schon zugeordnetes Produkt.
+- Der Hinweis unten öffnet die Produktseite. Produkte, die keine Lebensmittel sind, kommen aus den Schwester-Datenbanken (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Märkte: eine Reihenfolge pro Laden
 
