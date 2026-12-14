@@ -8,12 +8,15 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import httplib2
 from google.oauth2 import service_account
+from google_auth_httplib2 import AuthorizedHttp
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
+HTTP_TIMEOUT_SECONDS = 600
 LISTING_FIELDS = {"title": "title", "short_description": "shortDescription", "full_description": "fullDescription"}
 SINGLE_IMAGES = {"icon": "icon_512.png", "featureGraphic": "feature_graphic.png"}
 SCREENSHOTS = {"phoneScreenshots": re.compile(r"phone_(\d+)\.png$"), "wearScreenshots": re.compile(r"wear_(\d+)\.png$")}
@@ -24,7 +27,10 @@ class PlayPublisher:
         info = json.loads(credentials_json)
         credentials = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
         self.package = package_name
-        self.edits = build("androidpublisher", "v3", credentials=credentials, cache_discovery=False).edits()
+        # Play checks an uploaded bundle before it answers; with the native scanner libraries that takes
+        # longer than the 60 s the client waits by default
+        http = AuthorizedHttp(credentials, http=httplib2.Http(timeout=HTTP_TIMEOUT_SECONDS))
+        self.edits = build("androidpublisher", "v3", http=http, cache_discovery=False).edits()
         self.edit_id = self.edits.insert(packageName=package_name, body={}).execute()["id"]
 
     def abort(self):
