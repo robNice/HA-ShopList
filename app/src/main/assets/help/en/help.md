@@ -30,12 +30,15 @@ Add items with the camera. The function is off at first; switch it on in the “
 
 ### The product dialog
 
+![The product dialog](product.webp)
+
 - The product dialog opens after a scan and when you tap an item. Change title and section here.
 - Suggestions offer the name from Open Food Facts, also with the brand, and your aliases. An alias is a title you gave a product, for example “12 x Milk”. At the next scan the one used last is preselected; ✕ deletes an alias.
 - The app remembers the chosen section for the product.
-- Tap the picture to see it large. The circular arrow loads the product data again from Open Food Facts.
+- Tap the picture to see it large. The circular arrow loads the product data again from Open Food Facts and sets the section found there.
 - “Scan next” adds the item and opens the camera again right away.
-- “Assign barcode” links an item you typed to a product afterwards, by scanning.
+- Under “More actions”, “Assign barcode” links the item to a product by scanning, “Search at Open Food Facts” finds it by its name. Both also replace a product assigned before.
+- The note at the bottom opens the product page. Products that are not food come from the sister databases (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Stores: one order per shop
 

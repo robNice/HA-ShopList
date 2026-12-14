@@ -340,7 +340,7 @@
     <string name="scan_camera_denied">El escaneo de códigos de barras necesita acceso a la cámara.</string>
     <string name="scan_open_app_settings">Abrir ajustes de la app</string>
     <string name="off_consent_title">¿Buscar productos en línea?</string>
-    <string name="off_consent_text">Para encontrar el nombre y la imagen de un producto, la app envía el código de barras escaneado o tus palabras de búsqueda a Open Food Facts, una base de datos abierta de alimentos sin ánimo de lucro con sede en Francia. También se transmite tu dirección IP. No se envía nada de tu Home Assistant.\n\nPuedes retirar tu consentimiento en los ajustes en cualquier momento.</string>
+    <string name="off_consent_text">Para encontrar el nombre y la imagen de un producto, la app envía el código de barras escaneado o tus palabras de búsqueda a Open Food Facts, una base de datos abierta de alimentos sin ánimo de lucro con sede en Francia. También se transmite tu dirección IP. No se envía nada de tu Home Assistant.\n\nSi compartes tu lista con otras personas, todas deberían usar la app del móvil a partir de la versión %1$s. Las versiones anteriores quitan el código de barras y la imagen del producto de un artículo en cuanto alguien lo modifica con ellas; en los demás dispositivos el producto se queda entonces sin imagen.\n\nPuedes retirar tu consentimiento en los ajustes en cualquier momento.</string>
     <string name="off_consent_accept">Aceptar</string>
     <string name="off_consent_decline">Ahora no</string>
     <string name="scan_looking_up">Buscando producto…</string>

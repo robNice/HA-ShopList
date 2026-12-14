@@ -30,12 +30,15 @@ También puedes añadir artículos con la cámara. La función está desactivada
 
 ### El diálogo del producto
 
+![Diálogo del producto](product.webp)
+
 - El diálogo del producto se abre tras un escaneo y al tocar un artículo. Aquí cambias el título y la sección.
 - Como sugerencias aparecen el nombre de Open Food Facts, también con la marca, y tus alias. Un alias es un título que diste a un producto, por ejemplo «12 x Leche». En el siguiente escaneo se preselecciona el último usado; ✕ borra un alias.
 - La app recuerda la sección elegida para el producto.
-- Toca la imagen para verla en grande. La flecha circular vuelve a cargar los datos del producto desde Open Food Facts.
+- Toca la imagen para verla en grande. La flecha circular vuelve a cargar los datos del producto desde Open Food Facts y pone la sección que encuentra allí.
 - «Escanear otro» añade el artículo y abre de nuevo la cámara.
-- «Asignar código de barras» vincula después, escaneando, un artículo escrito a mano con un producto.
+- En «Más acciones», «Asignar código de barras» vincula el artículo con un producto escaneando, «Buscar en Open Food Facts» lo encuentra por su nombre. Ambos sustituyen también un producto ya asignado.
+- La nota de abajo abre la página del producto. Los productos que no son alimentos vienen de las bases de datos hermanas (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Tiendas: un orden por comercio
 

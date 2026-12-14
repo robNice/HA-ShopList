@@ -30,12 +30,15 @@ Artykuły możesz dodawać także aparatem. Funkcja jest na początku wyłączon
 
 ### Okno produktu
 
+![Okno produktu](product.webp)
+
 - Okno produktu otwiera się po skanowaniu i po dotknięciu artykułu. Tutaj zmieniasz tytuł i dział.
 - Jako podpowiedzi masz nazwę z Open Food Facts, także z marką, oraz swoje aliasy. Alias to tytuł, który nadałeś produktowi, np. „12 x Mleko”. Przy następnym skanowaniu wybrany jest ostatnio użyty; ✕ usuwa alias.
 - Aplikacja zapamiętuje wybrany dział dla produktu.
-- Dotknij zdjęcia, aby zobaczyć je w dużym rozmiarze. Okrągła strzałka ponownie wczytuje dane produktu z Open Food Facts.
+- Dotknij zdjęcia, aby zobaczyć je w dużym rozmiarze. Okrągła strzałka ponownie wczytuje dane produktu z Open Food Facts i ustawia znaleziony tam dział.
 - „Skanuj dalej” dodaje artykuł i od razu znów otwiera aparat.
-- „Przypisz kod kreskowy” łączy później, przez skanowanie, wpisany ręcznie artykuł z produktem.
+- W „Więcej działań” opcja „Przypisz kod kreskowy” łączy artykuł z produktem przez skanowanie, a „Szukaj w Open Food Facts” znajduje go po nazwie. Obie zastępują też już przypisany produkt.
+- Informacja na dole otwiera stronę produktu. Produkty, które nie są żywnością, pochodzą z siostrzanych baz danych (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Sklepy: jedna kolejność na sklep
 

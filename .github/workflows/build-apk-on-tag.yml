@@ -10,15 +10,17 @@ permissions:
 
 env:
   PACKAGE_NAME: de.robnice.homeshoplist
-  # Tag suffix = Play track: v1.2.3-gt -> closed testing, v1.2.3-p -> production
+  # Tag suffix = Play track: v1.2.3-gt -> closed testing, v1.2.3-ot -> open testing, v1.2.3-p -> production
   # No suffix (v1.2.3) -> build APK/AAB and GitHub release only, no Play upload
   PLAY_TRACKS: |
     gt=alpha
+    ot=beta
     p=production
   # The watch app goes to the Wear OS track of the same suffix. Closed testing tracks for Wear OS are created by hand
   # in the Play Console; the name after "wear:" has to match the one there.
   WEAR_TRACKS: |
     gt=wear:alpha
+    ot=wear:beta
     p=wear:production
   # 1.17.3 is the first version with a foreground service. It is only uploaded as a draft, so it can be sent for
   # review together with the declaration in the Play Console. All other versions are rolled out right away.
@@ -122,6 +124,11 @@ jobs:
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
+          # The store listing is the same for all tracks: only production sends it
+          listing_arg=()
+          if [ "${{ steps.tag.outputs.track }}" = "production" ]; then
+            listing_arg=(--sync-listing)
+          fi
           wear_arg=()
           if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
             wear_arg=(--wear-version-code "${{ steps.tag.outputs.wear_version_code }}")
@@ -216,6 +223,11 @@ jobs:
           if [ "${{ steps.play.outputs.bundle_exists }}" != "true" ]; then
             aab_arg=(--aab "homeShopList-playstore-${{ github.ref_name }}.aab")
           fi
+          # The store listing is the same for all tracks: only production sends it
+          listing_arg=()
+          if [ "${{ steps.tag.outputs.track }}" = "production" ]; then
+            listing_arg=(--sync-listing)
+          fi
           wear_arg=()
           if [ "${{ steps.tag.outputs.wear_release }}" = "true" ]; then
             wear_arg=(--wear-version-code "${{ steps.tag.outputs.wear_version_code }}"
@@ -231,4 +243,4 @@ jobs:
             --track "${{ steps.tag.outputs.track }}" \
             --status "$PLAY_RELEASE_STATUS" \
             --store-dir "$STORE_DIR" \
-            "${aab_arg[@]}" "${wear_arg[@]}"
+            "${aab_arg[@]}" "${wear_arg[@]}" "${listing_arg[@]}"

@@ -57,3 +57,34 @@ def store_orders():
 def lists(language: str, main_entity: str, main_name: str):
     (drugstore, farmers_market), _ = DEMO.get(language, DEMO["en"])
     return [(main_entity, main_name), (DRUGSTORE_ENTITY, drugstore), (MARKET_ENTITY, farmers_market)]
+
+
+# Demo product for the product dialog: made up, so the screenshots never ask Open Food Facts.
+# The barcode is from the range for in-store use (prefix 2), which no real product has.
+PRODUCT_BARCODE = "2000000000015"
+PRODUCT_BRAND = "Sunny Farm"
+PRODUCT_QUANTITY = "1 l"
+PRODUCT_CATEGORIES = "en:dairies,en:milks"
+# The item of the phone demo list that is linked to the product (index in mock_ha.PHONE_LISTS, "Milk")
+PRODUCT_ITEM_INDEX = 5
+# language: product name at Open Food Facts
+PRODUCT_NAMES = {
+    "en": "Fresh whole milk 3.5 %",
+    "de": "Frische Vollmilch 3,5 %",
+    "es": "Leche entera fresca 3,5 %",
+    "fr": "Lait entier frais 3,5 %",
+    "it": "Latte intero fresco 3,5 %",
+    "ja": "成分無調整牛乳 3.5 %",
+    "ko": "신선한 전지 우유 3.5 %",
+    "nl": "Verse volle melk 3,5 %",
+    "pl": "Świeże mleko pełne 3,5 %",
+    "pt": "Leite integral fresco 3,5 %",
+    "ru": "Свежее цельное молоко 3,5 %",
+    "tr": "Taze tam yağlı süt %3,5",
+    "uk": "Свіже незбиране молоко 3,5 %",
+}
+
+
+def product_aliases(item_name: str):
+    """Titles the user has given the product: the item's own and one with a count."""
+    return [item_name, "12 x " + item_name]

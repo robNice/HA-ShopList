@@ -30,12 +30,15 @@ Je kunt artikelen ook met de camera toevoegen. De functie staat eerst uit; zet h
 
 ### Het productvenster
 
+![Productvenster](product.webp)
+
 - Het productvenster opent na een scan en als je op een artikel tikt. Hier wijzig je titel en afdeling.
 - Als suggesties staan de naam van Open Food Facts, ook met merk, en je aliassen klaar. Een alias is een titel die je een product hebt gegeven, bijvoorbeeld ‘12 x Melk’. Bij de volgende scan is de laatst gebruikte voorgeselecteerd; ✕ verwijdert een alias.
 - De app onthoudt de gekozen afdeling voor het product.
-- Tik op de afbeelding om hem groot te zien. De ronde pijl laadt de productgegevens opnieuw van Open Food Facts.
+- Tik op de afbeelding om hem groot te zien. De ronde pijl laadt de productgegevens opnieuw van Open Food Facts en zet de afdeling die daar gevonden wordt.
 - ‘Volgende scannen’ voegt het artikel toe en opent meteen weer de camera.
-- ‘Barcode koppelen’ koppelt een getypt artikel achteraf met een scan aan een product.
+- Onder ‘Meer acties’ koppelt ‘Barcode koppelen’ het artikel met een scan aan een product, ‘Zoeken bij Open Food Facts’ vindt het via zijn naam. Beide vervangen ook een al gekoppeld product.
+- De vermelding onderaan opent de productpagina. Producten die geen levensmiddelen zijn, komen uit de zusterdatabanken (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Winkels: één volgorde per winkel
 

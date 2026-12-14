@@ -30,12 +30,15 @@ Tu peux aussi ajouter des articles avec l’appareil photo. La fonction est dés
 
 ### La boîte de dialogue du produit
 
+![Boîte de dialogue du produit](product.webp)
+
 - La boîte de dialogue du produit s’ouvre après un scan et quand tu appuies sur un article. Tu y modifies le titre et le rayon.
 - Les suggestions proposent le nom d’Open Food Facts, aussi avec la marque, et tes alias. Un alias est un titre que tu as donné à un produit, par exemple « 12 x Lait ». Au scan suivant, le dernier utilisé est présélectionné ; ✕ supprime un alias.
 - L’app retient le rayon choisi pour le produit.
-- Appuie sur l’image pour l’afficher en grand. La flèche circulaire recharge les données du produit depuis Open Food Facts.
+- Appuie sur l’image pour l’afficher en grand. La flèche circulaire recharge les données du produit depuis Open Food Facts et choisit le rayon trouvé là-bas.
 - « Scanner le suivant » ajoute l’article et rouvre aussitôt l’appareil photo.
-- « Associer un code-barres » relie après coup, par un scan, un article saisi à la main à un produit.
+- Sous « Autres actions », « Associer un code-barres » relie l’article à un produit par un scan, « Rechercher sur Open Food Facts » le trouve par son nom. Les deux remplacent aussi un produit déjà associé.
+- La mention en bas ouvre la page du produit. Les produits qui ne sont pas alimentaires viennent des bases sœurs (Open Beauty Facts, Open Pet Food Facts, Open Products Facts).
 
 ## Magasins : un ordre par boutique
 

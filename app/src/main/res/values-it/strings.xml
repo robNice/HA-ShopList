@@ -340,7 +340,7 @@
     <string name="scan_camera_denied">La scansione dei codici a barre richiede l’accesso alla fotocamera.</string>
     <string name="scan_open_app_settings">Apri impostazioni dell’app</string>
     <string name="off_consent_title">Cercare i prodotti online?</string>
-    <string name="off_consent_text">Per trovare nome e immagine di un prodotto, l’app invia il codice a barre scansionato o le tue parole di ricerca a Open Food Facts, un database alimentare aperto senza scopo di lucro con sede in Francia. Viene trasmesso anche il tuo indirizzo IP. Nulla del tuo Home Assistant viene inviato.\n\nPuoi revocare il consenso nelle impostazioni in qualsiasi momento.</string>
+    <string name="off_consent_text">Per trovare nome e immagine di un prodotto, l’app invia il codice a barre scansionato o le tue parole di ricerca a Open Food Facts, un database alimentare aperto senza scopo di lucro con sede in Francia. Viene trasmesso anche il tuo indirizzo IP. Nulla del tuo Home Assistant viene inviato.\n\nSe condividi la lista con altre persone, tutti dovrebbero usare l’app per telefono dalla versione %1$s in poi. Le versioni precedenti rimuovono codice a barre e immagine del prodotto da un articolo non appena qualcuno lo modifica con esse; sugli altri dispositivi il prodotto resta allora senza immagine.\n\nPuoi revocare il consenso nelle impostazioni in qualsiasi momento.</string>
     <string name="off_consent_accept">Accetta</string>
     <string name="off_consent_decline">Non ora</string>
     <string name="scan_looking_up">Ricerca del prodotto…</string>

@@ -30,6 +30,30 @@ class ScannedProductRepositoryTest {
         )
 
     @Test
+    fun imageOfAnItemOfSomeoneElseIsOnlyDownloaded() = runTest {
+        val requests = mutableListOf<String>()
+        val client = OpenFoodFactsClient(
+            limiter = testLimiter(10),
+            client = fakeOffClient { requests += it.url.toString(); 500 to "" },
+            imageClient = fakeOffClient { requests += it.url.toString(); 200 to "jpeg" }
+        )
+        val repository = ScannedProductRepository(dao = dao, imageDir = imageDir, offClient = client)
+
+        repository.fetchImages(mapOf("4003086360002" to "front_de.4.200.jpg"), spacingMillis = 0L)
+        repository.fetchImages(mapOf("4003086360002" to "front_de.4.200.jpg"), spacingMillis = 0L)
+
+        assertEquals(
+            listOf("https://images.openfoodfacts.org/images/products/400/308/636/0002/front_de.4.200.jpg"),
+            requests
+        )
+        val stored = dao.getProduct("4003086360002")!!
+        assertTrue(java.io.File(stored.imagePath!!).exists())
+        // No product data: it is only asked for when the user wants it
+        assertEquals(0L, stored.fetchedAt)
+        assertNull(stored.offName)
+    }
+
+    @Test
     fun aliasIsStoredAsTypedAndCreatesUnknownProduct() = runTest {
         repository.rememberAlias("4006040000001", "  12 x   Milch ", now = 10L)
 

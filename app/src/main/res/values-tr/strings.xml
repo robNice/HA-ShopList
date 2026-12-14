@@ -340,7 +340,7 @@
     <string name="scan_camera_denied">Barkod taraması için uygulamanın kameraya erişmesi gerekiyor.</string>
     <string name="scan_open_app_settings">Uygulama ayarlarını aç</string>
     <string name="off_consent_title">Ürünler çevrimiçi aransın mı?</string>
-    <string name="off_consent_text">Bir ürünün adını ve resmini bulmak için uygulama, taranan barkodu veya arama kelimelerini Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. IP adresin de iletilir. Home Assistant\'ından hiçbir şey gönderilmez.\n\nOnayını ayarlardan istediğin zaman geri alabilirsin.</string>
+    <string name="off_consent_text">Bir ürünün adını ve resmini bulmak için uygulama, taranan barkodu veya arama kelimelerini Fransa merkezli, kâr amacı gütmeyen açık gıda veritabanı Open Food Facts\'e gönderir. IP adresin de iletilir. Home Assistant\'ından hiçbir şey gönderilmez.\n\nListeni başkalarıyla paylaşıyorsan herkes telefon uygulamasının %1$s veya daha yeni sürümünü kullanmalı. Eski sürümler, biri onlarla bir ürünü değiştirdiğinde barkodu ve ürün resmini kaldırır; diğer cihazlarda ürünün resmi o zaman görünmez.\n\nOnayını ayarlardan istediğin zaman geri alabilirsin.</string>
     <string name="off_consent_accept">Kabul et</string>
     <string name="off_consent_decline">Şimdi değil</string>
     <string name="scan_looking_up">Ürün aranıyor…</string>

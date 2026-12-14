@@ -175,7 +175,8 @@ internal fun SettingsChoiceButton(
     text: String,
     icon: ImageVector,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val padding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
     val label: @Composable () -> Unit = {
@@ -184,9 +185,9 @@ internal fun SettingsChoiceButton(
         Text(text)
     }
     if (selected) {
-        Button(onClick = onClick, contentPadding = padding) { label() }
+        Button(onClick = onClick, contentPadding = padding, modifier = modifier) { label() }
     } else {
-        OutlinedButton(onClick = onClick, contentPadding = padding) { label() }
+        OutlinedButton(onClick = onClick, contentPadding = padding, modifier = modifier) { label() }
     }
 }
 

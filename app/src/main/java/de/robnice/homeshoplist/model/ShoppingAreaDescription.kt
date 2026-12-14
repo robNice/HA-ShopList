@@ -14,10 +14,12 @@ private const val AREA_NAME_SEPARATOR = "\u0000 | "
  * Barcode of a scanned product, between the name and the area suffix:
  * "Name\u0000 ~ off-<barcode>\u0000 | <area>". Before the area, so that older app versions and
  * the watch (name up to the first NUL, area after the last area separator) still read both.
+ * After the barcode the product's front image may follow ("~ off-<barcode> front_de.4.200.jpg",
+ * see [ProductImageRefs]): other devices then only download the picture.
  */
 private const val PRODUCT_NAME_SEPARATOR = "\u0000 ~ "
 private const val PRODUCT_PREFIX = "off-"
-private val PRODUCT_CODE = Regex("""~\s*off-(\d{8,14})""")
+private val PRODUCT_CODE = Regex("""~\s*off-(\d{8,14})(?: (${ProductImageRefs.PATTERN.pattern}))?""")
 
 private val metaAdapter = Moshi.Builder()
     .addLast(KotlinJsonAdapterFactory())
@@ -36,7 +38,9 @@ data class ShoppingListMeta(
 data class ManagedItemName(
     val visibleName: String,
     val area: ShoppingArea?,
-    val barcode: String? = null
+    val barcode: String? = null,
+    /** Front image of the product, see [ProductImageRefs]. */
+    val productImage: String? = null
 )
 
 fun parseMetaItemName(name: String?): ShoppingListMeta? {
@@ -101,12 +105,16 @@ fun parseManagedItemName(name: String?): ManagedItemName {
     }
 
     // Only after the first NUL, so a "~ off-…" typed by the user is never taken for a barcode
-    val barcode = PRODUCT_CODE.find(name.substring(name.indexOf('\u0000')))?.groupValues?.get(1)
+    val product = PRODUCT_CODE.find(name.substring(name.indexOf('\u0000')))
+    val barcode = product?.groupValues?.get(1)
+    val productImage = product?.groupValues?.get(2)?.takeIf { ProductImageRefs.isValid(it) }
+    if (barcode != null) ProductImageRefs.remember(barcode, productImage)
 
     return ManagedItemName(
         visibleName = sanitizeVisibleItemName(name),
         area = area,
-        barcode = barcode
+        barcode = barcode,
+        productImage = productImage
     )
 }
 
@@ -116,10 +124,17 @@ fun sanitizeVisibleItemName(name: String): String {
     return beforeNul.ifEmpty { name.replace("\u0000", "").trim() }
 }
 
-fun encodeManagedItemName(name: String, area: ShoppingArea?, barcode: String? = null): String {
+/** [productImage]: the front image of the product; by default the one known for [barcode] on this device. */
+fun encodeManagedItemName(
+    name: String,
+    area: ShoppingArea?,
+    barcode: String? = null,
+    productImage: String? = ProductImageRefs[barcode]
+): String {
     val cleanName = sanitizeVisibleItemName(name)
+    val image = productImage?.takeIf { ProductImageRefs.isValid(it) }?.let { " $it" }.orEmpty()
     val product = barcode?.takeIf { code -> code.length in 8..14 && code.all { it.isDigit() } }
-        ?.let { PRODUCT_NAME_SEPARATOR + PRODUCT_PREFIX + it }
+        ?.let { PRODUCT_NAME_SEPARATOR + PRODUCT_PREFIX + it + image }
         .orEmpty()
     area ?: return cleanName + product
     return cleanName + product + AREA_NAME_SEPARATOR + area.key
