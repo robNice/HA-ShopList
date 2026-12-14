@@ -8,16 +8,34 @@ ShopList toont een boodschappenlijst uit Home Assistant, of een offline lijst di
 
 ![Hoofdscherm](main.webp)
 
-- Typ nieuwe items in het veld “Nieuw item”. Suggesties komen uit je productgeschiedenis. Het “?” naast het veld kiest de afdeling, “+” voegt het item toe.
-- Tik op het vakje om een item af te vinken. Tik op de naam om het te bewerken, ook de afdeling.
+- Typ nieuwe artikelen in het veld ‘Nieuw item’. Suggesties komen uit je productgeschiedenis. Het symbool naast het veld kiest de afdeling van de winkel (een leeg label betekent ‘Geen categorie’), ‘+’ voegt het artikel toe. Het scannersymbool in het veld scant een barcode.
+- Tik op het vakje om een artikel af te vinken. Tik op de naam of de productafbeelding om het productvenster te openen: titel, afdeling en bij gescande producten afbeelding en aliassen.
 - Houd een item ingedrukt en sleep het om de lijst te sorteren. Afgevinkte items komen onderaan en verdwijnen met “Voltooide items wissen”.
-- Of nieuwe items bovenaan of onderaan komen, of de categorie-iconen en het “?” verschijnen en of “Voltooide items wissen” wordt getoond, stel je in op het tabblad “Lijsten”.
+- Of nieuwe artikelen bovenaan of onderaan komen, of categoriepictogrammen en productafbeeldingen verschijnen en of ‘Voltooide wissen’ wordt getoond, stel je in op het tabblad ‘Lijsten’ in.
 
 ### Van lijst wisselen
 
 ![Lijstmenu](list_menu.webp)
 
 Tik linksboven op de lijstnaam. Alle takenlijsten uit Home Assistant worden aangeboden; de huidige is aangevinkt.
+
+## Producten scannen
+
+Je kunt artikelen ook met de camera toevoegen. De functie staat eerst uit; zet hem aan op het tabblad ‘Lijsten’ onder ‘Barcodescan’.
+
+- Het scannersymbool in het veld ‘Nieuw item’ opent de camera. Houd de barcode in het kader; hij wordt vanzelf herkend.
+- De app vraagt Open Food Facts, een open voedingsdatabase, om naam, afbeelding en categorie. Daarvoor is je toestemming nodig: je geeft die bij de eerste start of op het tabblad ‘Lijsten’ en kunt hem daar altijd weer intrekken. Eenmaal gevonden producten blijven op het apparaat en worden niet opnieuw opgevraagd.
+- Staat het product al open op de lijst, dan meldt de app dat en voegt geen tweede artikel toe.
+- De app slaat de barcode op in het item in Home Assistant. Zo tonen ook andere apparaten met ShopList het product met afbeelding.
+
+### Het productvenster
+
+- Het productvenster opent na een scan en als je op een artikel tikt. Hier wijzig je titel en afdeling.
+- Als suggesties staan de naam van Open Food Facts, ook met merk, en je aliassen klaar. Een alias is een titel die je een product hebt gegeven, bijvoorbeeld ‘12 x Melk’. Bij de volgende scan is de laatst gebruikte voorgeselecteerd; ✕ verwijdert een alias.
+- De app onthoudt de gekozen afdeling voor het product.
+- Tik op de afbeelding om hem groot te zien. De ronde pijl laadt de productgegevens opnieuw van Open Food Facts.
+- ‘Volgende scannen’ voegt het artikel toe en opent meteen weer de camera.
+- ‘Barcode koppelen’ koppelt een getypt artikel achteraf met een scan aan een product.
 
 ## Winkels: één volgorde per winkel
 
@@ -49,11 +67,12 @@ De instellingen hebben vijf tabbladen. Je wisselt door op een pictogram te tikke
 ![Tabblad Lijsten](settings_lists.webp)
 
 - Lijstweergave: “Eenvoudig” toont één platte lijst, “Gecategoriseerd” groepeert de items per afdeling in de volgorde van de actieve winkel.
-- “Categorie-icoon naast het item tonen”: uitgeschakeld verdwijnen de iconen naast de items. Bij “Eenvoudig” verdwijnt dan ook het “?” naast het invoerveld en krijgen nieuwe items geen afdeling.
+- ‘Categoriepictogram naast het product tonen’: uitgeschakeld verdwijnen de pictogrammen naast de artikelen. Bij ‘Eenvoudig’ verdwijnt dan ook het categoriesymbool naast het invoerveld en krijgen nieuwe artikelen geen afdeling.
 - “Nieuwe items”: “Bovenaan” of “Onderaan”. “Bovenaan” zet nieuwe items ook in Home Assistant vooraan als de lijst herschikken ondersteunt, ook items die offline zijn toegevoegd. Bij “Gecategoriseerd” staan ze eerst of laatst in hun afdeling.
 - De schakelaar voor “Voltooide items wissen” toont of verbergt die knop in de app en in de widgets. Ook deze instellingen neem je over met “Opslaan”.
 - Jouw lijsten: alle takenlijsten uit Home Assistant, elk met zijn winkel.
 - Lijsten aanmaken en verwijderen kan alleen met het token van een beheerder. Alleen lijsten van de integratie “Lokale takenlijst” kunnen worden verwijderd – bij andere integraties zou Home Assistant de hele integratie verwijderen.
+- ‘Barcodescan’: ‘Scanknop tonen’ toont de scanner in het invoerveld. ‘Producten opzoeken bij Open Food Facts’ geeft of trekt je toestemming in. ‘Productafbeeldingen in de lijst tonen’ toont de afbeeldingen van gescande producten naast de artikelen.
 
 ### Winkels
 
@@ -71,8 +90,8 @@ De instellingen hebben vijf tabbladen. Je wisselt door op een pictogram te tikke
 ![Tabblad Gegevens](settings_data.webp)
 
 - Meldingen: de app reageert ook op de achtergrond op wijzigingen uit Home Assistant.
-- Productgeschiedenis: de basis voor suggesties; hier kun je hem wissen.
-- Back-up maken en herstellen: een versleuteld bestand met verbinding, winkels en productgeschiedenis.
+- Productgeschiedenis: de basis voor suggesties, plus de gescande producten met hun afbeeldingen. De knop toont hoeveel ruimte dat inneemt en wist alles in één keer.
+- Back-up maken en herstellen: een versleuteld bestand met verbinding, winkels, productgeschiedenis en gescande producten. Productafbeeldingen gaan op verzoek mee; het selectievakje toont hun grootte.
 
 ## Widgets op het startscherm
 

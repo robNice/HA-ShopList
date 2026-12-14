@@ -8,16 +8,34 @@ ShopList zeigt eine Einkaufsliste aus Home Assistant – oder eine Offline-Liste
 
 ![Hauptbildschirm](main.webp)
 
-- Neue Artikel gibst du im Feld „Neuer Eintrag“ ein. Vorschläge kommen aus deiner Produkthistorie. Das „?“ neben dem Feld wählt den Bereich im Laden, „+“ fügt den Artikel hinzu.
-- Ein Tipp auf das Kästchen hakt einen Artikel ab. Ein Tipp auf den Namen bearbeitet ihn, auch seinen Bereich.
+- Neue Artikel gibst du im Feld „Neuer Eintrag“ ein. Vorschläge kommen aus deiner Produkthistorie. Das Symbol neben dem Feld wählt den Bereich im Laden (ein leeres Etikett heißt „Keine Kategorie“), „+“ fügt den Artikel hinzu. Das Scanner-Symbol im Feld scannt einen Barcode.
+- Ein Tipp auf das Kästchen hakt einen Artikel ab. Ein Tipp auf den Namen oder das Produktbild öffnet den Produkt-Dialog: Titel, Bereich und bei gescannten Produkten Bild und Aliase.
 - Lange drücken und ziehen sortiert die Liste. Erledigte Artikel sammeln sich unten und werden mit „Erledigte löschen“ entfernt.
-- Ob neue Artikel oben oder unten landen, ob die Kategorie-Icons und das „?“ erscheinen und ob „Erledigte löschen“ angezeigt wird, stellst du im Reiter „Listen“ ein.
+- Ob neue Artikel oben oder unten landen, ob Kategorie-Icons und Produktbilder erscheinen und ob „Erledigte löschen“ angezeigt wird, stellst du im Reiter „Listen“ ein.
 
 ### Liste wechseln
 
 ![Listen-Menü](list_menu.webp)
 
 Tippe oben links auf den Listennamen. Angeboten werden alle To-do-Listen aus Home Assistant, die aktuelle ist mit Haken markiert.
+
+## Produkte scannen
+
+Artikel fügst du auch mit der Kamera hinzu. Die Funktion ist anfangs aus; du schaltest sie im Reiter „Listen“ unter „Barcode-Scan“ ein.
+
+- Das Scanner-Symbol im Feld „Neuer Eintrag“ öffnet die Kamera. Halte den Barcode in den Rahmen; er wird von selbst erkannt.
+- Die App fragt Open Food Facts, eine offene Lebensmitteldatenbank, nach Name, Bild und Kategorie. Dafür braucht sie deine Zustimmung: Du gibst sie beim ersten Start oder im Reiter „Listen“ und kannst sie dort jederzeit entziehen. Einmal gefundene Produkte bleiben auf dem Gerät und werden nicht erneut abgefragt.
+- Steht das Produkt schon offen auf der Liste, meldet die App das und legt keinen zweiten Eintrag an.
+- Den Barcode speichert die App im Eintrag in Home Assistant. So zeigen auch andere Geräte mit ShopList das Produkt mit Bild.
+
+### Der Produkt-Dialog
+
+- Der Produkt-Dialog öffnet sich nach einem Scan und wenn du einen Artikel antippst. Hier änderst du Titel und Bereich.
+- Als Vorschläge stehen der Name von Open Food Facts, auch mit Marke, und deine Aliase bereit. Ein Alias ist ein Titel, den du einem Produkt gegeben hast, zum Beispiel „12 x Milch“. Beim nächsten Scan ist der zuletzt benutzte vorausgewählt; ✕ löscht einen Alias.
+- Den gewählten Bereich merkt sich die App für das Produkt.
+- Ein Tipp auf das Bild zeigt es groß. Der Kreispfeil lädt die Produktdaten neu von Open Food Facts.
+- „Weiter scannen“ fügt den Artikel hinzu und öffnet gleich wieder die Kamera.
+- „Barcode zuordnen“ verknüpft einen getippten Artikel nachträglich per Scan mit einem Produkt.
 
 ## Märkte: eine Reihenfolge pro Laden
 
@@ -49,11 +67,12 @@ Die Einstellungen haben fünf Reiter. Du wechselst per Tipp auf ein Symbol oder 
 ![Reiter Listen](settings_lists.webp)
 
 - Listenanzeige: „Simpel“ zeigt eine flache Liste, „Kategorisiert“ gruppiert die Artikel nach Bereichen in der Reihenfolge des aktiven Markts.
-- „Kategorie-Icon neben dem Produkt anzeigen“: Ausgeschaltet verschwinden die Icons neben den Artikeln. Bei „Simpel“ entfällt dann auch das „?“ am Eingabefeld, und neue Artikel bekommen keinen Bereich.
+- „Kategorie-Icon neben dem Produkt anzeigen“: Ausgeschaltet verschwinden die Icons neben den Artikeln. Bei „Simpel“ entfällt dann auch das Kategorie-Symbol am Eingabefeld, und neue Artikel bekommen keinen Bereich.
 - „Neue Einträge“: „Oben“ oder „Unten“. „Oben“ setzt neue Artikel auch in Home Assistant an den Anfang, sofern die Liste das Umsortieren unterstützt – auch offline hinzugefügte. Bei „Kategorisiert“ stehen sie zuerst bzw. zuletzt in ihrem Bereich.
 - Der Schalter für „Erledigte löschen“ blendet diese Schaltfläche in der App und in den Widgets ein oder aus. Auch diese Einstellungen übernimmst du mit „Speichern“.
 - Deine Listen: alle To-do-Listen aus Home Assistant, jeweils mit ihrem Markt.
 - Listen anlegen und löschen geht nur mit dem Token eines Administrators. Löschen lassen sich nur Listen der Integration „Lokale To-do-Liste“ – bei anderen Integrationen würde Home Assistant die ganze Integration entfernen.
+- „Barcode-Scan“: „Scan-Schaltfläche anzeigen“ blendet den Scanner im Eingabefeld ein. „Produkte bei Open Food Facts nachschlagen“ gibt oder entzieht deine Zustimmung. „Produktbilder in der Liste anzeigen“ zeigt die Bilder gescannter Produkte neben den Artikeln.
 
 ### Märkte
 
@@ -71,8 +90,8 @@ Die Einstellungen haben fünf Reiter. Du wechselst per Tipp auf ein Symbol oder 
 ![Reiter Daten](settings_data.webp)
 
 - Benachrichtigungen: Die App reagiert auch im Hintergrund auf Änderungen aus Home Assistant.
-- Produkthistorie: Grundlage für die Vorschläge; hier kannst du sie löschen.
-- Sichern und wiederherstellen: eine verschlüsselte Datei mit Verbindung, Märkten und Produkthistorie.
+- Produkthistorie: Grundlage für die Vorschläge, dazu die gescannten Produkte mit ihren Bildern. Die Schaltfläche zeigt, wie viel Platz das belegt, und löscht alles auf einmal.
+- Sichern und wiederherstellen: eine verschlüsselte Datei mit Verbindung, Märkten, Produkthistorie und gescannten Produkten. Produktbilder sichert die App auf Wunsch mit; die Checkbox zeigt ihre Größe.
 
 ## Widgets auf dem Startbildschirm
 

@@ -148,6 +148,13 @@ class SettingsDataStore(private val context: Context) {
         private val ADD_ITEMS_AT_TOP = booleanPreferencesKey("add_items_at_top")
         /** Category icon next to each item, in both list modes. */
         private val SHOW_ITEM_ICONS = booleanPreferencesKey("show_item_icons")
+        /** Picture of a scanned product in the list instead of the category icon. */
+        private val SHOW_PRODUCT_IMAGES = booleanPreferencesKey("show_product_images")
+        /** Barcode button next to the input field; on by default. */
+        /** The user has agreed that barcodes are sent to Open Food Facts. */
+        private val OFF_CONSENT_GIVEN = booleanPreferencesKey("off_consent_given")
+        /** The consent question was shown at app start (only ever once) or answered elsewhere. */
+        private val OFF_CONSENT_ASKED = booleanPreferencesKey("off_consent_asked")
         private val UPDATE_LAST_CHECK_MILLIS = longPreferencesKey("update_last_check_millis")
         private val UPDATE_VERSION_NAME = stringPreferencesKey("update_version_name")
         private val UPDATE_TAG_NAME = stringPreferencesKey("update_tag_name")
@@ -198,6 +205,26 @@ class SettingsDataStore(private val context: Context) {
 
     val addItemsAtTop: Flow<Boolean> = context.dataStore.data
         .map { it[ADD_ITEMS_AT_TOP] ?: false }
+
+    val showProductImages: Flow<Boolean> = context.dataStore.data
+        .map { it[SHOW_PRODUCT_IMAGES] ?: true }
+
+    val offConsentGiven: Flow<Boolean> = context.dataStore.data
+        .map { it[OFF_CONSENT_GIVEN] ?: false }
+
+    val offConsentAsked: Flow<Boolean> = context.dataStore.data
+        .map { it[OFF_CONSENT_ASKED] ?: (it[OFF_CONSENT_GIVEN] == true) }
+
+    suspend fun saveOffConsentAsked() {
+        context.dataStore.edit { it[OFF_CONSENT_ASKED] = true }
+    }
+
+    suspend fun saveOffConsent(given: Boolean) {
+        context.dataStore.edit {
+            it[OFF_CONSENT_GIVEN] = given
+            it[OFF_CONSENT_ASKED] = true
+        }
+    }
 
     val showItemIcons: Flow<Boolean> = context.dataStore.data
         .map { it[SHOW_ITEM_ICONS] ?: true }
@@ -394,11 +421,13 @@ class SettingsDataStore(private val context: Context) {
         mode: String,
         showItemIcons: Boolean,
         showClearCompleted: Boolean,
-        addItemsAtTop: Boolean
+        addItemsAtTop: Boolean,
+        showProductImages: Boolean
     ) {
         context.dataStore.edit {
             it[LIST_DISPLAY_MODE] = mode
             it[SHOW_ITEM_ICONS] = showItemIcons
+            it[SHOW_PRODUCT_IMAGES] = showProductImages
             it[SHOW_CLEAR_COMPLETED] = showClearCompleted
             it[ADD_ITEMS_AT_TOP] = addItemsAtTop
         }

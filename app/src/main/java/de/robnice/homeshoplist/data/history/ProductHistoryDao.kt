@@ -53,6 +53,20 @@ interface ProductHistoryDao {
     @Query("DELETE FROM product_history WHERE normalizedName = :normalizedName")
     suspend fun deleteByNormalizedName(normalizedName: String)
 
+    /**
+     * Bytes of the stored history (text as UTF-8, numbers as 8 bytes); what deleting it frees,
+     * without SQLite's own overhead.
+     */
+    @Query(
+        """
+        SELECT COALESCE(SUM(
+            LENGTH(CAST(normalizedName AS BLOB)) + LENGTH(CAST(displayName AS BLOB)) +
+            COALESCE(LENGTH(CAST(areaKey AS BLOB)), 0) + 16
+        ), 0) FROM product_history
+        """
+    )
+    fun observeDataSize(): Flow<Long>
+
     @Query("DELETE FROM product_history")
     suspend fun deleteAll()
 

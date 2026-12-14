@@ -73,6 +73,7 @@ object WidgetListCache {
                     .put("complete", item.complete)
                     .put("description", item.description ?: JSONObject.NULL)
                     .put("area", item.area?.key ?: JSONObject.NULL)
+                    .put("barcode", item.barcode ?: JSONObject.NULL)
             )
         }
         return array.toString()
@@ -87,7 +88,8 @@ object WidgetListCache {
                 name = item.getString("name"),
                 complete = item.getBoolean("complete"),
                 description = if (item.isNull("description")) null else item.getString("description"),
-                area = ShoppingArea.fromKey(if (item.isNull("area")) null else item.getString("area"))
+                area = ShoppingArea.fromKey(if (item.isNull("area")) null else item.getString("area")),
+                barcode = if (!item.has("barcode") || item.isNull("barcode")) null else item.getString("barcode")
             )
         }
     } catch (e: Exception) {

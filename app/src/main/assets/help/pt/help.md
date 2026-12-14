@@ -8,16 +8,34 @@ O ShopList mostra uma lista de compras do Home Assistant – ou uma lista offlin
 
 ![Tela principal](main.webp)
 
-- Digite novos itens no campo “Novo item”. As sugestões vêm do seu histórico de produtos. O “?” ao lado do campo escolhe a seção da loja e o “+” adiciona o item.
-- Toque na caixa de seleção para marcar um item. Toque no nome para editá-lo, inclusive a seção.
+- Escreve os novos artigos no campo «Novo item». As sugestões vêm do teu histórico de produtos. O símbolo ao lado do campo escolhe a secção da loja (uma etiqueta vazia significa «Sem categoria»), «+» adiciona o artigo. O símbolo do leitor no campo lê um código de barras.
+- Toca na caixa para marcar um artigo como feito. Toca no nome ou na imagem do produto para abrir a janela do produto: título, secção e, nos produtos lidos, imagem e alias.
 - Mantenha um item pressionado e arraste-o para ordenar a lista. Os itens concluídos ficam embaixo e são removidos com “Limpar concluídos”.
-- Na aba “Listas” você define se os novos itens vão para o topo ou para o final, se os ícones de categoria e o “?” aparecem e se “Limpar concluídos” é exibido.
+- No separador «Listas» defines se os novos artigos vão para o topo ou para o fundo, se aparecem os ícones de categoria e as imagens dos produtos e se «Limpar concluídos» é mostrado.
 
 ### Mudar de lista
 
 ![Menu de listas](list_menu.webp)
 
 Toque no nome da lista no canto superior esquerdo. São oferecidas todas as listas de tarefas do Home Assistant; a atual aparece marcada.
+
+## Ler produtos
+
+Também podes adicionar artigos com a câmara. A função está desligada no início; liga-a no separador «Listas», em «Leitura de códigos de barras».
+
+- O símbolo do leitor no campo «Novo item» abre a câmara. Mantém o código de barras dentro da moldura; é reconhecido sozinho.
+- A app pergunta ao Open Food Facts, uma base de dados aberta de alimentos, o nome, a imagem e a categoria. Para isso precisa do teu consentimento: dás-lo no primeiro arranque ou no separador «Listas», e podes retirá-lo aí a qualquer momento. Os produtos encontrados ficam no dispositivo e não são consultados de novo.
+- Se o produto já estiver por fazer na lista, a app avisa e não adiciona um segundo artigo.
+- A app guarda o código de barras no item do Home Assistant. Assim, outros dispositivos com o ShopList também mostram o produto com a imagem.
+
+### A janela do produto
+
+- A janela do produto abre-se depois de uma leitura e quando tocas num artigo. Aqui alteras o título e a secção.
+- Como sugestões aparecem o nome do Open Food Facts, também com a marca, e os teus alias. Um alias é um título que deste a um produto, por exemplo «12 x Leite». Na leitura seguinte, o último usado fica pré-selecionado; ✕ apaga um alias.
+- A app lembra-se da secção escolhida para o produto.
+- Toca na imagem para a ver em grande. A seta circular volta a carregar os dados do produto do Open Food Facts.
+- «Ler o próximo» adiciona o artigo e volta logo a abrir a câmara.
+- «Associar código de barras» liga mais tarde, com uma leitura, um artigo escrito à mão a um produto.
 
 ## Lojas: uma ordem para cada estabelecimento
 
@@ -49,11 +67,12 @@ As configurações têm cinco guias. Mude tocando em um ícone ou deslizando par
 ![Guia Listas](settings_lists.webp)
 
 - Exibição da lista: “Simples” mostra uma lista única, “Categorizado” agrupa os itens por seção na ordem da loja ativa.
-- “Mostrar o ícone da categoria ao lado do item”: desligado, os ícones ao lado dos itens somem. Em “Simples”, o “?” ao lado do campo também some e os novos itens são adicionados sem seção.
+- «Mostrar ícone da categoria junto ao produto»: desligado, os ícones junto aos artigos desaparecem. Em «Simples» desaparece também o símbolo de categoria junto ao campo de entrada e os novos artigos não recebem secção.
 - “Novos itens”: “No topo” ou “No final”. “No topo” também coloca os novos itens no início no Home Assistant se a lista permitir reordenar, inclusive os adicionados offline. Em “Categorizado”, eles ficam em primeiro ou em último na sua seção.
 - O interruptor de “Limpar concluídos” mostra ou oculta esse botão no app e nos widgets. Essas configurações também são aplicadas com “Salvar”.
 - Suas listas: todas as listas de tarefas do Home Assistant, cada uma com sua loja.
 - Criar e excluir listas exige o token de um administrador. Só podem ser excluídas listas da integração “Lista de tarefas local” – em outras integrações o Home Assistant removeria a integração inteira.
+- «Leitura de códigos de barras»: «Mostrar botão de leitura» mostra o leitor no campo de entrada. «Procurar produtos no Open Food Facts» dá ou retira o teu consentimento. «Mostrar imagens dos produtos na lista» mostra as imagens dos produtos lidos junto aos artigos.
 
 ### Lojas
 
@@ -71,8 +90,8 @@ As configurações têm cinco guias. Mude tocando em um ícone ou deslizando par
 ![Guia Dados](settings_data.webp)
 
 - Notificações: o app reage também em segundo plano às alterações do Home Assistant.
-- Histórico de produtos: a base das sugestões; pode ser apagado aqui.
-- Cópia de segurança e restauro: um arquivo criptografado com a conexão, as lojas e o histórico de produtos.
+- Histórico de produtos: a base das sugestões, mais os produtos digitalizados com as suas imagens. O botão mostra quanto espaço tudo ocupa e apaga tudo de uma vez.
+- Cópia de segurança e restauro: um ficheiro encriptado com a ligação, as lojas, o histórico de produtos e os produtos digitalizados. As imagens dos produtos são incluídas a pedido; a caixa mostra o seu tamanho.
 
 ## Widgets da tela inicial
 

@@ -28,8 +28,8 @@ class ShoppingViewModel(
     }
         .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Eagerly, true)
 
-    fun addItem(name: String, area: ShoppingArea?, atTop: Boolean) {
-        repository.addItem(name, area, atTop)
+    fun addItem(name: String, area: ShoppingArea?, atTop: Boolean, barcode: String? = null) {
+        repository.addItem(name, area, atTop, barcode)
     }
 
     fun toggleItem(item: ShoppingItem) {
@@ -40,8 +40,8 @@ class ShoppingViewModel(
         repository.clearCompleted()
     }
 
-    fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?) {
-        repository.updateItem(item, newName, area)
+    fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?, barcode: String? = item.barcode) {
+        repository.updateItem(item, newName, area, barcode)
     }
 
     fun ensureConnection() {

@@ -2,9 +2,14 @@ package de.robnice.homeshoplist.data.backup
 
 import android.content.Context
 import android.net.Uri
+import android.util.Base64
 import de.robnice.homeshoplist.data.SettingsDataStore
 import de.robnice.homeshoplist.data.history.ProductHistoryEntity
 import de.robnice.homeshoplist.data.history.ProductHistoryRepository
+import de.robnice.homeshoplist.data.product.ProductAliasEntity
+import de.robnice.homeshoplist.data.product.ProductBackupEntry
+import de.robnice.homeshoplist.data.product.ScannedProductEntity
+import de.robnice.homeshoplist.data.product.ScannedProductRepository
 import de.robnice.homeshoplist.model.ShoppingArea
 import de.robnice.homeshoplist.model.ShoppingMarkets
 import org.json.JSONArray
@@ -19,20 +24,40 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-enum class BackupSection { CONNECTION, CATEGORIES, PRODUCT_HISTORY }
+enum class BackupSection { CONNECTION, CATEGORIES, PRODUCT_HISTORY, SCANNED_PRODUCTS }
 
 data class SettingsBackupPayload(
     val connection: BackupConnection?,
     val categories: BackupCategories?,
-    val productHistory: List<ProductHistoryEntity>?
+    val productHistory: List<ProductHistoryEntity>?,
+    val scannedProducts: BackupScannedProducts? = null
 ) {
     val sections: Set<BackupSection>
         get() = buildSet {
             if (connection != null) add(BackupSection.CONNECTION)
             if (categories != null) add(BackupSection.CATEGORIES)
             if (productHistory != null) add(BackupSection.PRODUCT_HISTORY)
+            if (scannedProducts != null) add(BackupSection.SCANNED_PRODUCTS)
         }
 }
+
+/**
+ * Scanned products with their aliases. [BackupScannedProduct.image] and [BackupScannedProduct.photo]
+ * are JPEGs in Base64, only when the pictures were backed up.
+ */
+data class BackupScannedProducts(
+    val products: List<BackupScannedProduct>,
+    val aliases: List<ProductAliasEntity>
+) {
+    val hasImages: Boolean
+        get() = products.any { it.image != null || it.photo != null }
+}
+
+data class BackupScannedProduct(
+    val product: ScannedProductEntity,
+    val image: String? = null,
+    val photo: String? = null
+)
 
 data class BackupConnection(val url: String, val token: String)
 data class BackupMarket(val name: String, val order: List<String>, val enabled: List<String>)
@@ -54,8 +79,17 @@ class SettingsBackupService(context: Context) {
     private val appContext = context.applicationContext
     private val settings = SettingsDataStore(appContext)
     private val history = ProductHistoryRepository.getInstance(appContext)
+    private val products = ScannedProductRepository.getInstance(appContext)
 
-    suspend fun export(uri: Uri, password: CharArray, sections: Set<BackupSection>) {
+    /** Size of the product pictures in a backup (Base64), for the checkbox. */
+    suspend fun productImagesBackupSize(): Long = products.backupImagesSize() * 4 / 3
+
+    suspend fun export(
+        uri: Uri,
+        password: CharArray,
+        sections: Set<BackupSection>,
+        includeProductImages: Boolean = false
+    ) {
         require(sections.isNotEmpty())
         val snapshot = settings.readBackupSettings()
         val payload = SettingsBackupPayload(
@@ -83,6 +117,19 @@ class SettingsBackupService(context: Context) {
             } else null,
             productHistory = if (BackupSection.PRODUCT_HISTORY in sections) {
                 history.getHistorySnapshot()
+            } else null,
+            scannedProducts = if (BackupSection.SCANNED_PRODUCTS in sections) {
+                val (entries, aliases) = products.backupSnapshot(includeProductImages)
+                BackupScannedProducts(
+                    products = entries.map { entry ->
+                        BackupScannedProduct(
+                            product = entry.product,
+                            image = entry.image?.let { Base64.encodeToString(it, Base64.NO_WRAP) },
+                            photo = entry.photo?.let { Base64.encodeToString(it, Base64.NO_WRAP) }
+                        )
+                    },
+                    aliases = aliases
+                )
             } else null
         )
         val encrypted = SettingsBackupCodec.encrypt(payload, password)
@@ -131,9 +178,29 @@ class SettingsBackupService(context: Context) {
                     )
                 }
             }
+        val scanned = payload.scannedProducts?.takeIf { BackupSection.SCANNED_PRODUCTS in sections }
+        if (scanned != null && scanned.products.size + scanned.aliases.size > MAX_HISTORY_ITEMS) {
+            throw SettingsBackupException("Die gescannten Produkte enthalten zu viele Einträge.")
+        }
         settings.importBackupSettings(connection, markets)
         sanitizedHistory?.let { history.mergeHistory(it) }
+        scanned?.let { backup ->
+            products.mergeBackup(
+                entries = backup.products.map { item ->
+                    ProductBackupEntry(
+                        product = item.product,
+                        image = item.image?.let(::decodeImage),
+                        photo = item.photo?.let(::decodeImage)
+                    )
+                },
+                aliases = backup.aliases
+            )
+        }
     }
+
+    /** A damaged picture is skipped, not the whole import. */
+    private fun decodeImage(base64: String): ByteArray? =
+        runCatching { Base64.decode(base64, Base64.DEFAULT) }.getOrNull()
 
     /** Imported markets replace all existing ones and get new ids. */
     private fun validatedMarkets(categories: BackupCategories): SettingsDataStore.ImportedMarkets {
@@ -171,7 +238,8 @@ class SettingsBackupService(context: Context) {
     companion object {
         const val MIME_TYPE = "application/octet-stream"
         const val FILE_EXTENSION = ".hassl-backup"
-        private const val MAX_BACKUP_BYTES = 16 * 1024 * 1024
+        // Room for product pictures (about 50 KB each in Base64)
+        private const val MAX_BACKUP_BYTES = 32 * 1024 * 1024
         private const val MAX_HISTORY_ITEMS = 100_000
         private const val MAX_MARKETS = 100
         private const val MAX_LIST_KEY_LENGTH = 255
@@ -266,6 +334,7 @@ internal object SettingsBackupCodec {
                     categories.listLinks.forEach { (listKey, index) -> put(listKey, index) }
                 }))
         }
+        payload.scannedProducts?.let { put("scannedProducts", scannedProductsToJson(it)) }
         payload.productHistory?.let { items ->
             put("productHistory", JSONArray().apply {
                 items.forEach { item ->
@@ -288,7 +357,8 @@ internal object SettingsBackupCodec {
                     item.optString("areaKey").takeIf { it.isNotEmpty() && it != "null" }, item.getInt("useCount"), item.getLong("lastUsedAt"))
             }
         }
-        val payload = SettingsBackupPayload(connection, categories, history)
+        val scanned = root.optJSONObject("scannedProducts")?.let(::scannedProductsFromJson)
+        val payload = SettingsBackupPayload(connection, categories, history, scanned)
         if (payload.sections.isEmpty()) throw SettingsBackupException("Die Sicherung enthält keine unterstützten Daten.")
         return payload
     }
@@ -328,4 +398,80 @@ internal object SettingsBackupCodec {
     }
 
     private fun JSONArray.strings(): List<String> = List(length()) { getString(it) }
+
+    private fun scannedProductsToJson(backup: BackupScannedProducts): JSONObject = JSONObject()
+        .put("products", JSONArray().apply {
+            backup.products.forEach { item ->
+                val p = item.product
+                put(JSONObject()
+                    .put("barcode", p.barcode)
+                    .put("offName", p.offName ?: JSONObject.NULL)
+                    .put("offBrand", p.offBrand ?: JSONObject.NULL)
+                    .put("offQuantity", p.offQuantity ?: JSONObject.NULL)
+                    .put("categoryTags", p.categoryTags ?: JSONObject.NULL)
+                    .put("imageUrl", p.imageUrl ?: JSONObject.NULL)
+                    .put("photoUrl", p.photoUrl ?: JSONObject.NULL)
+                    .put("productType", p.productType ?: JSONObject.NULL)
+                    .put("fetchedAt", p.fetchedAt)
+                    .put("notFound", p.notFound)
+                    .put("userAreaKey", p.userAreaKey ?: JSONObject.NULL)
+                    .put("lastScannedAt", p.lastScannedAt)
+                    .apply {
+                        item.image?.let { put("image", it) }
+                        item.photo?.let { put("photo", it) }
+                    })
+            }
+        })
+        .put("aliases", JSONArray().apply {
+            backup.aliases.forEach { alias ->
+                put(JSONObject()
+                    .put("barcode", alias.barcode)
+                    .put("text", alias.text)
+                    .put("useCount", alias.useCount)
+                    .put("lastUsedAt", alias.lastUsedAt))
+            }
+        })
+
+    private fun scannedProductsFromJson(json: JSONObject): BackupScannedProducts {
+        val products = json.optJSONArray("products") ?: JSONArray()
+        val aliases = json.optJSONArray("aliases") ?: JSONArray()
+        return BackupScannedProducts(
+            products = List(products.length()) { index ->
+                val item = products.getJSONObject(index)
+                BackupScannedProduct(
+                    product = ScannedProductEntity(
+                        barcode = item.getString("barcode"),
+                        offName = item.optStringOrNull("offName"),
+                        offBrand = item.optStringOrNull("offBrand"),
+                        offQuantity = item.optStringOrNull("offQuantity"),
+                        categoryTags = item.optStringOrNull("categoryTags"),
+                        imageUrl = item.optStringOrNull("imageUrl"),
+                        imagePath = null,
+                        fetchedAt = item.optLong("fetchedAt", 0L),
+                        notFound = item.optBoolean("notFound", false),
+                        userAreaKey = item.optStringOrNull("userAreaKey"),
+                        photoUrl = item.optStringOrNull("photoUrl"),
+                        productType = item.optStringOrNull("productType"),
+                        lastScannedAt = item.optLong("lastScannedAt", 0L)
+                    ),
+                    image = item.optStringOrNull("image"),
+                    photo = item.optStringOrNull("photo")
+                )
+            },
+            aliases = List(aliases.length()) { index ->
+                val item = aliases.getJSONObject(index)
+                val text = item.getString("text")
+                ProductAliasEntity(
+                    barcode = item.getString("barcode"),
+                    normalized = ScannedProductRepository.normalizeTitle(text),
+                    text = text,
+                    useCount = item.optInt("useCount", 1),
+                    lastUsedAt = item.optLong("lastUsedAt", 0L)
+                )
+            }
+        )
+    }
+
+    private fun JSONObject.optStringOrNull(key: String): String? =
+        if (isNull(key)) null else optString(key).takeIf { it.isNotEmpty() }
 }

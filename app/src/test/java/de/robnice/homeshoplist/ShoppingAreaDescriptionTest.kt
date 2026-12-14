@@ -118,4 +118,48 @@ class ShoppingAreaDescriptionTest {
         assertEquals("Tomaten | other | produce", managed.visibleName)
         assertNull(managed.area)
     }
+
+    @Test
+    fun barcodeIsStoredBetweenNameAndArea() {
+        val encoded = encodeManagedItemName("Milch", ShoppingArea.DAIRY_EGGS, "4006040000001")
+
+        assertEquals("Milch\u0000 ~ off-4006040000001\u0000 | dairy_eggs", encoded)
+        val managed = parseManagedItemName(encoded)
+        assertEquals("Milch", managed.visibleName)
+        assertEquals(ShoppingArea.DAIRY_EGGS, managed.area)
+        assertEquals("4006040000001", managed.barcode)
+    }
+
+    @Test
+    fun barcodeWithoutArea() {
+        val managed = parseManagedItemName(encodeManagedItemName("12 x Milch", null, "4006040000001"))
+
+        assertEquals("12 x Milch", managed.visibleName)
+        assertEquals(null, managed.area)
+        assertEquals("4006040000001", managed.barcode)
+    }
+
+    @Test
+    fun olderVersionsStillReadNameAndArea() {
+        // What versions without barcodes do: name up to the first NUL, area after the last separator
+        val encoded = encodeManagedItemName("Milch", ShoppingArea.DAIRY_EGGS, "4006040000001")
+        val separator = "\u0000 | "
+
+        assertEquals("Milch", encoded.substringBefore('\u0000').trim())
+        assertEquals("dairy_eggs", encoded.substring(encoded.lastIndexOf(separator) + separator.length))
+    }
+
+    @Test
+    fun typedTextIsNeverTakenForABarcode() {
+        val managed = parseManagedItemName("Milch ~ off-4006040000001")
+
+        assertEquals("Milch ~ off-4006040000001", managed.visibleName)
+        assertEquals(null, managed.barcode)
+    }
+
+    @Test
+    fun invalidBarcodesAreNotWritten() {
+        assertEquals("Milch", encodeManagedItemName("Milch", null, "abc"))
+        assertEquals("Milch", encodeManagedItemName("Milch", null, "123"))
+    }
 }

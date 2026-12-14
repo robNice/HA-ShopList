@@ -104,8 +104,8 @@ class HaWebSocketRepositoryTest {
         invokePrivate(
             target = repository,
             methodName = "sendAddItem",
-            parameterTypes = arrayOf(String::class.java, ShoppingArea::class.java),
-            args = arrayOf("Milk", ShoppingArea.DAIRY_EGGS)
+            parameterTypes = arrayOf(String::class.java, ShoppingArea::class.java, String::class.java),
+            args = arrayOf("Milk", ShoppingArea.DAIRY_EGGS, null)
         )
 
         val addMessage = client.findServiceMessage("add_item")
@@ -117,6 +117,35 @@ class HaWebSocketRepositoryTest {
             addMessage?.payload?.serviceData()?.optString("item")
         )
         assertFalse(addMessage?.payload?.serviceData()?.has("description") == true)
+    }
+
+    @Test
+    fun `update keeps the barcode of the product in the name`() = runTest {
+        val client = FakeRealtimeClient()
+        val repository = createRepository(client, backgroundScope)
+        advanceUntilIdle()
+
+        client.readyState = true
+        client.clearSentMessages()
+
+        invokePrivate(
+            target = repository,
+            methodName = "sendUpdateItem",
+            parameterTypes = arrayOf(
+                String::class.java,
+                String::class.java,
+                Boolean::class.javaPrimitiveType!!,
+                ShoppingArea::class.java,
+                String::class.java
+            ),
+            args = arrayOf("uid-1", "Milk", true, ShoppingArea.DAIRY_EGGS, "4006040000001")
+        )
+
+        val updateMessage = client.findServiceMessage("update_item")
+        assertEquals(
+            encodeManagedItemName("Milk", ShoppingArea.DAIRY_EGGS, "4006040000001"),
+            updateMessage?.payload?.serviceData()?.optString("rename")
+        )
     }
 
     @Test
@@ -135,9 +164,10 @@ class HaWebSocketRepositoryTest {
                 String::class.java,
                 String::class.java,
                 Boolean::class.javaPrimitiveType!!,
-                ShoppingArea::class.java
+                ShoppingArea::class.java,
+                String::class.java
             ),
-            args = arrayOf("uid-1", "Milk", false, null)
+            args = arrayOf("uid-1", "Milk", false, null, null)
         )
 
         val updateMessage = client.findServiceMessage("update_item")

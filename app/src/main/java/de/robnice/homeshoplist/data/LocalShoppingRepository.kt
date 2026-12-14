@@ -67,12 +67,12 @@ class LocalShoppingRepository(
     override val remoteActivity = MutableSharedFlow<Unit>().asSharedFlow()
     override val reconnected = MutableStateFlow(0L).asStateFlow()
 
-    override fun addItem(name: String, area: ShoppingArea?, atTop: Boolean) {
+    override fun addItem(name: String, area: ShoppingArea?, atTop: Boolean, barcode: String?) {
         val trimmed = name.trim()
         if (trimmed.isBlank()) return
 
         change { items ->
-            val item = ShoppingItem(id = newId(), name = trimmed, complete = false, area = area)
+            val item = ShoppingItem(id = newId(), name = trimmed, complete = false, area = area, barcode = barcode)
             if (atTop) listOf(item) + items else items + item
         }
         scope.launch { productHistoryRecorder.recordProductUse(trimmed, area) }
@@ -90,12 +90,12 @@ class LocalShoppingRepository(
         }
     }
 
-    override fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?) {
+    override fun updateItem(item: ShoppingItem, newName: String, area: ShoppingArea?, barcode: String?) {
         val trimmed = newName.trim()
         if (trimmed.isBlank()) return
 
         change { items ->
-            items.map { if (it.id == item.id) it.copy(name = trimmed, area = area) else it }
+            items.map { if (it.id == item.id) it.copy(name = trimmed, area = area, barcode = barcode) else it }
         }
         if (trimmed != item.name) {
             scope.launch { productHistoryRecorder.recordProductUse(trimmed, area) }
@@ -153,7 +153,8 @@ class LocalShoppingRepository(
                     complete = item.optBoolean("complete"),
                     area = ShoppingArea.fromKey(
                         if (item.isNull("area")) null else item.optString("area")
-                    )
+                    ),
+                    barcode = if (item.isNull("barcode")) null else item.optString("barcode").ifBlank { null }
                 )
             }
         } catch (e: Exception) {
@@ -171,6 +172,7 @@ class LocalShoppingRepository(
                     .put("name", item.name)
                     .put("complete", item.complete)
                     .put("area", item.area?.key ?: JSONObject.NULL)
+                    .put("barcode", item.barcode ?: JSONObject.NULL)
             )
         }
         return array.toString()

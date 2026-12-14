@@ -10,6 +10,14 @@ private const val META_VERSION = 1
 private const val AREA_DESCRIPTION_PREFIX = ".__ha_shoplist_area__:"
 private const val AREA_TYPE = "ha-shoplist-area"
 private const val AREA_NAME_SEPARATOR = "\u0000 | "
+/**
+ * Barcode of a scanned product, between the name and the area suffix:
+ * "Name\u0000 ~ off-<barcode>\u0000 | <area>". Before the area, so that older app versions and
+ * the watch (name up to the first NUL, area after the last area separator) still read both.
+ */
+private const val PRODUCT_NAME_SEPARATOR = "\u0000 ~ "
+private const val PRODUCT_PREFIX = "off-"
+private val PRODUCT_CODE = Regex("""~\s*off-(\d{8,14})""")
 
 private val metaAdapter = Moshi.Builder()
     .addLast(KotlinJsonAdapterFactory())
@@ -27,7 +35,8 @@ data class ShoppingListMeta(
 
 data class ManagedItemName(
     val visibleName: String,
-    val area: ShoppingArea?
+    val area: ShoppingArea?,
+    val barcode: String? = null
 )
 
 fun parseMetaItemName(name: String?): ShoppingListMeta? {
@@ -91,9 +100,13 @@ fun parseManagedItemName(name: String?): ManagedItemName {
         null
     }
 
+    // Only after the first NUL, so a "~ off-…" typed by the user is never taken for a barcode
+    val barcode = PRODUCT_CODE.find(name.substring(name.indexOf('\u0000')))?.groupValues?.get(1)
+
     return ManagedItemName(
         visibleName = sanitizeVisibleItemName(name),
-        area = area
+        area = area,
+        barcode = barcode
     )
 }
 
@@ -103,10 +116,13 @@ fun sanitizeVisibleItemName(name: String): String {
     return beforeNul.ifEmpty { name.replace("\u0000", "").trim() }
 }
 
-fun encodeManagedItemName(name: String, area: ShoppingArea?): String {
+fun encodeManagedItemName(name: String, area: ShoppingArea?, barcode: String? = null): String {
     val cleanName = sanitizeVisibleItemName(name)
-    area ?: return cleanName
-    return cleanName + AREA_NAME_SEPARATOR + area.key
+    val product = barcode?.takeIf { code -> code.length in 8..14 && code.all { it.isDigit() } }
+        ?.let { PRODUCT_NAME_SEPARATOR + PRODUCT_PREFIX + it }
+        .orEmpty()
+    area ?: return cleanName + product
+    return cleanName + product + AREA_NAME_SEPARATOR + area.key
 }
 
 fun encodeAreaDescription(area: ShoppingArea?): String? {

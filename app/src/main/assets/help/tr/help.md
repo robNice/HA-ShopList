@@ -8,16 +8,34 @@ ShopList, Home Assistant’taki bir alışveriş listesini ya da yalnızca bu ci
 
 ![Ana ekran](main.webp)
 
-- Yeni ögeleri “Yeni öge” alanına yazın. Öneriler ürün geçmişinizden gelir. Alanın yanındaki “?” mağaza bölümünü seçer, “+” ögeyi ekler.
-- Bir ögeyi işaretlemek için onay kutusuna dokunun. Bölümü dahil düzenlemek için adına dokunun.
+- Yeni ürünleri “Yeni öge” alanına yazarsın. Öneriler ürün geçmişinden gelir. Alanın yanındaki simge mağaza reyonunu seçer (boş etiket “Kategori yok” demektir), “+” ürünü ekler. Alandaki tarayıcı simgesi barkod tarar.
+- Bir ürünü işaretlemek için kutucuğa dokun. Ürün penceresini açmak için ada veya ürün resmine dokun: başlık, reyon ve taranan ürünlerde resim ile takma adlar.
 - Listeyi sıralamak için bir ögeye basılı tutup sürükleyin. Tamamlanan ögeler aşağıda toplanır ve “Tamamlananları temizle” ile kaldırılır.
-- Yeni ögelerin üste mi alta mı ekleneceğini, kategori simgelerinin ve “?” işaretinin görünüp görünmeyeceğini ve “Tamamlananları temizle” düğmesinin gösterilip gösterilmeyeceğini “Listeler” sekmesinde ayarlarsınız.
+- Yeni ürünlerin üste mi alta mı ekleneceğini, kategori simgelerinin ve ürün resimlerinin görünüp görünmeyeceğini ve “Tamamlananları temizle”nin gösterilip gösterilmeyeceğini “Listeler” sekmesinde ayarlarsın.
 
 ### Listeyi değiştirme
 
 ![Liste menüsü](list_menu.webp)
 
 Sol üstteki liste adına dokunun. Home Assistant’taki tüm yapılacaklar listeleri sunulur; geçerli liste işaretlidir.
+
+## Ürün tarama
+
+Ürünleri kamerayla da ekleyebilirsin. İşlev başta kapalıdır; “Listeler” sekmesinde “Barkod tarama” altında açarsın.
+
+- “Yeni öge” alanındaki tarayıcı simgesi kamerayı açar. Barkodu çerçevenin içinde tut; kendiliğinden tanınır.
+- Uygulama, açık bir gıda veritabanı olan Open Food Facts'e ad, resim ve kategoriyi sorar. Bunun için onayın gerekir: ilk açılışta veya “Listeler” sekmesinde verirsin ve orada istediğin zaman geri alabilirsin. Bir kez bulunan ürünler cihazda kalır ve yeniden sorgulanmaz.
+- Ürün listede zaten işaretlenmemiş olarak duruyorsa uygulama bunu bildirir ve ikinci bir öge eklemez.
+- Uygulama barkodu Home Assistant'taki ögeye kaydeder. Böylece ShopList kullanan diğer cihazlar da ürünü resmiyle gösterir.
+
+### Ürün penceresi
+
+- Ürün penceresi bir taramadan sonra ve bir ürüne dokunduğunda açılır. Başlığı ve reyonu burada değiştirirsin.
+- Öneri olarak Open Food Facts'teki ad, markasıyla birlikte de, ve takma adların sunulur. Takma ad, bir ürüne verdiğin başlıktır, örneğin “12 x Süt”. Sonraki taramada en son kullanılan önceden seçilidir; ✕ bir takma adı siler.
+- Uygulama ürün için seçilen reyonu hatırlar.
+- Resmi büyük görmek için ona dokun. Dairesel ok ürün verilerini Open Food Facts'ten yeniden yükler.
+- “Sonrakini tara” ürünü ekler ve kamerayı hemen yeniden açar.
+- “Barkod ata” elle yazılmış bir ürünü sonradan tarayarak bir ürünle bağlar.
 
 ## Mağazalar: her dükkân için bir sıra
 
@@ -49,11 +67,12 @@ Ayarlarda beş sekme vardır. Bir simgeye dokunarak veya yana kaydırarak geçi�
 ![Listeler sekmesi](settings_lists.webp)
 
 - Liste görünümü: “Basit” tek bir düz liste gösterir, “Kategorize” ögeleri etkin mağazanın sırasına göre bölümlere ayırır.
-- “Ürünün yanında kategori simgesini göster”: kapalıyken ögelerin yanındaki simgeler kaybolur. “Basit” görünümde giriş alanının yanındaki “?” da kaybolur ve yeni ögeler bölümsüz eklenir.
+- “Ürünün yanında kategori simgesini göster”: kapalıyken ürünlerin yanındaki simgeler kaybolur. “Basit” modunda giriş alanının yanındaki kategori simgesi de kaybolur ve yeni ürünler reyon almaz.
 - “Yeni ögeler”: “En üstte” veya “En altta”. “En üstte”, liste yeniden sıralamayı destekliyorsa yeni ögeleri Home Assistant’ta da başa koyar; çevrimdışı eklenenler de dahil. “Kategorize” görünümde bölümlerinin başında veya sonunda yer alırlar.
 - “Tamamlananları temizle” anahtarı bu düğmeyi uygulamada ve widget’larda gösterir veya gizler. Bu ayarlar da “Kaydet” ile uygulanır.
 - Listeleriniz: Home Assistant’taki tüm yapılacaklar listeleri ve her birinin mağazası.
 - Liste oluşturmak ve silmek bir yöneticinin token’ını gerektirir. Yalnızca “Yerel Yapılacaklar” entegrasyonunun listeleri silinebilir – diğer entegrasyonlarda Home Assistant tüm entegrasyonu kaldırırdı.
+- “Barkod tarama”: “Tarama düğmesini göster” tarayıcıyı giriş alanında gösterir. “Ürünleri Open Food Facts'te ara” onayını verir veya geri alır. “Listede ürün resimlerini göster” taranan ürünlerin resimlerini ürünlerin yanında gösterir.
 
 ### Mağazalar
 
@@ -71,8 +90,8 @@ Ayarlarda beş sekme vardır. Bir simgeye dokunarak veya yana kaydırarak geçi�
 ![Veriler sekmesi](settings_data.webp)
 
 - Bildirimler: uygulama arka planda da Home Assistant’taki değişikliklere tepki verir.
-- Ürün geçmişi: önerilerin temeli; burada silinebilir.
-- Yedekleme ve geri yükleme: bağlantıyı, mağazaları ve ürün geçmişini içeren şifreli bir dosya.
+- Ürün geçmişi: önerilerin temeli ile taranan ürünler ve resimleri. Düğme bunların ne kadar yer kapladığını gösterir ve hepsini tek seferde siler.
+- Yedekleme ve geri yükleme: bağlantı, mağazalar, ürün geçmişi ve taranan ürünleri içeren şifreli bir dosya. Ürün resimleri istenirse eklenir; onay kutusu boyutlarını gösterir.
 
 ## Ana ekran widget'ları
 

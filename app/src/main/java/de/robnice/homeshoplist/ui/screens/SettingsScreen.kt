@@ -58,6 +58,8 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LocalOffer
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.SettingsBackupRestore
 import androidx.compose.material.icons.outlined.SystemUpdate
@@ -93,6 +95,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import de.robnice.homeshoplist.ui.components.BarcodeScannerIcon
 import de.robnice.homeshoplist.BuildConfig
 import de.robnice.homeshoplist.R
 import de.robnice.homeshoplist.data.HaRuntime
@@ -130,6 +133,9 @@ private sealed interface MarkdownBlock {
 }
 
 // Tabs show icons only, so long translations never have to shrink; the title is the content description
+private const val SETTINGS_UI_PREFS = "settings_ui"
+private const val LAST_SETTINGS_TAB = "last_settings_tab"
+
 private enum class SettingsTab(val titleRes: Int, val icon: ImageVector) {
     Connection(R.string.settings_tab_connection, Icons.Default.Link),
     Lists(R.string.settings_tab_lists, Icons.Default.Checklist),
@@ -151,6 +157,7 @@ private enum class SettingsHelpTopic(
     ProductHistory(R.string.help_product_history_title, R.string.help_product_history_text),
     ListDisplayMode(R.string.help_list_display_mode_title, R.string.help_list_display_mode_text),
     ListBehavior(R.string.settings_card_list_behavior, R.string.help_list_behavior_text),
+    BarcodeScan(R.string.settings_card_barcode_scan, R.string.help_barcode_scan_text),
     Backup(R.string.help_backup_title, R.string.help_backup_text),
     Updates(R.string.help_updates_title, R.string.help_updates_text)
 }
@@ -170,12 +177,9 @@ private fun AreaOrderRow(
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = area.emoji,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.width(28.dp),
-            textAlign = TextAlign.Center
-        )
+        Box(modifier = Modifier.width(28.dp), contentAlignment = Alignment.Center) {
+            de.robnice.homeshoplist.ui.components.CategoryIcon(area = area)
+        }
 
         Spacer(modifier = Modifier.width(12.dp))
 
@@ -237,6 +241,8 @@ fun SettingsScreen(
     val storedActiveMarket by dataStore.activeMarket.collectAsState(initial = null)
     val storedListDisplayMode by dataStore.listDisplayMode.collectAsState(initial = "categorized")
     val storedShowItemIcons by dataStore.showItemIcons.collectAsState(initial = true)
+    val storedShowProductImages by dataStore.showProductImages.collectAsState(initial = true)
+    val storedOffConsent by dataStore.offConsentGiven.collectAsState(initial = false)
     val storedShowClearCompleted by dataStore.showClearCompleted.collectAsState(initial = true)
     val storedAddItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
     val notificationsEnabled by dataStore.notificationsEnabled.collectAsState(initial = true)
@@ -276,11 +282,21 @@ fun SettingsScreen(
         }
     }
 
-    var selectedTab by rememberSaveable { mutableStateOf(SettingsTab.Connection) }
+    // The last active tab is opened again next time (read synchronously, so the page does not jump)
+    val tabPrefs = remember(context) { context.getSharedPreferences(SETTINGS_UI_PREFS, Context.MODE_PRIVATE) }
+    var selectedTab by rememberSaveable {
+        mutableStateOf(
+            SettingsTab.entries.firstOrNull { it.name == tabPrefs.getString(LAST_SETTINGS_TAB, null) }
+                ?: SettingsTab.Connection
+        )
+    }
     // Tabs can also be changed by swiping horizontally; the tab row follows the pager
     val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { SettingsTab.entries.size }
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.settledPage }.collect { selectedTab = SettingsTab.entries[it] }
+        snapshotFlow { pagerState.settledPage }.collect {
+            selectedTab = SettingsTab.entries[it]
+            tabPrefs.edit().putString(LAST_SETTINGS_TAB, selectedTab.name).apply()
+        }
     }
     var tokenVisible by remember { mutableStateOf(false) }
     var url by remember { mutableStateOf("") }
@@ -289,6 +305,12 @@ fun SettingsScreen(
     var listDisplayMode by remember { mutableStateOf(ShoppingListDisplayMode.CATEGORIZED) }
     var showItemIcons by rememberSaveable(storedShowItemIcons) {
         mutableStateOf(storedShowItemIcons)
+    }
+    var offConsent by rememberSaveable(storedOffConsent) { mutableStateOf(storedOffConsent) }
+    // Switching the lookup on is a consent: the same text as on the first scan
+    var showOffConsentDialog by rememberSaveable { mutableStateOf(false) }
+    var showProductImages by rememberSaveable(storedShowProductImages) {
+        mutableStateOf(storedShowProductImages)
     }
     var showClearCompleted by rememberSaveable(storedShowClearCompleted) {
         mutableStateOf(storedShowClearCompleted)
@@ -305,6 +327,8 @@ fun SettingsScreen(
     val areaOrderDraft = editingMarket?.areaOrder ?: ShoppingArea.entries.toList()
     val enabledAreasDraft = editingMarket?.enabledAreas ?: ShoppingArea.entries.toList()
     var showHistoryClearDialog by remember { mutableStateOf(false) }
+    // Counts clearings, so the size of the pictures is measured again
+    var historyClearCount by remember { mutableStateOf(0) }
     var showPrivacyDialog by remember { mutableStateOf(false) }
     var showSupportDialog by remember { mutableStateOf(false) }
     var showUpdateChangelogDialog by remember { mutableStateOf(false) }
@@ -438,8 +462,10 @@ fun SettingsScreen(
                 mode = listDisplayMode.storageValue,
                 showItemIcons = showItemIcons,
                 showClearCompleted = showClearCompleted,
-                addItemsAtTop = addItemsAtTop
+                addItemsAtTop = addItemsAtTop,
+                showProductImages = showProductImages
             )
+            dataStore.saveOffConsent(offConsent)
             // The watch gets the saved values via WearSettingsPublisher.publishOnChange
             navController.navigate(Screen.Shopping.route) {
                 popUpTo(navController.graph.findStartDestination().id) {
@@ -636,6 +662,15 @@ fun SettingsScreen(
                                     checked = showItemIcons,
                                     onCheckedChange = { showItemIcons = it }
                                 )
+
+                                SettingsCardDivider()
+
+                                SettingsCardSwitchRow(
+                                    text = t(R.string.show_product_images),
+                                    icon = Icons.Outlined.Image,
+                                    checked = showProductImages,
+                                    onCheckedChange = { showProductImages = it }
+                                )
                             }
 
                             SettingsCard(
@@ -670,6 +705,22 @@ fun SettingsScreen(
                                     icon = Icons.Outlined.DeleteSweep,
                                     checked = showClearCompleted,
                                     onCheckedChange = { showClearCompleted = it }
+                                )
+                            }
+
+                            SettingsCard(
+                                title = t(R.string.settings_card_barcode_scan),
+                                icon = BarcodeScannerIcon,
+                                onHelpClick = { selectedHelpTopic = SettingsHelpTopic.BarcodeScan }
+                            ) {
+                                // The scan button and the search exist only with this consent
+                                SettingsCardSwitchRow(
+                                    text = t(R.string.off_consent_setting),
+                                    icon = Icons.Outlined.Public,
+                                    checked = offConsent,
+                                    onCheckedChange = { on ->
+                                        if (on) showOffConsentDialog = true else offConsent = false
+                                    }
                                 )
                             }
 
@@ -821,8 +872,26 @@ fun SettingsScreen(
 
                                 Spacer(modifier = Modifier.height(12.dp))
 
+                                val historyDataSize by remember(productHistoryRepository) {
+                                    productHistoryRepository.observeDataSize()
+                                }.collectAsState(initial = null)
+                                // History plus the scanned products with their pictures
+                                val historySize by androidx.compose.runtime.produceState<Long?>(
+                                    null,
+                                    historyDataSize,
+                                    historyClearCount
+                                ) {
+                                    val data = historyDataSize ?: return@produceState
+                                    value = data + de.robnice.homeshoplist.data.product.ScannedProductRepository
+                                        .getInstance(context).imagesSize()
+                                }
                                 OutlinedButton(onClick = { showHistoryClearDialog = true }) {
-                                    ButtonIconLabel(Icons.Default.DeleteOutline, t(R.string.product_history_clear))
+                                    // Size in B, kB or MB, as Android writes it in this language
+                                    val label = historySize?.let { bytes ->
+                                        t(R.string.product_history_clear) + " (" +
+                                            android.text.format.Formatter.formatShortFileSize(context, bytes) + ")"
+                                    } ?: t(R.string.product_history_clear)
+                                    ButtonIconLabel(Icons.Default.DeleteOutline, label)
                                 }
                             }
 
@@ -1090,6 +1159,9 @@ fun SettingsScreen(
                         showHistoryClearDialog = false
                         coroutineScope.launch {
                             productHistoryRepository.clearAll()
+                            // The scanned products with their pictures belong to the history
+                            de.robnice.homeshoplist.data.product.ScannedProductRepository.getInstance(context).clearAll()
+                            historyClearCount++
                         }
                     }
                 ) {
@@ -1185,6 +1257,27 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = { showUpdateChangelogDialog = false }) {
                     Text(t(R.string.close))
+                }
+            }
+        )
+    }
+
+    if (showOffConsentDialog) {
+        AlertDialog(
+            onDismissRequest = { showOffConsentDialog = false },
+            title = { Text(t(R.string.off_consent_title)) },
+            text = { Text(t(R.string.off_consent_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    offConsent = true
+                    showOffConsentDialog = false
+                }) {
+                    Text(t(R.string.off_consent_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showOffConsentDialog = false }) {
+                    Text(t(R.string.off_consent_decline))
                 }
             }
         )
@@ -1332,22 +1425,39 @@ private fun PrivacyPolicyDialog(
                         .fillMaxSize()
                         .padding(20.dp)
                 ) {
-                    Text(
-                        text = t(R.string.privacy_policy),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    // Privacy policy and the open source licenses share this window
+                    var licensesShown by rememberSaveable { mutableStateOf(false) }
+                    TabRow(selectedTabIndex = if (licensesShown) 1 else 0) {
+                        Tab(
+                            selected = !licensesShown,
+                            onClick = { licensesShown = false },
+                            text = { Text(t(R.string.privacy_tab), maxLines = 1) }
+                        )
+                        Tab(
+                            selected = licensesShown,
+                            onClick = { licensesShown = true },
+                            text = { Text(t(R.string.licenses_tab), maxLines = 1) }
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        items(blocks.size) { index ->
-                            MarkdownBlockView(block = blocks[index])
+                    if (licensesShown) {
+                        LicensesView(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f)
+                        )
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            items(blocks.size) { index ->
+                                MarkdownBlockView(block = blocks[index])
+                            }
                         }
                     }
 

@@ -23,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import de.robnice.homeshoplist.ui.components.BarcodeScannerIcon
 import de.robnice.homeshoplist.ui.navigation.Screen
 import de.robnice.homeshoplist.ui.screens.SettingsScreen
 import de.robnice.homeshoplist.ui.theme.HomeAsssistantShoppingListTheme
@@ -80,6 +81,18 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Add
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.runtime.saveable.rememberSaveable
+import de.robnice.homeshoplist.data.product.ScanLookupResult
+import de.robnice.homeshoplist.data.product.ScannedProductRepository
+import de.robnice.homeshoplist.scan.ScanBarcodeContract
+import de.robnice.homeshoplist.data.product.ProductDetails
+import de.robnice.homeshoplist.ui.components.OffSearchDialog
+import de.robnice.homeshoplist.ui.components.ProductSheet
+import de.robnice.homeshoplist.ui.components.ProductSheetMode
+import de.robnice.homeshoplist.ui.components.ProductThumbnail
+import de.robnice.homeshoplist.ui.components.CategoryIcon
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Delete
@@ -99,6 +112,7 @@ import de.robnice.homeshoplist.data.HaWebSocketRepository
 import de.robnice.homeshoplist.data.LocalShoppingRepository
 import de.robnice.homeshoplist.data.ShoppingRepository
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import androidx.compose.ui.layout.ContentScale
@@ -356,6 +370,30 @@ fun ShoppingScreen(
     val showCategoryPicker by dataStore.showCategoryPicker.collectAsState(initial = true)
     val showClearCompleted by dataStore.showClearCompleted.collectAsState(initial = true)
     val addItemsAtTop by dataStore.addItemsAtTop.collectAsState(initial = false)
+    val showProductImages by dataStore.showProductImages.collectAsState(initial = true)
+    val offConsentGiven by dataStore.offConsentGiven.collectAsState(initial = false)
+    val scannedProductRepository = remember(context) { ScannedProductRepository.getInstance(context) }
+    var showOffConsent by remember { mutableStateOf(false) }
+    // Asked once at app start, never again; null until the stored answer is known
+    val offConsentAsked by dataStore.offConsentAsked.collectAsState(initial = null)
+    var startupConsentAnswered by remember { mutableStateOf(false) }
+    val showStartupConsent = offConsentAsked == false && !startupConsentAnswered && !showOffConsent
+    LaunchedEffect(scannedProductRepository) {
+        scannedProductRepository.purgeExpired()
+    }
+    val titleImages by remember(scannedProductRepository) {
+        scannedProductRepository.observeTitleImages()
+    }.collectAsState(initial = emptyMap())
+    // Titles typed or picked from the suggestions get the barcode of their product, so others see it too
+    val titleBarcodes by remember(scannedProductRepository) {
+        scannedProductRepository.observeTitleBarcodes()
+    }.collectAsState(initial = emptyMap())
+    val barcodeForTitle: (String) -> String? = { title ->
+        titleBarcodes[ScannedProductRepository.normalizeTitle(title)]
+    }
+    val barcodeImages by remember(scannedProductRepository) {
+        scannedProductRepository.observeBarcodeImages()
+    }.collectAsState(initial = emptyMap())
     val knownLists by dataStore.knownLists.collectAsState(initial = emptyList())
     val orderedAreas = remember(areaOrderRaw) {
         ShoppingArea.orderedFromStorage(areaOrderRaw)
@@ -430,7 +468,9 @@ fun ShoppingScreen(
     }
 
     LaunchedEffect(activeRepo) {
-        activeRepo.reconnected.collect { ts ->
+        // StateFlow hands out its last value right away: after the activity is recreated
+        // (e.g. turning the phone) that old reconnect must not show the toast again
+        activeRepo.reconnected.drop(1).collect { ts ->
             // Live widgets also reconnect while the app is in the background
             if (ts == 0L || !HaRuntime.uiVisible) return@collect
 
@@ -458,6 +498,10 @@ fun ShoppingScreen(
                 }
 
                 androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
+                    // Turning the phone only recreates the activity: keep the connection as it is
+                    if (context.findActivity()?.isChangingConfigurations == true) {
+                        return@LifecycleEventObserver
+                    }
                     activeRepo.setBackgroundMode(true)
                     // The live widgets keep using the connection and release it themselves
                     if (!de.robnice.homeshoplist.widget.LiveWidgets.active) {
@@ -480,6 +524,13 @@ fun ShoppingScreen(
     }
 
     val items by viewModel.items.collectAsState()
+    // Items someone else scanned carry the barcode in their name: look those products up here too
+    val listBarcodes = items.mapNotNull { it.barcode }.distinct()
+    LaunchedEffect(listBarcodes, offConsentGiven) {
+        if (offConsentGiven && listBarcodes.isNotEmpty()) {
+            scannedProductRepository.fetchMissing(listBarcodes, context.resources.configuration.locales[0].language)
+        }
+    }
 
 
     if (authFailed) {
@@ -531,12 +582,122 @@ fun ShoppingScreen(
         return
     }
 
-    var newItem by remember { mutableStateOf("") }
-    var selectedArea by remember { mutableStateOf(ShoppingArea.OTHER) }
+    // Saveable: the text and the category survive turning the phone, also right after a scan
+    var newItem by rememberSaveable { mutableStateOf("") }
+    var selectedArea by rememberSaveable { mutableStateOf(ShoppingArea.OTHER) }
     LaunchedEffect(enabledAreas) {
         if (selectedArea !in enabledAreas) {
             selectedArea = enabledAreas.firstOrNull() ?: ShoppingArea.OTHER
         }
+    }
+    val alreadyOnListText = t(R.string.product_already_on_list)
+    // Product dialog: "scan:<barcode>:<status>" or "edit:<itemId>". Saveable, so turning the phone keeps it open
+    var productSheetKey by rememberSaveable { mutableStateOf<String?>(null) }
+    // Item that gets a barcode through "Assign barcode" while the scanner is open
+    var assignBarcodeItemId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Item whose product is searched at Open Food Facts by name, and the words searched for first
+    var offSearchItemId by rememberSaveable { mutableStateOf<String?>(null) }
+    var offSearchQuery by rememberSaveable { mutableStateOf("") }
+    var productSheetReload by remember { mutableIntStateOf(0) }
+    var productSheetState by remember { mutableStateOf<ProductSheetState?>(null) }
+    // The barcode is saved until the lookup is done, so turning the phone does not lose it
+    var pendingBarcode by rememberSaveable { mutableStateOf<String?>(null) }
+    val scanLauncher = rememberLauncherForActivityResult(ScanBarcodeContract()) { barcode ->
+        if (barcode != null) {
+            pendingBarcode = barcode
+        } else {
+            assignBarcodeItemId = null
+        }
+    }
+    LaunchedEffect(pendingBarcode) {
+        val barcode = pendingBarcode ?: return@LaunchedEffect
+        val language = context.resources.configuration.locales[0].language
+        val result = scannedProductRepository.lookup(barcode, language)
+        val assignTo = assignBarcodeItemId?.let { id -> items.firstOrNull { it.id == id } }
+        when {
+            result == null -> Unit
+            assignTo != null -> {
+                // "Assign barcode": the item's title becomes an alias, its category the choice of the user;
+                // the barcode goes into the item's name, so others see the product too
+                viewModel.updateItem(assignTo, assignTo.name, assignTo.area, barcode = result.barcode)
+                // Another product than before: the title no longer stands for the old one
+                assignTo.barcode?.takeIf { it != result.barcode }?.let { old ->
+                    scannedProductRepository.forgetAlias(old, assignTo.name)
+                }
+                scannedProductRepository.rememberAlias(result.barcode, assignTo.name)
+                assignTo.area?.let { scannedProductRepository.setUserArea(result.barcode, it) }
+                productSheetKey = "edit:${assignTo.id}"
+                productSheetReload++
+            }
+            else -> {
+                val details = scannedProductRepository.details(result.barcode)
+                val openTitles = items.filter { !it.complete }
+                    .map { ScannedProductRepository.normalizeTitle(it.name) }
+                    .toSet()
+                val onList = items.any { !it.complete && it.barcode == result.barcode } ||
+                    (details != null && details.knownTitles.any { it in openTitles })
+                if (onList) {
+                    Toast.makeText(context, alreadyOnListText, Toast.LENGTH_LONG).show()
+                } else {
+                    productSheetKey = "scan:${result.barcode}:${result.status.name}"
+                }
+            }
+        }
+        assignBarcodeItemId = null
+        pendingBarcode = null
+    }
+    LaunchedEffect(productSheetKey, productSheetReload) {
+        val key = productSheetKey
+        if (key == null) {
+            productSheetState = null
+            return@LaunchedEffect
+        }
+        val parts = key.split(':')
+        productSheetState = when (parts.firstOrNull()) {
+            "scan" -> {
+                val barcode = parts.getOrNull(1).orEmpty()
+                val status = runCatching { ScanLookupResult.Status.valueOf(parts.getOrNull(2).orEmpty()) }
+                    .getOrDefault(ScanLookupResult.Status.NOT_FOUND)
+                val details = scannedProductRepository.details(barcode)
+                val result = ScanLookupResult(barcode, status, details?.product, details?.aliases.orEmpty(), true)
+                val title = result.preferredTitle.orEmpty()
+                val historyArea = title.takeIf { it.isNotBlank() }?.let { productHistoryRepository.storedArea(it) }
+                val suggestedArea = result.suggestedArea(historyArea)
+                ProductSheetState(
+                    key = key,
+                    mode = ProductSheetMode.Scan(barcode, status),
+                    details = details,
+                    initialTitle = title,
+                    initialArea = suggestedArea ?: selectedArea,
+                    suggestedArea = suggestedArea
+                )
+            }
+            "edit" -> {
+                val itemId = key.removePrefix("edit:")
+                val item = items.firstOrNull { it.id == itemId }
+                if (item == null) {
+                    productSheetKey = null
+                    null
+                } else {
+                    ProductSheetState(
+                        key = key,
+                        mode = ProductSheetMode.Edit(itemId),
+                        details = item.barcode?.let { scannedProductRepository.details(it) }
+                            ?: scannedProductRepository.findByTitle(item.name),
+                        initialTitle = item.name,
+                        initialArea = item.area ?: ShoppingArea.OTHER,
+                        suggestedArea = item.area
+                    )
+                }
+            }
+            else -> {
+                productSheetKey = null
+                null
+            }
+        }
+    }
+    val startScan = {
+        if (offConsentGiven) scanLauncher.launch(Unit) else showOffConsent = true
     }
     // Without categories the picker is hidden, so its choice must not be used unseen
     val newItemArea: ShoppingArea? = selectedArea.takeIf { showCategoryPicker }
@@ -752,6 +913,19 @@ fun ShoppingScreen(
                                     },
                                     singleLine = true,
                                     shape = MaterialTheme.shapes.large,
+                                    // Scanning needs Open Food Facts, so the button only exists with the consent
+                                    trailingIcon = if (offConsentGiven) {
+                                        {
+                                            IconButton(onClick = startScan) {
+                                                Icon(
+                                                    imageVector = BarcodeScannerIcon,
+                                                    contentDescription = t(R.string.scan_barcode)
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    },
                                     keyboardOptions = KeyboardOptions(
                                         imeAction = ImeAction.Done
                                     ),
@@ -759,7 +933,12 @@ fun ShoppingScreen(
                                         onDone = {
                                             if (newItem.isNotBlank()) {
                                                 triggerHeaderPulse()
-                                                viewModel.addItem(newItem.trim(), newItemArea, atTop = addItemsAtTop)
+                                                viewModel.addItem(
+                                                    newItem.trim(),
+                                                    newItemArea,
+                                                    atTop = addItemsAtTop,
+                                                    barcode = barcodeForTitle(newItem)
+                                                )
                                                 newItem = ""
                                             }
                                         }
@@ -782,7 +961,7 @@ fun ShoppingScreen(
                                     onClick = {
                                         if (newItem.isNotBlank()) {
                                             triggerHeaderPulse()
-                                            viewModel.addItem(newItem.trim(), newItemArea, atTop = addItemsAtTop)
+                                            viewModel.addItem(newItem.trim(), newItemArea, atTop = addItemsAtTop, barcode = barcodeForTitle(newItem))
                                             newItem = ""
                                         }
                                     },
@@ -823,7 +1002,12 @@ fun ShoppingScreen(
                                                 triggerHeaderPulse()
                                                 val suggestionArea: ShoppingArea? =
                                                     ShoppingArea.fromKey(suggestion.areaKey) ?: newItemArea
-                                                viewModel.addItem(suggestion.displayName, suggestionArea, atTop = addItemsAtTop)
+                                                viewModel.addItem(
+                                                    suggestion.displayName,
+                                                    suggestionArea,
+                                                    atTop = addItemsAtTop,
+                                                    barcode = barcodeForTitle(suggestion.displayName)
+                                                )
                                                 if (showCategoryPicker && suggestionArea != null) {
                                                     selectedArea = suggestionArea
                                                 }
@@ -833,7 +1017,10 @@ fun ShoppingScreen(
                                                 coroutineScope.launch {
                                                     productHistoryRepository.deleteProduct(suggestion.normalizedName)
                                                 }
-                                            }
+                                            },
+                                            imagePath = titleImages[
+                                                ScannedProductRepository.normalizeTitle(suggestion.displayName)
+                                            ]
                                         )
 
                                         if (index < autocompleteSuggestions.lastIndex) {
@@ -1310,15 +1497,10 @@ fun ShoppingScreen(
                                                 item = item,
                                                 orderedAreas = orderedAreas,
                                                 selectableAreas = enabledAreas,
-                                                isEditing = editingItemId == item.id,
+                                                isEditing = false,
                                                 onStartEdit = { clickedId ->
-
-                                                    if (editingItemId != null && editingItemId != clickedId) {
-                                                        editingItemId = null
-                                                        return@ShoppingRow
-                                                    }
-
-                                                    editingItemId = clickedId
+                                                    // Tapping an item opens the product dialog instead of renaming in place
+                                                    productSheetKey = "edit:$clickedId"
                                                 },
                                                 onStopEdit = { editingItemId = null },
                                                 viewModel = viewModel,
@@ -1351,9 +1533,18 @@ fun ShoppingScreen(
                                                             name = item.name,
                                                             area = area
                                                         )
+                                                        scannedProductRepository.findByTitle(item.name)?.let {
+                                                            scannedProductRepository.setUserArea(it.barcode, area)
+                                                        }
                                                     }
                                                 },
-                                                showAreaMenu = showItemIcons
+                                                showAreaMenu = showItemIcons,
+                                                productImagePath = if (showProductImages) {
+                                                    item.barcode?.let { barcodeImages[it] }
+                                                        ?: titleImages[ScannedProductRepository.normalizeTitle(item.name)]
+                                                } else {
+                                                    null
+                                                }
                                             )
                                         }
                                     }
@@ -1539,6 +1730,210 @@ fun ShoppingScreen(
                     onClick = { showConfirmDialog = false }
                 ) {
                     Text(t(R.string.clear_completed_confirm_btn_cancel))
+                }
+            }
+        )
+    }
+
+    productSheetState?.takeIf { it.key == productSheetKey }?.let { sheet ->
+        val closeSheet = { productSheetKey = null }
+        ProductSheet(
+            mode = sheet.mode,
+            details = sheet.details,
+            initialTitle = sheet.initialTitle,
+            initialArea = sheet.initialArea,
+            areas = enabledAreas,
+            showCategory = showCategoryPicker,
+            canAssignBarcode = offConsentGiven,
+            onDismiss = closeSheet,
+            onConfirm = { title, area, scanNext ->
+                when (val mode = sheet.mode) {
+                    is ProductSheetMode.Scan -> {
+                        triggerHeaderPulse()
+                        viewModel.addItem(title, area, atTop = addItemsAtTop, barcode = mode.barcode)
+                        if (area != null) selectedArea = area
+                        coroutineScope.launch {
+                            scannedProductRepository.rememberAlias(mode.barcode, title)
+                            if (area != null && area != sheet.suggestedArea) {
+                                scannedProductRepository.setUserArea(mode.barcode, area)
+                            }
+                        }
+                        closeSheet()
+                        if (scanNext) startScan()
+                    }
+                    is ProductSheetMode.Edit -> {
+                        val item = items.firstOrNull { it.id == mode.itemId }
+                        if (item != null) {
+                            val newArea = area ?: item.area
+                            val titleChanged = title != item.name
+                            val areaChanged = newArea != item.area
+                            // Items from before barcodes were stored in the name get theirs now
+                            val barcode = item.barcode ?: sheet.details?.barcode
+                            if (titleChanged || areaChanged || barcode != item.barcode) {
+                                triggerHeaderPulse()
+                                viewModel.updateItem(item, title, newArea, barcode)
+                            }
+                            coroutineScope.launch {
+                                val barcode = sheet.details?.barcode
+                                // The title must stay an alias, or the item loses its product
+                                if (barcode != null) {
+                                    scannedProductRepository.rememberAlias(barcode, title)
+                                }
+                                if (areaChanged && newArea != null) {
+                                    productHistoryRepository.updateStoredProductArea(title, newArea)
+                                    barcode?.let { scannedProductRepository.setUserArea(it, newArea) }
+                                }
+                            }
+                        }
+                        closeSheet()
+                    }
+                }
+            },
+            onDeleteAlias = { alias ->
+                coroutineScope.launch { scannedProductRepository.deleteAlias(alias) }
+            },
+            onRestoreAlias = { alias ->
+                coroutineScope.launch { scannedProductRepository.restoreAlias(alias) }
+            },
+            onAssignBarcode = {
+                (sheet.mode as? ProductSheetMode.Edit)?.let { assignBarcodeItemId = it.itemId }
+                startScan()
+            },
+            // Without consent nothing is asked of Open Food Facts, not even photos
+            loadPhoto = {
+                if (offConsentGiven) {
+                    sheet.details?.product?.barcode?.let { scannedProductRepository.uncroppedPhoto(it) }
+                } else {
+                    null
+                }
+            },
+            onRefresh = if (!offConsentGiven) null else suspend refresh@{
+                // Asks Open Food Facts again, as a new scan would
+                val barcode = sheet.details?.product?.barcode ?: return@refresh null
+                val result = scannedProductRepository.lookup(
+                    barcode,
+                    context.resources.configuration.locales[0].language,
+                    force = true
+                )
+                if (result == null || result.status == ScanLookupResult.Status.UNAVAILABLE) {
+                    Toast.makeText(context, context.getString(R.string.scan_lookup_failed), Toast.LENGTH_LONG).show()
+                    return@refresh null
+                }
+                productSheetReload++
+                // Refreshing resets the category to the one of Open Food Facts, if it gives one:
+                // over an earlier choice of the user and the history
+                val offArea = de.robnice.homeshoplist.data.product.OffCategoryMapping.mappedArea(
+                    de.robnice.homeshoplist.data.product.OffCategoryMapping.parseStoredTags(result.product?.categoryTags)
+                )
+                if (offArea != null) {
+                    scannedProductRepository.setUserArea(barcode, null)
+                    return@refresh offArea
+                }
+                val historyArea = result.preferredTitle?.takeIf { it.isNotBlank() }
+                    ?.let { productHistoryRepository.storedArea(it) }
+                result.suggestedArea(historyArea) ?: ShoppingArea.OTHER
+            },
+            loadLargePhoto = {
+                if (offConsentGiven) {
+                    sheet.details?.product?.barcode?.let { scannedProductRepository.largePhoto(it) }
+                } else {
+                    null
+                }
+            },
+            onSearchOff = if (!offConsentGiven) null else { title ->
+                (sheet.mode as? ProductSheetMode.Edit)?.let {
+                    offSearchQuery = title
+                    offSearchItemId = it.itemId
+                }
+            }
+        )
+    }
+
+    offSearchItemId?.let { itemId ->
+        OffSearchDialog(
+            initialQuery = offSearchQuery,
+            search = { query, page ->
+                scannedProductRepository.search(query, context.resources.configuration.locales[0].language, page)
+            },
+            searchBlocked = { scannedProductRepository.searchBlocked() },
+            loadImage = { hit -> scannedProductRepository.searchImage(hit) },
+            onSelect = { hit ->
+                // From here on exactly as if the item had been given this barcode by "Assign barcode"
+                offSearchItemId = null
+                assignBarcodeItemId = itemId
+                pendingBarcode = hit.barcode
+            },
+            onDismiss = { offSearchItemId = null }
+        )
+    }
+
+    if (showStartupConsent) {
+        // Same question as before the first scan; agreeing shows the scan button
+        val answer: (Boolean) -> Unit = { agreed ->
+            startupConsentAnswered = true
+            coroutineScope.launch {
+                if (agreed) {
+                    dataStore.saveOffConsent(true)
+                }
+                dataStore.saveOffConsentAsked()
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { answer(false) },
+            icon = {
+                Icon(
+                    imageVector = BarcodeScannerIcon,
+                    contentDescription = null
+                )
+            },
+            title = { Text(t(R.string.off_consent_title)) },
+            text = { Text(t(R.string.off_consent_text)) },
+            confirmButton = {
+                TextButton(onClick = { answer(true) }) {
+                    Text(t(R.string.off_consent_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { answer(false) }) {
+                    Text(t(R.string.off_consent_decline))
+                }
+            }
+        )
+    }
+
+    if (showOffConsent) {
+        AlertDialog(
+            onDismissRequest = {
+                showOffConsent = false
+                assignBarcodeItemId = null
+            },
+            icon = {
+                Icon(
+                    imageVector = BarcodeScannerIcon,
+                    contentDescription = null
+                )
+            },
+            title = { Text(t(R.string.off_consent_title)) },
+            text = { Text(t(R.string.off_consent_text)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showOffConsent = false
+                        coroutineScope.launch {
+                            dataStore.saveOffConsent(true)
+                            scanLauncher.launch(Unit)
+                        }
+                    }
+                ) {
+                    Text(t(R.string.off_consent_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showOffConsent = false
+                    assignBarcodeItemId = null
+                }) {
+                    Text(t(R.string.off_consent_decline))
                 }
             }
         )
@@ -1787,7 +2182,8 @@ internal fun HistorySuggestionRow(
     suggestion: ProductHistoryEntity,
     canDelete: Boolean,
     onSelect: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    imagePath: String? = null
 ) {
     val suggestionArea = ShoppingArea.fromKey(suggestion.areaKey) ?: ShoppingArea.OTHER
 
@@ -1800,10 +2196,12 @@ internal fun HistorySuggestionRow(
             .padding(start = 14.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = suggestionArea.emoji,
-            style = MaterialTheme.typography.titleMedium
-        )
+        CategoryIcon(area = suggestionArea)
+
+        if (imagePath != null) {
+            Spacer(Modifier.width(8.dp))
+            ProductThumbnail(imagePath = imagePath, size = 28.dp)
+        }
 
         Spacer(Modifier.width(10.dp))
 
@@ -2307,7 +2705,8 @@ fun ShoppingRow(
     modifier: Modifier = Modifier,
     animateVisibility: Boolean = true,
     showAreaMenu: Boolean = true,
-    allowRename: Boolean = true
+    allowRename: Boolean = true,
+    productImagePath: String? = null
 ) {
     var localChecked by remember(item.id) { mutableStateOf(item.complete) }
     val scope = rememberCoroutineScope()
@@ -2462,6 +2861,26 @@ fun ShoppingRow(
                             MaterialTheme.typography.bodyLarge
                     )
 
+                    // Picture of the product and category icon side by side; each has its own setting
+                    if (productImagePath != null) {
+                        // Opens the product dialog like the title does
+                        ProductThumbnail(
+                            imagePath = productImagePath,
+                            size = 32.dp,
+                            modifier = Modifier
+                                .padding(start = 8.dp, end = if (showAreaMenu) 0.dp else 8.dp)
+                                .then(
+                                    if (allowRename) {
+                                        Modifier.clickable {
+                                            onStartEdit(item.id)
+                                            editText = item.name
+                                        }
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                        )
+                    }
                     if (showAreaMenu) {
                         AreaMenuButton(
                             selectedArea = displayedArea,
@@ -2503,10 +2922,7 @@ internal fun AreaMenuButton(
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         ) {
-            Text(
-                text = selectedArea.emoji,
-                style = MaterialTheme.typography.titleMedium
-            )
+            CategoryIcon(area = selectedArea)
         }
 
         DropdownMenu(
@@ -2520,11 +2936,9 @@ internal fun AreaMenuButton(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text(
-                                text = area.emoji,
-                                modifier = Modifier.width(24.dp),
-                                textAlign = TextAlign.Center
-                            )
+                            Box(modifier = Modifier.width(24.dp), contentAlignment = Alignment.Center) {
+                                CategoryIcon(area = area, iconSize = 20.dp)
+                            }
                             Text(text = area.label())
                         }
                     },
@@ -2538,3 +2952,20 @@ internal fun AreaMenuButton(
     }
 }
 
+
+/** What the product dialog shows; loaded for [key] (see productSheetKey in [ShoppingScreen]). */
+private data class ProductSheetState(
+    val key: String,
+    val mode: ProductSheetMode,
+    val details: ProductDetails?,
+    val initialTitle: String,
+    val initialArea: ShoppingArea?,
+    /** Category the app proposed; a different choice is saved as the user's category of the product. */
+    val suggestedArea: ShoppingArea?
+)
+
+private tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

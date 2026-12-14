@@ -51,6 +51,16 @@
                 android:layout_height="wrap_content"
                 android:textSize="18sp" />
 
+            <!-- Shown instead of the emoji when no category is chosen -->
+            <ImageView
+                android:id="@+id/widget_input_area_none"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_no_category"
+                android:tint="@color/widget_on_surface_variant"
+                android:visibility="gone" />
+
             <ImageView
                 android:id="@+id/widget_input_area_dropdown"
                 android:layout_width="18dp"

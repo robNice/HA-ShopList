@@ -5,5 +5,7 @@ data class ShoppingItem(
     val name: String,
     val complete: Boolean,
     val description: String? = null,
-    val area: ShoppingArea? = null
+    val area: ShoppingArea? = null,
+    /** Barcode of the product (Open Food Facts), stored in the name like the area; see encodeManagedItemName. */
+    val barcode: String? = null
 )
