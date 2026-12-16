@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">Clear history</string>
     <string name="product_history_clear_message">Delete all saved product suggestions, scanned products and product pictures on this device?</string>
     <string name="product_history_clear_confirm">Clear</string>
+    <string name="settings_discard_title">Discard changes?</string>
+    <string name="settings_discard_message">Your changes to the settings have not been saved. Leave the settings anyway?</string>
+    <string name="settings_discard_confirm">Discard</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="support_dialog_title">Support HomeShopList</string>
     <string name="support_dialog_body_1">HomeShopList is a passion project that I develop and maintain in my spare time. I believe that useful software doesn\'t always need a price tag.</string>

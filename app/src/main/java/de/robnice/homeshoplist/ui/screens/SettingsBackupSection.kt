@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,9 +25,11 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import de.robnice.homeshoplist.R
@@ -62,8 +66,8 @@ fun SettingsBackupSection(
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<BackupDialog?>(null) }
     var selected by remember { mutableStateOf(BackupSection.entries.toSet()) }
-    // Product pictures make the file much larger, so they are only included on request
-    var includeImages by remember { mutableStateOf(false) }
+    // Product pictures are included by default; the dialog shows how much they add
+    var includeImages by remember { mutableStateOf(true) }
     var imagesSize by remember { mutableStateOf<Long?>(null) }
     var pendingPassword by remember { mutableStateOf<CharArray?>(null) }
     var importUri by remember { mutableStateOf<Uri?>(null) }
@@ -122,7 +126,7 @@ fun SettingsBackupSection(
         Button(
             onClick = {
                 selected = BackupSection.entries.toSet()
-                includeImages = false
+                includeImages = true
                 imagesSize = null
                 status = null
                 errorMessage = null
@@ -130,8 +134,13 @@ fun SettingsBackupSection(
                 scope.launch { imagesSize = service.productImagesBackupSize() }
             },
             enabled = !busy,
+            contentPadding = BackupButtonPadding,
             modifier = Modifier.weight(1f)
-        ) { ButtonIconLabel(Icons.Default.Upload, t(R.string.settings_backup_export_button)) }
+        ) {
+            ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+                ButtonIconLabel(Icons.Default.Upload, t(R.string.settings_backup_export_button))
+            }
+        }
         OutlinedButton(
             onClick = {
                 status = null
@@ -139,8 +148,13 @@ fun SettingsBackupSection(
                 openDocument.launch(arrayOf(SettingsBackupService.MIME_TYPE, "application/*", "*/*"))
             },
             enabled = !busy,
+            contentPadding = BackupButtonPadding,
             modifier = Modifier.weight(1f)
-        ) { ButtonIconLabel(Icons.Default.Download, t(R.string.settings_backup_import_button)) }
+        ) {
+            ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+                ButtonIconLabel(Icons.Default.Download, t(R.string.settings_backup_import_button))
+            }
+        }
     }
     status?.let {
         Spacer(Modifier.height(8.dp))
@@ -302,7 +316,7 @@ private fun BackupSectionSelectionDialog(
                     if (section == BackupSection.SCANNED_PRODUCTS && imagesOption != null) {
                         val enabled = section in selected
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(start = 32.dp),
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Checkbox(
@@ -315,8 +329,9 @@ private fun BackupSectionSelectionDialog(
                                     R.string.settings_backup_include_images,
                                     imagesOption.size
                                 ),
-                                color = if (enabled) MaterialTheme.colorScheme.onSurface
-                                else MaterialTheme.colorScheme.onSurfaceVariant
+                                // Same color as the other rows; dimmed while scanned products are off
+                                color = if (enabled) Color.Unspecified
+                                else LocalContentColor.current.copy(alpha = 0.38f)
                             )
                         }
                     }
@@ -329,6 +344,9 @@ private fun BackupSectionSelectionDialog(
         dismissButton = { TextButton(onClick = onDismiss) { Text(t(R.string.clear_completed_confirm_btn_cancel)) } }
     )
 }
+
+/** Narrower than the default so "Exportieren"/"Importieren" fit next to each other on one line. */
+private val BackupButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 /** Checkbox "Include product pictures" under the scanned products, with the size it adds. */
 private class ImagesOption(

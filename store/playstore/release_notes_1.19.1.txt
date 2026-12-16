@@ -1,0 +1,174 @@
+<en-US>
+• Settings now ask before discarding unsaved changes
+• New: scan barcodes – name, picture and category come from Open Food Facts (optional, with your consent), also for non-food products
+• Search products by name, product pictures in the list and a redesigned product dialog with aliases
+• If you share a list, everyone should update: older versions remove barcode and picture when they change an item
+</en-US>
+<de-DE>
+• Einstellungen fragen nach, bevor ungespeicherte Änderungen verworfen werden
+• Neu: Barcodes scannen – Name, Bild und Kategorie kommen von Open Food Facts (optional, mit deiner Zustimmung), auch für Non-Food-Produkte
+• Produkte per Name suchen, Produktbilder in der Liste und ein neu gestalteter Produkt-Dialog mit Aliasen
+• Teilst du eine Liste, sollten alle aktualisieren: Ältere Versionen entfernen Barcode und Bild, wenn sie einen Eintrag ändern
+</de-DE>
+<ar>
+• الإعدادات تسأل الآن قبل تجاهل التغييرات غير المحفوظة
+• جديد: مسح الباركود – الاسم والصورة والفئة من Open Food Facts (اختياري وبموافقتك)، وللمنتجات غير الغذائية أيضًا
+• البحث عن المنتجات بالاسم، وصور المنتجات في القائمة، ونافذة منتج بتصميم جديد مع الأسماء البديلة
+• إذا كنت تشارك قائمة فيجب أن يحدّث الجميع: الإصدارات الأقدم تحذف الباركود والصورة عند تعديل عنصر
+</ar>
+<cs-CZ>
+• Nastavení se nyní zeptá, než zahodí neuložené změny
+• Novinka: skenování čárových kódů – název, obrázek a kategorie z Open Food Facts (volitelně, s vaším souhlasem), i pro nepotravinové výrobky
+• Hledání produktů podle názvu, obrázky produktů v seznamu a přepracované okno produktu s aliasy
+• Sdílíte-li seznam, měli by aktualizovat všichni: starší verze při úpravě položky odstraní čárový kód i obrázek
+</cs-CZ>
+<da-DK>
+• Indstillinger spørger nu, før ikke-gemte ændringer kasseres
+• Nyt: scan stregkoder – navn, billede og kategori kommer fra Open Food Facts (valgfrit, med dit samtykke), også for nonfood-produkter
+• Søg efter produkter ved navn, produktbilleder i listen og en nydesignet produktdialog med aliasser
+• Deler du en liste, bør alle opdatere: ældre versioner fjerner stregkode og billede, når de ændrer en vare
+</da-DK>
+<es-419>
+• Los ajustes preguntan antes de descartar cambios sin guardar
+• Nuevo: escanea códigos de barras – nombre, imagen y categoría desde Open Food Facts (opcional, con tu consentimiento), también para productos no alimentarios
+• Busca productos por nombre, imágenes de productos en la lista y un diálogo de producto rediseñado con alias
+• Si compartes una lista, todos deberían actualizar: las versiones anteriores quitan el código y la imagen al cambiar un artículo
+</es-419>
+<es-ES>
+• Los ajustes preguntan antes de descartar cambios sin guardar
+• Nuevo: escanea códigos de barras – nombre, imagen y categoría desde Open Food Facts (opcional, con tu consentimiento), también para productos no alimentarios
+• Busca productos por nombre, imágenes de productos en la lista y un diálogo de producto rediseñado con alias
+• Si compartes una lista, todos deberían actualizar: las versiones anteriores quitan el código y la imagen al cambiar un artículo
+</es-ES>
+<fi-FI>
+• Asetukset kysyvät ennen tallentamattomien muutosten hylkäämistä
+• Uutta: viivakoodien skannaus – nimi, kuva ja kategoria Open Food Factsista (valinnainen, suostumuksellasi), myös muille kuin elintarvikkeille
+• Tuotteiden haku nimellä, tuotekuvat listassa ja uudistettu tuoteikkuna aliaksineen
+• Jos jaat listan, kaikkien kannattaa päivittää: vanhemmat versiot poistavat viivakoodin ja kuvan muokatessaan tuotetta
+</fi-FI>
+<fr-FR>
+• Paramètres : confirmation avant d’abandonner les modifications
+• Nouveau : scanne des codes-barres – nom, image et catégorie viennent d’Open Food Facts (facultatif, avec ton accord), aussi pour les produits non alimentaires
+• Recherche de produits par nom, images des produits dans la liste et boîte de dialogue produit repensée avec alias
+• Si tu partages une liste, tout le monde devrait mettre à jour : les anciennes versions retirent code-barres et image en modifiant un article
+</fr-FR>
+<hi-IN>
+• सेटिंग्स अब बिना सहेजे बदलाव छोड़ने से पहले पूछती हैं
+• नया: बारकोड स्कैन करें – नाम, तस्वीर और श्रेणी Open Food Facts से (वैकल्पिक, आपकी सहमति से), गैर-खाद्य उत्पादों के लिए भी
+• नाम से उत्पाद खोजें, सूची में उत्पाद की तस्वीरें और उपनामों के साथ नए डिज़ाइन वाला उत्पाद डायलॉग
+• अगर आप सूची साझा करते हैं, तो सभी अपडेट करें: पुराने संस्करण किसी आइटम को बदलते समय बारकोड और तस्वीर हटा देते हैं
+</hi-IN>
+<hu-HU>
+• A beállítások rákérdeznek, mielőtt elvetik a nem mentett módosításokat
+• Újdonság: vonalkódok beolvasása – név, kép és kategória az Open Food Factsből (opcionális, az ön hozzájárulásával), nem élelmiszerekhez is
+• Termékkeresés név alapján, termékképek a listában és megújult termékablak álnevekkel
+• Ha megoszt egy listát, mindenki frissítsen: a régebbi verziók egy tétel módosításakor törlik a vonalkódot és a képet
+</hu-HU>
+<id>
+• Pengaturan kini bertanya sebelum membuang perubahan yang belum disimpan
+• Baru: pindai barcode – nama, gambar, dan kategori dari Open Food Facts (opsional, dengan persetujuan Anda), juga untuk produk non-makanan
+• Cari produk berdasarkan nama, gambar produk di daftar, dan dialog produk yang didesain ulang dengan alias
+• Jika Anda berbagi daftar, semua sebaiknya memperbarui: versi lama menghapus barcode dan gambar saat mengubah item
+</id>
+<it-IT>
+• Le impostazioni chiedono conferma prima di scartare le modifiche non salvate
+• Novità: scansiona i codici a barre – nome, immagine e categoria da Open Food Facts (facoltativo, con il tuo consenso), anche per prodotti non alimentari
+• Cerca prodotti per nome, immagini dei prodotti nella lista e una finestra del prodotto ridisegnata con alias
+• Se condividi una lista, tutti dovrebbero aggiornare: le versioni precedenti rimuovono codice e immagine quando modificano un articolo
+</it-IT>
+<iw-IL>
+• ההגדרות שואלות לפני ביטול שינויים שלא נשמרו
+• חדש: סריקת ברקודים – שם, תמונה וקטגוריה מ-Open Food Facts (אופציונלי, בהסכמתך), גם למוצרים שאינם מזון
+• חיפוש מוצרים לפי שם, תמונות מוצרים ברשימה וחלון מוצר בעיצוב חדש עם כינויים
+• אם הרשימה משותפת, כולם צריכים לעדכן: גרסאות ישנות מסירות ברקוד ותמונה כשהן משנות פריט
+</iw-IL>
+<ja-JP>
+• 設定：未保存の変更を破棄する前に確認するように
+• 新機能：バーコードをスキャン – 名前・画像・カテゴリを Open Food Facts から取得（任意、同意が必要）。食品以外の商品にも対応
+• 商品名で検索、リストに商品画像を表示、別名付きの新しい商品ダイアログ
+• リストを共有している場合は全員が更新してください：古いバージョンで品目を変更するとバーコードと画像が消えます
+</ja-JP>
+<ko-KR>
+• 설정: 저장하지 않은 변경 사항을 버리기 전에 확인합니다
+• 새 기능: 바코드 스캔 – 이름, 이미지, 카테고리를 Open Food Facts에서 가져옵니다(선택, 동의 필요). 식품이 아닌 제품도 지원
+• 이름으로 제품 검색, 목록의 제품 이미지, 별칭이 있는 새 제품 대화상자
+• 목록을 공유한다면 모두 업데이트하세요: 이전 버전은 품목을 수정할 때 바코드와 이미지를 지웁니다
+</ko-KR>
+<nl-NL>
+• Instellingen vragen eerst of niet-opgeslagen wijzigingen weg mogen
+• Nieuw: barcodes scannen – naam, afbeelding en categorie komen van Open Food Facts (optioneel, met je toestemming), ook voor non-foodproducten
+• Producten zoeken op naam, productafbeeldingen in de lijst en een vernieuwd productvenster met aliassen
+• Deel je een lijst, dan moet iedereen updaten: oudere versies verwijderen barcode en afbeelding als ze een artikel wijzigen
+</nl-NL>
+<no-NO>
+• Innstillinger spør nå før ulagrede endringer forkastes
+• Nytt: skann strekkoder – navn, bilde og kategori hentes fra Open Food Facts (valgfritt, med ditt samtykke), også for andre produkter enn mat
+• Søk etter produkter på navn, produktbilder i listen og en ny produktdialog med aliaser
+• Deler du en liste, bør alle oppdatere: eldre versjoner fjerner strekkode og bilde når de endrer en vare
+</no-NO>
+<pl-PL>
+• Ustawienia pytają przed odrzuceniem niezapisanych zmian
+• Nowość: skanowanie kodów kreskowych – nazwa, zdjęcie i kategoria z Open Food Facts (opcjonalnie, za Twoją zgodą), także dla produktów niespożywczych
+• Wyszukiwanie produktów po nazwie, zdjęcia produktów na liście i odświeżone okno produktu z aliasami
+• Jeśli udostępniasz listę, wszyscy powinni zaktualizować: starsze wersje usuwają kod i zdjęcie przy zmianie artykułu
+</pl-PL>
+<pt-BR>
+• As configurações perguntam antes de descartar alterações não salvas
+• Novo: escaneie códigos de barras – nome, imagem e categoria vêm do Open Food Facts (opcional, com seu consentimento), também para produtos não alimentícios
+• Busque produtos pelo nome, imagens dos produtos na lista e uma janela de produto redesenhada com apelidos
+• Se você compartilha uma lista, todos devem atualizar: versões antigas removem código e imagem ao alterar um item
+</pt-BR>
+<ro>
+• Setările întreabă înainte de a renunța la modificările nesalvate
+• Nou: scanează coduri de bare – numele, imaginea și categoria vin de la Open Food Facts (opțional, cu acordul tău), și pentru produse nealimentare
+• Căutare produse după nume, imagini ale produselor în listă și o fereastră de produs reproiectată, cu aliasuri
+• Dacă partajezi o listă, toți ar trebui să actualizeze: versiunile mai vechi șterg codul și imaginea când modifică un articol
+</ro>
+<ru-RU>
+• Настройки спрашивают, прежде чем отменить несохранённые изменения
+• Новое: сканирование штрихкодов – название, изображение и категория из Open Food Facts (по желанию, с вашего согласия), и для непродовольственных товаров
+• Поиск товаров по названию, изображения товаров в списке и обновлённое окно товара с псевдонимами
+• Если вы делитесь списком, обновитесь все: старые версии удаляют штрихкод и изображение при изменении записи
+</ru-RU>
+<sk>
+• Nastavenia sa spýtajú, než zahodia neuložené zmeny
+• Novinka: skenovanie čiarových kódov – názov, obrázok a kategória z Open Food Facts (voliteľne, s vaším súhlasom), aj pre nepotravinové produkty
+• Hľadanie produktov podľa názvu, obrázky produktov v zozname a prepracované okno produktu s aliasmi
+• Ak zdieľate zoznam, mali by aktualizovať všetci: staršie verzie pri úprave položky odstránia kód aj obrázok
+</sk>
+<sv-SE>
+• Inställningar frågar nu innan osparade ändringar slängs
+• Nytt: skanna streckkoder – namn, bild och kategori hämtas från Open Food Facts (valfritt, med ditt samtycke), även för andra produkter än mat
+• Sök produkter på namn, produktbilder i listan och en ny produktdialog med alias
+• Delar du en lista bör alla uppdatera: äldre versioner tar bort streckkod och bild när de ändrar en vara
+</sv-SE>
+<th>
+• การตั้งค่าจะถามก่อนทิ้งการเปลี่ยนแปลงที่ยังไม่บันทึก
+• ใหม่: สแกนบาร์โค้ด – ชื่อ รูปภาพ และหมวดหมู่จาก Open Food Facts (ไม่บังคับ ต้องได้รับความยินยอม) รองรับสินค้าที่ไม่ใช่อาหารด้วย
+• ค้นหาสินค้าตามชื่อ รูปสินค้าในรายการ และหน้าต่างสินค้าดีไซน์ใหม่พร้อมชื่อแทน
+• หากแชร์รายการ ทุกคนควรอัปเดต: เวอร์ชันเก่าจะลบบาร์โค้ดและรูปเมื่อแก้ไขรายการ
+</th>
+<tr-TR>
+• Ayarlar, kaydedilmemiş değişiklikleri atmadan önce sorar
+• Yeni: barkod tarama – ad, resim ve kategori Open Food Facts'ten gelir (isteğe bağlı, onayınla), gıda dışı ürünler için de
+• Ürünleri adıyla arama, listede ürün resimleri ve takma adlarla yeniden tasarlanan ürün penceresi
+• Bir listeyi paylaşıyorsan herkes güncellemeli: eski sürümler bir ürünü değiştirirken barkodu ve resmi siler
+</tr-TR>
+<uk>
+• Налаштування питають, перш ніж скасувати незбережені зміни
+• Нове: сканування штрихкодів – назва, зображення й категорія з Open Food Facts (за бажанням, з вашої згоди), також для непродовольчих товарів
+• Пошук товарів за назвою, зображення товарів у списку й оновлене вікно товару з псевдонімами
+• Якщо ви ділитеся списком, оновіться всі: старіші версії видаляють штрихкод і зображення під час зміни запису
+</uk>
+<vi>
+• Cài đặt sẽ hỏi trước khi bỏ các thay đổi chưa lưu
+• Mới: quét mã vạch – tên, hình ảnh và danh mục lấy từ Open Food Facts (tùy chọn, khi bạn đồng ý), cả cho sản phẩm không phải thực phẩm
+• Tìm sản phẩm theo tên, hình sản phẩm trong danh sách và hộp thoại sản phẩm thiết kế mới với bí danh
+• Nếu bạn chia sẻ danh sách, mọi người nên cập nhật: phiên bản cũ sẽ xóa mã vạch và hình khi sửa một mục
+</vi>
+<zh-CN>
+• 设置在放弃未保存的更改前会先询问
+• 新功能：扫描条形码 – 名称、图片和类别来自 Open Food Facts（可选，需要你的同意），也支持非食品商品
+• 按名称搜索商品、列表中显示商品图片，以及带别名的全新商品对话框
+• 如果共享列表，所有人都应更新：旧版本修改条目时会删除条形码和图片
+</zh-CN>

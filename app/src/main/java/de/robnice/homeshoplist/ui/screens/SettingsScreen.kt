@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -316,6 +318,7 @@ fun SettingsScreen(
         mutableStateOf(storedShowClearCompleted)
     }
     var addItemsAtTop by rememberSaveable(storedAddItemsAtTop) { mutableStateOf(storedAddItemsAtTop) }
+    var notificationsDraft by rememberSaveable(notificationsEnabled) { mutableStateOf(notificationsEnabled) }
     // All markets are edited as a draft and stored together with the Save button
     var marketsDraft by remember { mutableStateOf<List<ShoppingMarket>>(emptyList()) }
     // Only selects which market is edited here; the active market is chosen on the shopping screen
@@ -343,6 +346,9 @@ fun SettingsScreen(
     var confirmedHttpUrl by remember { mutableStateOf("") }
     var showInsecureUrlDialog by remember { mutableStateOf(false) }
     var saveAfterHttpDialog by remember { mutableStateOf(false) }
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    // The back gesture leaves like the system would, "Cancel" uses leaveSettings()
+    var discardViaBack by remember { mutableStateOf(false) }
 
     fun isUnconfirmedHttpUrl(): Boolean {
         val cleanedUrl = normalizeHaUrl(url)
@@ -447,6 +453,41 @@ fun SettingsScreen(
         }
     }
 
+    // Compares the drafts with the stored values, so "Cancel" can ask before discarding them
+    fun hasUnsavedChanges(): Boolean =
+        offlineMode != storedOfflineMode ||
+            normalizeHaUrl(url) != normalizeHaUrl(storedUrl) ||
+            token.trim() != storedToken.trim() ||
+            listDisplayMode != ShoppingListDisplayMode.fromStorage(storedListDisplayMode) ||
+            showItemIcons != storedShowItemIcons ||
+            showProductImages != storedShowProductImages ||
+            offConsent != storedOffConsent ||
+            showClearCompleted != storedShowClearCompleted ||
+            addItemsAtTop != storedAddItemsAtTop ||
+            notificationsDraft != notificationsEnabled ||
+            (storedMarkets != null && marketsDraft != storedMarkets)
+
+    fun leaveSettings() {
+        val popped = navController.popBackStack()
+        if (!popped) {
+            if (storedOfflineMode || (storedUrl.isNotBlank() && storedToken.isNotBlank())) {
+                navController.navigate(Screen.Shopping.route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        inclusive = true
+                    }
+                    launchSingleTop = true
+                }
+            } else {
+                navController.navigate(Screen.Settings.route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        inclusive = true
+                    }
+                    launchSingleTop = true
+                }
+            }
+        }
+    }
+
     fun saveSettings() {
         val cleanedUrl = normalizeHaUrl(url)
         val cleanedToken = token.trim()
@@ -466,6 +507,7 @@ fun SettingsScreen(
                 showProductImages = showProductImages
             )
             dataStore.saveOffConsent(offConsent)
+            dataStore.setNotificationsEnabled(notificationsDraft)
             // The watch gets the saved values via WearSettingsPublisher.publishOnChange
             navController.navigate(Screen.Shopping.route) {
                 popUpTo(navController.graph.findStartDestination().id) {
@@ -474,6 +516,12 @@ fun SettingsScreen(
                 launchSingleTop = true
             }
         }
+    }
+
+    // The back gesture asks too, as long as there are unsaved changes
+    BackHandler(enabled = hasUnsavedChanges()) {
+        discardViaBack = true
+        showDiscardDialog = true
     }
 
     Surface(
@@ -489,12 +537,20 @@ fun SettingsScreen(
                 .safeDrawingPadding()
                 .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 0.dp)
         ) {
-            Text(
-                text = t(R.string.settings_title),
-                style = MaterialTheme.typography.headlineMedium
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = t(R.string.settings_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             TabRow(
                 selectedTabIndex = pagerState.currentPage,
@@ -856,13 +912,9 @@ fun SettingsScreen(
                                 SettingsCardSwitchRow(
                                     text = t(R.string.notifications_enabled),
                                     icon = null,
-                                    checked = notificationsEnabled && !offlineMode,
+                                    checked = notificationsDraft && !offlineMode,
                                     enabled = !offlineMode,
-                                    onCheckedChange = {
-                                        coroutineScope.launch {
-                                            dataStore.setNotificationsEnabled(it)
-                                        }
-                                    }
+                                    onCheckedChange = { notificationsDraft = it }
                                 )
                             }
 
@@ -1037,23 +1089,11 @@ fun SettingsScreen(
             ) {
                 TextButton(
                     onClick = {
-                        val popped = navController.popBackStack()
-                        if (!popped) {
-                            if (storedOfflineMode || (storedUrl.isNotBlank() && storedToken.isNotBlank())) {
-                                navController.navigate(Screen.Shopping.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        inclusive = true
-                                    }
-                                    launchSingleTop = true
-                                }
-                            } else {
-                                navController.navigate(Screen.Settings.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        inclusive = true
-                                    }
-                                    launchSingleTop = true
-                                }
-                            }
+                        if (hasUnsavedChanges()) {
+                            discardViaBack = false
+                            showDiscardDialog = true
+                        } else {
+                            leaveSettings()
                         }
                     },
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
@@ -1153,6 +1193,40 @@ fun SettingsScreen(
                 }
             )
         }
+    }
+
+    if (showDiscardDialog) {
+        AlertDialog(
+            onDismissRequest = { showDiscardDialog = false },
+            title = { Text(t(R.string.settings_discard_title)) },
+            text = { Text(t(R.string.settings_discard_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDiscardDialog = false
+                        if (discardViaBack) {
+                            // Same as an ordinary back gesture: close the app if settings is the first screen
+                            if (!navController.popBackStack()) {
+                                var ctx: Context? = context
+                                while (ctx is android.content.ContextWrapper && ctx !is Activity) {
+                                    ctx = ctx.baseContext
+                                }
+                                (ctx as? Activity)?.finish()
+                            }
+                        } else {
+                            leaveSettings()
+                        }
+                    }
+                ) {
+                    Text(t(R.string.settings_discard_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDiscardDialog = false }) {
+                    Text(t(R.string.clear_completed_confirm_btn_cancel))
+                }
+            }
+        )
     }
 
     if (showHistoryClearDialog) {
