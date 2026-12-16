@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">기록 삭제</string>
     <string name="product_history_clear_message">이 기기에 저장된 모든 제품 제안, 스캔한 제품, 제품 이미지를 삭제할까요?</string>
     <string name="product_history_clear_confirm">삭제</string>
+    <string name="settings_discard_title">변경 사항을 버릴까요?</string>
+    <string name="settings_discard_message">설정 변경 사항이 저장되지 않았습니다. 그래도 설정을 나갈까요?</string>
+    <string name="settings_discard_confirm">버리기</string>
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="support_dialog_title">HomeShopList 후원하기</string>
     <string name="support_dialog_body_1">HomeShopList는 제가 여가 시간에 개발하고 유지하는 열정 프로젝트입니다. 유용한 소프트웨어에 항상 가격표가 필요한 것은 아니라고 생각합니다.</string>

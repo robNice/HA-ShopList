@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">Effacer l’historique</string>
     <string name="product_history_clear_message">Supprimer toutes les suggestions de produits, les produits scannés et les images de produits enregistrés sur cet appareil ?</string>
     <string name="product_history_clear_confirm">Effacer</string>
+    <string name="settings_discard_title">Abandonner les modifications ?</string>
+    <string name="settings_discard_message">Vos modifications des paramètres n’ont pas été enregistrées. Quitter les paramètres quand même ?</string>
+    <string name="settings_discard_confirm">Abandonner</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="support_dialog_title">Soutenir HomeShopList</string>
     <string name="support_dialog_body_1">HomeShopList est un projet passion que je développe et maintiens pendant mon temps libre. Je pense qu\'un logiciel utile n\'a pas toujours besoin d\'avoir un prix.</string>

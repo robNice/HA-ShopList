@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">履歴を削除</string>
     <string name="product_history_clear_message">この端末に保存されているすべての商品候補、スキャンした商品、商品画像を削除しますか？</string>
     <string name="product_history_clear_confirm">削除</string>
+    <string name="settings_discard_title">変更を破棄しますか？</string>
+    <string name="settings_discard_message">設定の変更は保存されていません。このまま設定を閉じますか？</string>
+    <string name="settings_discard_confirm">破棄</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="support_dialog_title">HomeShopList を支援</string>
     <string name="support_dialog_body_1">HomeShopList は、私が空き時間に開発・保守している趣味のプロジェクトです。役に立つソフトウェアに、必ずしも値段は必要ないと考えています。</string>

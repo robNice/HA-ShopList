@@ -21,7 +21,10 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import de.robnice.homeshoplist.ui.components.BarcodeScannerIcon
 import de.robnice.homeshoplist.ui.navigation.Screen
@@ -1226,9 +1229,16 @@ fun ShoppingScreen(
                             .weight(1f)
                             .fillMaxWidth()
                     ) {
+                        // The "clear completed" button is the last row: at the bottom of the screen
+                        // while everything fits, pushed further down by a longer list.
+                        val showClearCompletedButton = showClearCompleted && completedItems.isNotEmpty()
                         LazyColumn(
                             state = lazyListState,
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalArrangement = if (showClearCompletedButton) {
+                                SpacedByWithLastAtBottom(4.dp)
+                            } else {
+                                Arrangement.spacedBy(4.dp)
+                            },
                             modifier = Modifier
                                 .fillMaxSize()
                                 .onGloballyPositioned { coords ->
@@ -1348,9 +1358,14 @@ fun ShoppingScreen(
                                                                     draggingItemId = item.id
                                                                     droppedItemId = null
                                                                     pendingCommittedOrderIds = null
-                                                                    dragStartItemBounds = itemBounds.toMap()
-                                                                    dragStartSlotBounds = slotBounds.toMap()
-                                                                    dragStartHeaderBounds = headerBounds.toMap()
+                                                                    // The bounds maps keep entries of rows that were scrolled away or
+                                                                    // moved; only rows on screen right now have valid positions.
+                                                                    val visibleKeys = lazyListState.layoutInfo.visibleItemsInfo
+                                                                        .map { it.key }
+                                                                        .toSet()
+                                                                    dragStartItemBounds = itemBounds.filterKeys { "open_$it" in visibleKeys }
+                                                                    dragStartSlotBounds = slotBounds.filterKeys { it in visibleKeys }
+                                                                    dragStartHeaderBounds = headerBounds.filterKeys { "header_$it" in visibleKeys }
                                                                     dragStartItemSlotAnchors = currentItemSlotAnchors
                                                                     dragStartDropSlotsByKey =
                                                                         currentOpenDisplayEntries
@@ -1630,6 +1645,61 @@ fun ShoppingScreen(
                                 }
                                 }
                             }
+
+                            if (showClearCompletedButton) {
+                                item(key = "clear_completed") {
+                                    Column {
+                                        Spacer(Modifier.height(24.dp))
+                                        HorizontalDivider(
+                                            Modifier,
+                                            DividerDefaults.Thickness,
+                                            DividerDefaults.color
+                                        )
+                                        Spacer(Modifier.height(12.dp))
+
+                                        Button(
+                                            onClick = { showConfirmDialog = true },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(52.dp),
+
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = if (isSystemInDarkTheme()) {
+                                                    BrandOrange.copy(alpha = 0.24f)
+                                                } else {
+                                                    BrandOrange.copy(alpha = 0.18f)
+                                                },
+                                                contentColor = if (isSystemInDarkTheme()) {
+                                                    Color(0xFFFFE7C2)
+                                                } else {
+                                                    Color(0xFF7A4A00)
+                                                }
+                                            ),
+                                            border = BorderStroke(
+                                                1.dp,
+                                                if (isSystemInDarkTheme()) {
+                                                    BrandOrange.copy(alpha = 0.48f)
+                                                } else {
+                                                    BrandOrange.copy(alpha = 0.38f)
+                                                }
+                                            ),
+                                            shape = RoundedCornerShape(14.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.DeleteSweep,
+                                                contentDescription = null
+                                            )
+
+                                            Spacer(Modifier.width(10.dp))
+
+                                            Text(
+                                                text = t(R.string.clear_completed),
+                                                style = MaterialTheme.typography.titleMedium
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         val dragPreviewOffsetX = with(LocalDensity.current) { 12.dp.roundToPx() }
@@ -1653,61 +1723,6 @@ fun ShoppingScreen(
                             )
                         }
                     }
-                    }
-
-
-                    val hasCompleted = items.any { it.complete }
-
-                    if (showClearCompleted && hasCompleted) {
-                        Spacer(Modifier.height(24.dp))
-                        HorizontalDivider(
-                            Modifier,
-                            DividerDefaults.Thickness,
-                            DividerDefaults.color
-                        )
-                        Spacer(Modifier.height(12.dp))
-
-                        Button(
-                            onClick = { showConfirmDialog = true },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(52.dp),
-
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (isSystemInDarkTheme()) {
-                                    BrandOrange.copy(alpha = 0.24f)
-                                } else {
-                                    BrandOrange.copy(alpha = 0.18f)
-                                },
-                                contentColor = if (isSystemInDarkTheme()) {
-                                    Color(0xFFFFE7C2)
-                                } else {
-                                    Color(0xFF7A4A00)
-                                }
-                            ),
-                            border = BorderStroke(
-                                1.dp,
-                                if (isSystemInDarkTheme()) {
-                                    BrandOrange.copy(alpha = 0.48f)
-                                } else {
-                                    BrandOrange.copy(alpha = 0.38f)
-                                }
-                            ),
-                            shape = RoundedCornerShape(14.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteSweep,
-                                contentDescription = null
-                            )
-
-                            Spacer(Modifier.width(10.dp))
-
-                            Text(
-                                text = t(R.string.clear_completed),
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                        }
-
                     }
                 }
             }
@@ -2237,7 +2252,7 @@ private fun AreaHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 10.dp, bottom = 6.dp)
+            .padding(top = 10.dp, bottom = 2.dp)
             .graphicsLayer {
                 alpha = if (visible) 1f else 0f
             },
@@ -2469,6 +2484,11 @@ private fun resolveActiveDropSlotKey(
     slotBounds: Map<String, DropSlotBounds>,
     allowedSlotKeys: Set<String>
 ): String? {
+    // Still over its own place: the item stays where it is
+    itemBounds[draggedItemId]?.let { own ->
+        if (pointerYInRoot in own.topInRoot..(own.topInRoot + own.height)) return null
+    }
+
     headerBounds.entries
         .asSequence()
         .filter { (areaKey, bounds) ->
@@ -2611,7 +2631,7 @@ private fun DropSlotSpacer(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (visible) 14.dp else 0.dp),
+            .height(if (visible) 5.dp else 0.dp),
         contentAlignment = Alignment.Center
     ) {}
 }
@@ -2653,11 +2673,38 @@ private fun DragPreviewCard(
             Spacer(Modifier.width(8.dp))
             Text(
                 text = item.name,
-                style = MaterialTheme.typography.bodyLarge
+                style = itemNameTextStyle()
             )
         }
     }
 }
+
+/**
+ * Like [Arrangement.spacedBy], but while all rows fit on screen the last row is moved to the
+ * bottom. A longer list pushes it down like any other row. LazyColumn uses the arrangement only
+ * while the content is shorter than the viewport.
+ */
+private class SpacedByWithLastAtBottom(private val space: Dp) : Arrangement.Vertical {
+    override val spacing: Dp = space
+
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        val gap = space.roundToPx()
+        var y = 0
+        sizes.forEachIndexed { index, size ->
+            outPositions[index] = y
+            y += size + gap
+        }
+        if (sizes.isNotEmpty()) {
+            val last = sizes.lastIndex
+            outPositions[last] = maxOf(outPositions[last], totalSize - sizes[last])
+        }
+    }
+}
+
+/** Item names in the list, a little smaller than bodyLarge (16 sp). */
+@Composable
+private fun itemNameTextStyle() =
+    MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 22.sp)
 
 @Composable
 private fun ActiveDropIndicator(
@@ -2857,12 +2904,12 @@ fun ShoppingRow(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         style = if (localChecked)
-                            MaterialTheme.typography.bodyLarge.copy(
+                            itemNameTextStyle().copy(
                                 color = completedTextColor,
                                 textDecoration = TextDecoration.LineThrough
                             )
                         else
-                            MaterialTheme.typography.bodyLarge
+                            itemNameTextStyle()
                     )
 
                     // Picture of the product and category icon side by side; each has its own setting

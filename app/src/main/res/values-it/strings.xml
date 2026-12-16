@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">Cancella cronologia</string>
     <string name="product_history_clear_message">Eliminare tutti i suggerimenti di prodotti, i prodotti scansionati e le immagini dei prodotti salvati su questo dispositivo?</string>
     <string name="product_history_clear_confirm">Cancella</string>
+    <string name="settings_discard_title">Scartare le modifiche?</string>
+    <string name="settings_discard_message">Le modifiche alle impostazioni non sono state salvate. Uscire comunque dalle impostazioni?</string>
+    <string name="settings_discard_confirm">Scarta</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="support_dialog_title">Sostieni HomeShopList</string>
     <string name="support_dialog_body_1">HomeShopList è un progetto nato dalla passione che sviluppo e mantengo nel mio tempo libero. Credo che un software utile non debba sempre avere un prezzo.</string>

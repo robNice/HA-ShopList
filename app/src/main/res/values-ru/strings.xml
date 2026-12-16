@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">Очистить историю</string>
     <string name="product_history_clear_message">Удалить все сохранённые подсказки продуктов, отсканированные товары и изображения товаров на этом устройстве?</string>
     <string name="product_history_clear_confirm">Очистить</string>
+    <string name="settings_discard_title">Отменить изменения?</string>
+    <string name="settings_discard_message">Изменения настроек не сохранены. Всё равно выйти из настроек?</string>
+    <string name="settings_discard_confirm">Отменить</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="support_dialog_title">Поддержать HomeShopList</string>
     <string name="support_dialog_body_1">HomeShopList — проект, который я с увлечением разрабатываю и поддерживаю в свободное время. Я считаю, что полезным программам не всегда нужен ценник.</string>

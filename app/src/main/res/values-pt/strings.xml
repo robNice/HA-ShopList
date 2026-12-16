@@ -52,6 +52,9 @@
     <string name="product_history_clear_title">Limpar histórico</string>
     <string name="product_history_clear_message">Apagar todas as sugestões de produtos, os produtos digitalizados e as imagens de produtos guardados neste dispositivo?</string>
     <string name="product_history_clear_confirm">Limpar</string>
+    <string name="settings_discard_title">Descartar alterações?</string>
+    <string name="settings_discard_message">As alterações nas definições não foram guardadas. Sair das definições mesmo assim?</string>
+    <string name="settings_discard_confirm">Descartar</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="support_dialog_title">Apoiar o HomeShopList</string>
     <string name="support_dialog_body_1">O HomeShopList é um projeto pessoal que desenvolvo e mantenho no meu tempo livre. Acredito que software útil nem sempre precisa de ter um preço.</string>
