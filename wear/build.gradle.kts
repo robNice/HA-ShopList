@@ -11,8 +11,8 @@ android {
         applicationId = "de.robnice.homeshoplist"
         minSdk = 26
         targetSdk = 35
-        versionCode = 101017003
-        versionName = "1.17.3-wear"
+        versionCode = 101019002
+        versionName = "1.19.2-wear"
     }
 
     compileOptions {

@@ -168,6 +168,70 @@ class WearListSyncTest {
         assertEquals(before + 1, server.calls)
     }
 
+    @Test
+    fun `list from the phone is stored without a connection`() {
+        val sync = loaded()
+        server.offline = true
+
+        val items = sync.applyFromPhone(phoneList("bread", "milk"), loadedAt = System.currentTimeMillis())
+
+        assertEquals(listOf("bread", "milk"), items?.map { it.id })
+        assertEquals(listOf("bread", "milk"), sync("todo.a").cachedItems()?.map { it.id })
+    }
+
+    @Test
+    fun `list from the phone keeps changes that were not sent yet`() {
+        val sync = loaded()
+        server.offline = true
+        sync.toggle(sync.cachedItems()!!.single(), complete = true)
+
+        val items = sync.applyFromPhone(phoneList("bread", "milk"), loadedAt = System.currentTimeMillis())!!
+
+        assertTrue(items.first { it.id == "bread" }.complete)
+        assertFalse(items.first { it.id == "milk" }.complete)
+        assertTrue(sync.hasPendingChanges())
+    }
+
+    @Test
+    fun `older list from the phone does not undo a change sent since then`() {
+        val sync = loaded()
+        val loadedByPhone = System.currentTimeMillis() - 1
+        sync.toggle(sync.cachedItems()!!.single(), complete = true)
+        sync.run(fetch = false)
+
+        assertNull(sync.applyFromPhone(phoneList("bread"), loadedByPhone))
+        assertTrue(sync.cachedItems()!!.single().complete)
+    }
+
+    @Test
+    fun `phone clock ahead does not block its next list`() {
+        val sync = loaded()
+        val ahead = System.currentTimeMillis() + 60_000
+        assertEquals(1, sync.applyFromPhone(phoneList("milk"), ahead)?.size)
+        assertEquals(2, sync.applyFromPhone(phoneList("milk", "eggs"), System.currentTimeMillis())?.size)
+    }
+
+    @Test
+    fun `list from the phone during a load is not replaced by the older answer`() {
+        val sync = loaded()
+        server.beforeListAnswer = {
+            sync.applyFromPhone(phoneList("bread", "milk"), loadedAt = System.currentTimeMillis() + 1_000)
+        }
+        Thread.sleep(5)
+
+        assertEquals(listOf("bread", "milk"), sync.run().items.map { it.id })
+    }
+
+    @Test
+    fun `unreadable list from the phone is ignored`() {
+        val sync = loaded()
+        assertNull(sync.applyFromPhone("no list", System.currentTimeMillis()))
+        assertEquals(1, sync.cachedItems()?.size)
+    }
+
+    private fun phoneList(vararg ids: String) =
+        ids.joinToString(",", "[", "]") { """{"id":"$it","name":"$it","complete":false,"area":null}""" }
+
     private companion object {
         const val URL = "http://ha"
     }
@@ -182,6 +246,7 @@ private class FakeServer {
     var rejectUpdates = false
     var emptyAnswer = false
     var calls = 0
+    var beforeListAnswer: () -> Unit = {}
 
     val http: OkHttpClient = OkHttpClient.Builder().addInterceptor(Interceptor { answer(it.request()) }).build()
 
@@ -197,6 +262,7 @@ private class FakeServer {
         return when {
             path == "/api/" -> response(request, 200, """{"message":"API running."}""")
             path.endsWith("/get_items") -> {
+                beforeListAnswer()
                 val status = if ("$entity/bread" in completed) "completed" else "needs_action"
                 val item = """{"uid":"bread","summary":"Bread","status":"$status"}"""
                 response(
@@ -233,7 +299,7 @@ private class FakePreferences : SharedPreferences {
     override fun contains(key: String): Boolean = key in values
     override fun getStringSet(key: String, defValues: MutableSet<String>?): MutableSet<String>? = defValues
     override fun getInt(key: String, defValue: Int): Int = defValue
-    override fun getLong(key: String, defValue: Long): Long = defValue
+    override fun getLong(key: String, defValue: Long): Long = values[key]?.toLong() ?: defValue
     override fun getFloat(key: String, defValue: Float): Float = defValue
     override fun getBoolean(key: String, defValue: Boolean): Boolean = defValue
     override fun registerOnSharedPreferenceChangeListener(l: SharedPreferences.OnSharedPreferenceChangeListener?) = Unit
@@ -256,7 +322,7 @@ private class FakePreferences : SharedPreferences {
 
         override fun putStringSet(key: String, value: MutableSet<String>?) = throw UnsupportedOperationException()
         override fun putInt(key: String, value: Int) = throw UnsupportedOperationException()
-        override fun putLong(key: String, value: Long) = throw UnsupportedOperationException()
+        override fun putLong(key: String, value: Long) = apply { changes += { values[key] = value.toString() } }
         override fun putFloat(key: String, value: Float) = throw UnsupportedOperationException()
         override fun putBoolean(key: String, value: Boolean) = throw UnsupportedOperationException()
     }

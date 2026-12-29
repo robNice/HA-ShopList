@@ -10,12 +10,14 @@ import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import de.robnice.homeshoplist.data.ListConfig
 import de.robnice.homeshoplist.data.SettingsDataStore
+import de.robnice.homeshoplist.data.WearListSyncWorker
 import de.robnice.homeshoplist.util.Debug
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Whether live updates are turned on for a list widget; off by default. */
 val LiveUpdatesState = booleanPreferencesKey("live_updates")
@@ -41,11 +43,17 @@ object LiveWidgets {
         !config.offlineMode && config.haUrl.isNotBlank() && config.haToken.isNotBlank() &&
             config.todoEntity.isNotBlank()
 
-    fun syncInBackground(context: Context, reason: String, onDone: () -> Unit = {}) {
+    fun syncInBackground(
+        context: Context,
+        reason: String,
+        alsoRun: suspend (Context) -> Unit = {},
+        onDone: () -> Unit = {}
+    ) {
         val appContext = context.applicationContext
         scope.launch {
             try {
                 sync(appContext, reason)
+                alsoRun(appContext)
             } finally {
                 onDone()
             }
@@ -73,13 +81,18 @@ object LiveWidgets {
     }
 }
 
-/** Starts the live updates again after a restart of the phone or an update of the app. */
+/** Starts the background updates again after a restart of the phone or an update of the app. */
 class LiveWidgetStartReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action
         if (action != Intent.ACTION_BOOT_COMPLETED && action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         WidgetRedrawWorker.enqueue(context)
         val pending = goAsync()
-        LiveWidgets.syncInBackground(context, action.substringAfterLast('.')) { pending.finish() }
+        LiveWidgets.syncInBackground(
+            context,
+            action.substringAfterLast('.'),
+            // So the watch gets the list regularly without opening the app after an update
+            alsoRun = { withTimeoutOrNull(5_000L) { WearListSyncWorker.schedule(it) } }
+        ) { pending.finish() }
     }
 }

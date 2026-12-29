@@ -30,14 +30,15 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicLong
 
-private fun parseTodoItemsFromServiceResponsePayload(
+/** Null if the answer does not contain the list. */
+internal fun parseTodoItemsFromServiceResponsePayload(
     payload: String,
     todoEntity: String
-): List<ShoppingItem> {
+): List<ShoppingItem>? {
     val root = JSONObject(payload)
-    val serviceResponse = root.optJSONObject("service_response") ?: return emptyList()
-    val entityResponse = serviceResponse.optJSONObject(todoEntity) ?: return emptyList()
-    val items = entityResponse.optJSONArray("items") ?: return emptyList()
+    val serviceResponse = root.optJSONObject("service_response") ?: return null
+    val entityResponse = serviceResponse.optJSONObject(todoEntity) ?: return null
+    val items = entityResponse.optJSONArray("items") ?: return null
 
     val parsedVisibleItems = mutableListOf<ShoppingItem>()
     val parsedMetaNames = mutableListOf<String>()
@@ -88,8 +89,8 @@ class HaWebSocketRepository(
     private val initialSnapshotToken: String? = null,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val currentTimeMillis: () -> Long = System::currentTimeMillis,
-    /** Called with (todoEntity, open items, all items) whenever the counts change after loading. */
-    private val onOpenCountChanged: ((String, Int, Int) -> Unit)? = null,
+    /** Called with the items (without adds that were not sent yet) and when they were last loaded. */
+    private val onListLoaded: (suspend (List<ShoppingItem>, Long) -> Unit)? = null,
     /** Called with the items (without adds that were not sent yet) whenever they change after syncing. */
     private val onSyncedItemsChanged: ((List<ShoppingItem>) -> Unit)? = null
 ) : ShoppingRepository {
@@ -111,24 +112,26 @@ class HaWebSocketRepository(
         initialSnapshotBaseUrl = baseUrl,
         initialSnapshotToken = token,
         scope = scope,
-        onOpenCountChanged = WearListStatePublisher(appContext)::publish,
+        onListLoaded = { items, loadedAt ->
+            WearListStatePublisher(appContext).publish(baseUrl, todoEntity, items, loadedAt)
+        },
         onSyncedItemsChanged = { items -> WidgetListCache.save(appContext, baseUrl, todoEntity, items) }
     )
 
     /**
-     * Reports the open/total item counts after loading. The short debounce skips the
-     * intermediate empty list while a load is applied, so the watch never sees a false 0.
+     * Reports the list for the watch after every load and change. The short debounce combines
+     * changes that follow each other quickly.
      */
     @OptIn(FlowPreview::class)
-    private fun startPublishingCounts(publish: (String, Int, Int) -> Unit) {
+    private fun startPublishingList(publish: suspend (List<ShoppingItem>, Long) -> Unit) {
         scope.launch {
-            combine(_loaded, _items) { loaded, items ->
-                if (loaded) items.count { !it.complete } to items.size else null
+            combine(_loadedAt, _items) { loadedAt, items ->
+                if (loadedAt > 0) items.filterNot { it.id.startsWith(LOCAL_ID_PREFIX) } to loadedAt else null
             }
                 .filterNotNull()
-                .debounce(COUNT_PUBLISH_DEBOUNCE_MS)
+                .debounce(LIST_PUBLISH_DEBOUNCE_MS)
                 .distinctUntilChanged()
-                .collect { (open, total) -> publish(todoEntity, open, total) }
+                .collect { (items, loadedAt) -> publish(items, loadedAt) }
         }
     }
 
@@ -242,7 +245,7 @@ class HaWebSocketRepository(
     private var pendingMoveDispatchJob: Job? = null
 
     init {
-        onOpenCountChanged?.let { startPublishingCounts(it) }
+        onListLoaded?.let { startPublishingList(it) }
         onSyncedItemsChanged?.let { startPublishingSyncedItems(it) }
         restorePendingChanges()
         _isConnecting.value = true
@@ -262,7 +265,7 @@ class HaWebSocketRepository(
                     parseTodoItemsFromServiceResponsePayload(
                         payload = response.string(),
                         todoEntity = todoEntity
-                    )
+                    ).orEmpty()
                 }.onFailure { error ->
                     Debug.log("REPOSITORY: initial snapshot failed: ${error.message}")
                 }.getOrNull() ?: return@launch
@@ -1743,4 +1746,4 @@ class HaWebSocketRepository(
     }
 }
 
-private const val COUNT_PUBLISH_DEBOUNCE_MS = 300L
+private const val LIST_PUBLISH_DEBOUNCE_MS = 300L

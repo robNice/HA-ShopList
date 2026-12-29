@@ -6,6 +6,7 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import de.robnice.homeshoplist.data.SettingsDataStore
+import de.robnice.homeshoplist.data.WearListSyncWorker
 import de.robnice.homeshoplist.data.WearSettingsPublisher
 import de.robnice.homeshoplist.model.ShoppingList
 import de.robnice.homeshoplist.widget.WidgetUpdater
@@ -26,7 +27,12 @@ class WearSettingsSyncService : WearableListenerService() {
         when (messageEvent.path) {
             "/request_settings" -> scope.launch {
                 WearSettingsPublisher.publish(applicationContext, store)
+                // Sent by a watch that was just set up
+                WearListSyncWorker.schedule(applicationContext)
             }
+
+            // The watch cannot reach Home Assistant itself
+            REQUEST_LIST_PATH -> WearListSyncWorker.request(applicationContext)
 
             // List switched on the watch: same as switching it in the phone's header
             WearSettingsPublisher.SELECT_LIST_PATH -> scope.launch {
@@ -57,7 +63,10 @@ class WearSettingsSyncService : WearableListenerService() {
                     val switched = store.selectTodoListFromWatch(entity, dataMap.getLong("selected_at", 0L))
                     // Also tells the watch which list counts now
                     WearSettingsPublisher.publish(applicationContext, store)
-                    if (switched) WidgetUpdater.updateAll(applicationContext)
+                    if (switched) {
+                        WearListSyncWorker.request(applicationContext)
+                        WidgetUpdater.updateAll(applicationContext)
+                    }
                 }
             }
     }
@@ -65,5 +74,10 @@ class WearSettingsSyncService : WearableListenerService() {
     override fun onDestroy() {
         super.onDestroy()
         scope.cancel()
+    }
+
+    private companion object {
+        /** Must match WearViewModel on the watch. */
+        const val REQUEST_LIST_PATH = "/request_list"
     }
 }

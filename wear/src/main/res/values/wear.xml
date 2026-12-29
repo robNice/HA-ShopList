@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tells the phone app that this watch takes the whole list (see WearListSyncWorker there) -->
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>homeshoplist_watch_list</item>
+    </string-array>
+</resources>

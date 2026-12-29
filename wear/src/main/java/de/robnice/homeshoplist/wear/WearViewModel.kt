@@ -3,6 +3,7 @@ package de.robnice.homeshoplist.wear
 import android.app.Application
 import android.content.SharedPreferences
 import android.net.Uri
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.wearable.DataEvent
@@ -11,6 +12,7 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import androidx.wear.tiles.TileService
 import de.robnice.homeshoplist.wear.data.HaWearClient
+import de.robnice.homeshoplist.wear.data.PhoneListState
 import de.robnice.homeshoplist.wear.data.SyncQueue
 import de.robnice.homeshoplist.wear.data.WearListSync
 import de.robnice.homeshoplist.wear.tile.TileRefreshWorker
@@ -21,6 +23,7 @@ import de.robnice.homeshoplist.wear.model.todoEntityTitle
 import de.robnice.homeshoplist.wear.tile.ShoppingTileService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class WearViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -29,6 +32,7 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
         const val SELECT_LIST_PATH = "/select_list"
         /** Must match WearSettingsPublisher on the phone. */
         const val SELECTED_LIST_PATH = "/selected_list"
+        private const val LIST_REQUEST_INTERVAL_MILLIS = 60_000L
         private const val MAX_ADD_SUGGESTIONS = 10
     }
 
@@ -62,6 +66,7 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
     private var haClient: HaWearClient? = null
     private var listSync: WearListSync? = null
     private var activeSettings: WearSettingsStore.WearSettings? = null
+    private var listRequestedAt: Long? = null
 
     // SharedPreferences backing WearSettingsStore — must match the name used there.
     private val prefs: SharedPreferences =
@@ -92,11 +97,16 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
     private val dataListener = com.google.android.gms.wearable.DataClient.OnDataChangedListener { events ->
         if (settingsStore.isScreenshotMode()) return@OnDataChangedListener
         events.forEach { event ->
-            // The phone reports a changed list: reload now instead of waiting for the next tick
+            // The phone sends a changed list: show it now instead of waiting for the next tick
             if (event.type == DataEvent.TYPE_CHANGED &&
                 event.dataItem.uri.path == WearSettingsListenerService.LIST_STATE_PATH
             ) {
-                refresh()
+                val listState = DataMapItem.fromDataItem(event.dataItem).dataMap
+                if (PhoneListState.apply(app, listState)) {
+                    listSync?.cachedItems()?.let { _items.value = it }
+                } else {
+                    refresh()
+                }
                 return@forEach
             }
             if (event.type == DataEvent.TYPE_CHANGED &&
@@ -124,6 +134,7 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
         haClient = HaWearClient(url, token, entity)
         val sync = WearListSync(getApplication<Application>(), settings)
         listSync = sync
+        if (activeSettings != settings) listRequestedAt = null
         activeSettings = settings
         _listName.value = currentListName()
         // Show the last known list right away, also without any connection
@@ -246,6 +257,7 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
                 _isOffline.value = !result.online
                 _error.value = null
                 publishOpenCount()
+                if (!result.online) requestListFromPhone()
             }
             if (sync.hasPendingChanges()) {
                 runCatching { TileRefreshWorker.scheduleSync(getApplication()) }
@@ -257,6 +269,14 @@ class WearViewModel(app: Application) : AndroidViewModel(app) {
         } finally {
             if (fetch) _isLoading.value = false
         }
+    }
+
+    /** Home Assistant is not reachable from here, but maybe from the phone. */
+    private fun requestListFromPhone() {
+        val now = SystemClock.elapsedRealtime()
+        listRequestedAt?.let { if (now - it < LIST_REQUEST_INTERVAL_MILLIS) return }
+        listRequestedAt = now
+        viewModelScope.launch { PhoneListState.request(getApplication()) }
     }
 
     /** Shares the open item count with the tile; refreshes the tile only when it changed. */
