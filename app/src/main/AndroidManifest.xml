@@ -67,6 +67,10 @@
                     android:scheme="wear" />
                 <data
                     android:host="*"
+                    android:path="/request_list"
+                    android:scheme="wear" />
+                <data
+                    android:host="*"
                     android:pathPrefix="/select_"
                     android:scheme="wear" />
             </intent-filter>

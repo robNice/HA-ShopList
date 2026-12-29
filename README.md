@@ -198,6 +198,7 @@ The app includes a **Wear OS companion app** for quick access to your shopping l
 - Check and uncheck items; completed items can be collapsed
 - Add items, with your most used products as suggestions
 - Switch lists – the phone switches too
+- Stays up to date in the background, so you can leave the phone at home: the watch checks for changes about every 15 minutes (Android may delay this) and asks the phone if it cannot reach Home Assistant itself. While the phone app is open, changes arrive within seconds
 - Works offline with the last loaded list: changes are sent as soon as the connection is back
 - Categorized view with area icons (mirrors the display mode set in the phone app)
 - Delete all completed items (with confirmation dialog)

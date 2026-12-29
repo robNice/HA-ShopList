@@ -38,6 +38,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import de.robnice.homeshoplist.data.SettingsDataStore
+import de.robnice.homeshoplist.data.WearListSyncWorker
 import de.robnice.homeshoplist.data.WearSettingsPublisher
 import de.robnice.homeshoplist.ui.components.HeaderDropdown
 import de.robnice.homeshoplist.data.update.AppUpdateRepository
@@ -287,6 +288,11 @@ class MainActivity : androidx.activity.ComponentActivity() {
                 // Every change of list, store order or connection reaches the watch (see WearSettingsPublisher)
                 LaunchedEffect(dataStore) {
                     WearSettingsPublisher.publishOnChange(context.applicationContext, dataStore)
+                }
+
+                // Keeps the list on the watch up to date while this app is closed
+                LaunchedEffect(Unit) {
+                    WearListSyncWorker.schedule(context.applicationContext)
                 }
 
                 // The current list was deleted in Home Assistant: switch to the first remaining list

@@ -18,9 +18,16 @@ Die App kommuniziert ausschließlich mit dem vom Nutzer eingestellten Home-Assis
 Dabei werden lediglich technische Informationen übertragen, die für das Organisieren der Einkaufsliste erforderlich sind.
 
 Diese Kommunikation erfolgt direkt zwischen der App und dem Home-Assistant-Server.
-Abgesehen von der Update-Prüfung und der optionalen Produktsuche (beide unten beschrieben) werden keine Daten an externe Server übertragen.
+Abgesehen von der Update-Prüfung, der optionalen Produktsuche und der Übertragung an eine gekoppelte Uhr (alle unten beschrieben) werden keine Daten an externe Server übertragen.
 
 Ob die Verbindung verschlüsselt ist, hängt von der eingegebenen Adresse ab. Bei einer Adresse mit https:// werden alle Daten einschließlich des Authentifizierungs-Tokens verschlüsselt übertragen. Bei einer Adresse mit http:// erfolgt die Übertragung unverschlüsselt. Die App weist vor der Verwendung einer solchen Adresse ausdrücklich darauf hin. Für Verbindungen außerhalb des eigenen Heimnetzes wird HTTPS empfohlen.
+
+### Uebertragung an eine gekoppelte Uhr (Wear OS)
+Hat der Nutzer eine Wear-OS-Uhr mit dem Handy gekoppelt und verwendet er die App auch dort, tauschen die Handy-App und die Uhr-App Daten aus, damit die Uhr ohne eigene Einrichtung funktioniert und die aktuelle Liste zeigt. Das Handy sendet die Adresse des Home-Assistant-Servers, das Authentifizierungs-Token, die Namen der Listen, die ausgewählte Liste mit ihren Einträgen, Einstellungen zu Anzeige und Kategorien sowie häufig verwendete Produkte als Vorschläge. Die Uhr teilt dem Handy mit, wenn auf ihr eine andere Liste ausgewählt wird und wenn sie die Einstellungen oder die aktuelle Liste benötigt. Das geschieht auch im Hintergrund, während die Apps geschlossen sind.
+
+Die Übertragung erfolgt über die Google Play-Dienste auf beiden Geräten. Nach Angaben von Google werden die Daten über eine verschlüsselte Bluetooth-Verbindung gesendet. Ist Bluetooth nicht verfügbar, können sie über das Internet und Server von Google übertragen werden; sie sind dabei nach Angaben von Google Ende-zu-Ende-verschlüsselt. Andere Apps haben keinen Zugriff darauf. Anbieter ist Google; es gilt die Datenschutzerklärung von Google: https://policies.google.com/privacy
+
+Die Uhr speichert die empfangenen Daten lokal, damit die Liste auch ohne Verbindung genutzt werden kann. Mit diesen Daten verbindet sich die Uhr-App auch direkt mit dem Home-Assistant-Server. Die Daten auf der Uhr werden entfernt, wenn die Uhr-App deinstalliert wird.
 
 ### Update-Prüfung (nur GitHub-Version)
 Die direkt über GitHub verteilte Version der App prüft regelmäßig, ob eine neue Version verfügbar ist. Dazu ruft sie die öffentliche Schnittstelle von GitHub (api.github.com) auf und lädt bei Bedarf die neue Version von GitHub herunter. Dabei erhält GitHub technisch bedingt die IP-Adresse des Geräts sowie übliche Verbindungsdaten. Es werden keine Home-Assistant-Daten, Tokens oder Einkaufslisten übertragen. Anbieter ist GitHub, Inc. (USA). Es gilt die Datenschutzerklärung von GitHub.
@@ -47,7 +54,7 @@ Je nach Nutzung können lokal auf dem Gerät technische Einstellungen gespeicher
 - lokal gespeicherte Produktvorschläge für die Autovervollständigung
 - gescannte Produkte: Barcode, Produktdaten und Bilder von Open Food Facts, eigene Titel (Aliase) und gewählte Kategorien
 
-Diese Daten verbleiben ausschließlich auf dem Gerät des Nutzers. Produktbilder und Produktvorschläge lassen sich in den Einstellungen unter „Daten“ → „Produkthistorie löschen“ entfernen.
+Diese Daten verbleiben auf dem Gerät des Nutzers; nur die unter „Uebertragung an eine gekoppelte Uhr“ beschriebenen Daten werden zusätzlich an die eigene Uhr des Nutzers gesendet. Hat der Nutzer die Android-Sicherung eingeschaltet, kann sie die Produktvorschläge und die gescannten Produkte enthalten; die Adresse des Home-Assistant-Servers, das Authentifizierungs-Token und die Listen nimmt die App von der Cloud-Sicherung aus. Produktbilder und Produktvorschläge lassen sich in den Einstellungen unter „Daten“ → „Produkthistorie löschen“ entfernen.
 
 Wird ein gescanntes Produkt auf die Einkaufsliste gesetzt, speichert die App seinen Barcode und den Dateinamen seines Produktbilds bei Open Food Facts zusammen mit dem Eintrag in Home Assistant, damit andere Nutzer derselben Liste das Produkt ebenfalls erkennen und sein Bild sehen. Er ist dort wie der übrige Listeninhalt für alle sichtbar, die Zugriff auf die Liste haben.
 
@@ -59,7 +66,7 @@ Für den Barcode-Scan fragt die App nach der Berechtigung für die Kamera. Das K
 Es werden keine weiteren sensiblen Berechtigungen verwendet.
 
 ## 5. Drittanbieter
-Diese App verwendet keine Analyse-Tools und keine Werbung. Drittanbieter-Dienste werden nur für die oben beschriebene Update-Prüfung über GitHub (nur GitHub-Version) und die optionale Produktsuche über Open Food Facts (nur mit Einwilligung) genutzt.
+Diese App verwendet keine Analyse-Tools und keine Werbung. Drittanbieter-Dienste werden nur für die oben beschriebene Update-Prüfung über GitHub (nur GitHub-Version), die Übertragung an eine gekoppelte Uhr über die Google Play-Dienste und die optionale Produktsuche über Open Food Facts (nur mit Einwilligung) genutzt.
 
 ## 6. Änderungen dieser Datenschutzerklärung
 Diese Datenschutzerklärung kann bei Bedarf aktualisiert werden, um Änderungen der App oder rechtliche Anforderungen abzubilden.

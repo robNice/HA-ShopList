@@ -17,9 +17,16 @@ The app communicates exclusively with the Home Assistant server configured by th
 Only technical information required for organizing the shopping list is transmitted.
 
 This communication takes place directly between the app and the Home Assistant server.
-Apart from the update check and the optional product lookup (both described below), no data is transmitted to external servers.
+Apart from the update check, the optional product lookup and the transfer to a paired watch (all described below), no data is transmitted to external servers.
 
 Whether the connection is encrypted depends on the address entered. With an address starting with https://, all data including the authentication token is transmitted encrypted. With an address starting with http://, data is transmitted unencrypted. The app explicitly warns the user before such an address is used. HTTPS is recommended for connections outside your own home network.
+
+### Transfer to a Paired Watch (Wear OS)
+If the user has paired a Wear OS watch with the phone and uses the app on it, the phone app and the watch app exchange data so that the watch works without its own setup and shows the current list. The phone sends the address of the Home Assistant server, the authentication token, the names of the lists, the selected list with its items, display and category settings, and frequently used products as suggestions. The watch tells the phone when another list is selected on it and when it needs the settings or the current list. This also happens in the background while the apps are closed.
+
+The transfer uses the Google Play services on both devices. According to Google, the data is sent over an encrypted Bluetooth connection. If Bluetooth is not available, it can be sent over the internet through Google's servers; according to Google, it is end-to-end encrypted in this case. Other apps have no access to it. The provider is Google; Google's privacy policy applies: https://policies.google.com/privacy
+
+The watch stores the received data locally so that the list can also be used without a connection. With this data, the watch app also connects to the Home Assistant server directly. The data on the watch is removed when the watch app is uninstalled.
 
 ### Update Check (GitHub Version Only)
 The version of the app distributed directly via GitHub regularly checks whether a new version is available. To do so, it calls the public GitHub interface (api.github.com) and, if needed, downloads the new version from GitHub. For technical reasons, GitHub receives the device's IP address and common connection data. No Home Assistant data, tokens, or shopping lists are transmitted. The provider is GitHub, Inc. (USA). GitHub's privacy policy applies.
@@ -46,7 +53,7 @@ Depending on usage, technical settings may be stored locally on the device, for 
 - locally stored product suggestions for autocomplete
 - scanned products: barcode, product data and pictures from Open Food Facts, own titles (aliases) and chosen categories
 
-This data remains exclusively on the user's device. Product pictures and product suggestions can be removed in the settings under "Data" → "Clear product history".
+This data remains on the user's device; only the data described under "Transfer to a Paired Watch" is also sent to the user's own watch. If the user has switched on the backup of Android, it can include the product suggestions and the scanned products; the app excludes the address of the Home Assistant server, the authentication token and the lists from the cloud backup. Product pictures and product suggestions can be removed in the settings under "Data" → "Clear product history".
 
 When a scanned product is put on the shopping list, the app stores its barcode and the file name of its product picture at Open Food Facts with the item in Home Assistant, so that other users of the same list recognise the product as well and see its picture. There it is visible, like the rest of the list, to everyone with access to the list.
 
@@ -58,7 +65,7 @@ For the barcode scan, the app asks for permission to use the camera. The camera 
 No other sensitive permissions are used.
 
 ## 5. Third Parties
-This app does not use any analytics tools or advertising. Third-party services are only used for the update check via GitHub described above (GitHub version only) and for the optional product lookup via Open Food Facts (only with consent).
+This app does not use any analytics tools or advertising. Third-party services are only used for the update check via GitHub described above (GitHub version only), for the transfer to a paired watch via Google Play services and for the optional product lookup via Open Food Facts (only with consent).
 
 ## 6. Changes to This Privacy Policy
 This privacy policy may be updated if necessary to reflect changes to the app or legal requirements.

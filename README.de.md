@@ -197,6 +197,7 @@ Die App enthält eine **Wear OS Companion App** für den schnellen Zugriff auf d
 - Items abhaken und wieder öffnen; erledigte Items lassen sich einklappen
 - Items hinzufügen, mit deinen meistgenutzten Produkten als Vorschläge
 - Listen wechseln – das Handy wechselt mit
+- Bleibt im Hintergrund aktuell, damit das Handy auch zu Hause bleiben kann: Die Uhr prüft etwa alle 15 Minuten, ob es Änderungen gibt (Android kann das verzögern), und fragt das Handy, wenn sie Home Assistant selbst nicht erreicht. Solange die Handy-App geöffnet ist, kommen Änderungen innerhalb weniger Sekunden an
 - Funktioniert offline mit der zuletzt geladenen Liste: Änderungen werden gesendet, sobald die Verbindung wieder da ist
 - Kategorisierte Ansicht mit Bereichs-Icons (spiegelt den in der Handy-App eingestellten Anzeigemodus)
 - Alle erledigten Items löschen (mit Bestätigungsdialog)

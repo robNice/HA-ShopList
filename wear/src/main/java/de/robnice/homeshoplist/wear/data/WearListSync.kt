@@ -21,7 +21,8 @@ import org.json.JSONObject
  */
 class WearListSync(
     private val prefs: SharedPreferences,
-    private val settings: WearSettingsStore.WearSettings
+    private val settings: WearSettingsStore.WearSettings,
+    private val now: () -> Long = System::currentTimeMillis
 ) {
 
     constructor(context: Context, settings: WearSettingsStore.WearSettings) : this(
@@ -106,6 +107,19 @@ class WearListSync(
         remaining
     }
 
+    /**
+     * Stores the list sent by the phone, which it received from Home Assistant at [loadedAt], and
+     * returns it with the changes not sent yet. Null if it is unreadable or the watch knows a newer one.
+     */
+    fun applyFromPhone(raw: String, loadedAt: Long): List<WearShoppingItem>? = synchronized(LOCK) {
+        if (loadedAt < readUpdatedAt()) return null
+        val items = applyPending(decodeItems(raw) ?: return null, readPending())
+        writeItems(items)
+        // If the clock of the phone is ahead, its next lists must not seem outdated
+        writeUpdatedAt(minOf(loadedAt, now()))
+        items
+    }
+
     /** Sends the queued changes, then loads the current list. Falls back to the cache when offline. */
     suspend fun sync(client: HaWearClient, fetch: Boolean = true): Result = SYNC_MUTEX.withLock {
         val flushed = flushPending(client, owner)
@@ -120,8 +134,13 @@ class WearListSync(
         }
 
         try {
+            val startedAt = now()
+            val updatedAt = synchronized(LOCK) { readUpdatedAt() }
             val fetched = client.fetchItems()
             val items = synchronized(LOCK) {
+                // The phone sent a list while loading: it is at least as new
+                if (readUpdatedAt() != updatedAt) return@synchronized cachedItems() ?: emptyList()
+                writeUpdatedAt(startedAt)
                 // Changes made while loading are still queued: keep them visible
                 applyPending(fetched, readPending()).also(::writeItems)
             }
@@ -147,7 +166,11 @@ class WearListSync(
             }
             if (result == HaWearClient.WriteResult.FAILED) return false
             // Sent, or the item no longer exists on the server: either way it is done
-            synchronized(LOCK) { writePending(readPending(owner) - op, owner) }
+            synchronized(LOCK) {
+                writePending(readPending(owner) - op, owner)
+                // A list the phone loaded before this change must not undo it
+                writeUpdatedAt(now(), owner)
+            }
         }
         return true
     }
@@ -167,6 +190,15 @@ class WearListSync(
     private fun itemsKey(owner: String) = "items|$owner"
 
     private fun pendingKey(owner: String) = "pending|$owner"
+
+    private fun updatedAtKey(owner: String) = "updated_at|$owner"
+
+    /** State of Home Assistant the stored list is based on (epoch millis), 0 if unknown. */
+    private fun readUpdatedAt(): Long = prefs.getLong(updatedAtKey(owner), 0L)
+
+    private fun writeUpdatedAt(millis: Long, owner: String = this.owner) {
+        prefs.edit().putLong(updatedAtKey(owner), millis).commit()
+    }
 
     private fun readPending(owner: String = this.owner): List<PendingOp> {
         val raw = prefs.getString(pendingKey(owner), null) ?: return emptyList()

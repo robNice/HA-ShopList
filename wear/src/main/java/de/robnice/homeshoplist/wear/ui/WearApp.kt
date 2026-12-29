@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import de.robnice.homeshoplist.wear.WearSettingsStore
 import de.robnice.homeshoplist.wear.model.todoEntityTitle
 import androidx.compose.foundation.layout.fillMaxSize
@@ -121,11 +124,15 @@ fun WearApp(viewModel: WearViewModel, demoAddName: String? = null) {
     val listDisplayMode by viewModel.listDisplayMode.collectAsState()
     val areaOrder by viewModel.areaOrder.collectAsState()
 
-    LaunchedEffect(hasSettings) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(hasSettings, lifecycleOwner) {
         if (hasSettings) {
-            while (true) {
-                viewModel.refreshPeriodically()
-                delay(8_000)
+            // Only while the app is visible; in the background, TileRefreshWorker does this
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    viewModel.refreshPeriodically()
+                    delay(8_000)
+                }
             }
         }
     }

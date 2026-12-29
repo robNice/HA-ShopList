@@ -12,8 +12,10 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import de.robnice.homeshoplist.wear.WearSettingsStore
 import de.robnice.homeshoplist.wear.data.HaWearClient
+import de.robnice.homeshoplist.wear.data.PhoneListState
 import de.robnice.homeshoplist.wear.data.WearListSync
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -34,19 +36,35 @@ class TileRefreshWorker(
         return try {
             val sync = WearListSync(applicationContext, settings)
             val result = syncWithRetry(sync, HaWearClient(settings.url, settings.token, settings.entity))
-            if (!result.online) return Result.retry()
+            if (!result.online) {
+                // Only the regular job, so the phone is not woken up with every new attempt
+                if (!inputData.getBoolean(KEY_ONE_TIME, false)) PhoneListState.request(applicationContext)
+                return notDone(sync.hasPendingChanges())
+            }
             val items = result.items
             if (store.saveOpenCount(items.count { !it.complete }, items.size)) {
                 TileService.getUpdater(applicationContext).requestUpdate(ShoppingTileService::class.java)
             }
             // Changes of another list could not be sent
-            if (sync.hasPendingChanges()) Result.retry() else Result.success()
+            if (sync.hasPendingChanges()) notDone(true) else Result.success()
         } catch (e: CancellationException) {
             // Stopped by the system, WorkManager starts it again
             throw e
         } catch (e: Exception) {
-            Result.retry()
+            notDone(hasPendingChanges = true)
         }
+    }
+
+    /**
+     * Only changes made on the watch are worth trying again soon. The regular job must never ask
+     * for a retry: the waiting time would grow up to 5 hours, and the list would stay outdated for
+     * that long although Home Assistant is reachable again. This way it runs again after 15 minutes.
+     */
+    private fun notDone(hasPendingChanges: Boolean): Result {
+        if (!hasPendingChanges) return Result.success()
+        if (inputData.getBoolean(KEY_ONE_TIME, false)) return Result.retry()
+        scheduleSync(applicationContext)
+        return Result.success()
     }
 
     /**
@@ -69,6 +87,7 @@ class TileRefreshWorker(
         /** The first one is longer than Android remembers a failed DNS lookup (2 seconds). */
         private val RETRY_DELAYS_MILLIS = longArrayOf(3_000, 5_000, 10_000, 15_000)
 
+        private const val KEY_ONE_TIME = "one_time"
         private const val WORK_NAME = "tile_refresh_periodic"
         private const val SYNC_WORK_NAME = "pending_changes_sync"
 
@@ -81,6 +100,7 @@ class TileRefreshWorker(
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 // By default the waiting time doubles with every failed attempt, up to 5 hours
                 .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
+                .setInputData(workDataOf(KEY_ONE_TIME to true))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
